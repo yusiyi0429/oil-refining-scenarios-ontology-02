@@ -197,7 +197,9 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 }
 /* the heatmap and the lineage graph get room; the canvas yields and re-fits as the column slides */
 .inspector { transition: width 240ms var(--ease); }
-.inspector.wide { width: clamp(560px, 60vw, 880px); }
+@media (min-width: 760px) {
+  .inspector.wide { width: clamp(560px, 60vw, 880px); }
+}
 @keyframes panel-in { from { transform: translateX(8px); opacity: 0; } }
 .inspector-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 8px; }
 .inspector-head > div { flex: 1; min-width: 0; }
@@ -397,6 +399,11 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .spinner { width: 16px; height: 16px; border: 2px solid var(--y-line); border-top-color: var(--y-ink); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* the smallest phones keep the controls and drop the mark */
+@media (max-width: 380px) {
+  .brand { display: none; }
+}
+
 /* ---------------------------------------------------------------- reduced motion: states change, nothing travels */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -411,8 +418,9 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   .topbar { position: sticky; top: 0; z-index: 20; gap: 4px; padding: 0 8px; background: var(--y-surface-100); }
   .brand span { display: none; }
   .brand { min-width: 44px; min-height: 44px; justify-content: center; }
-  .nav { gap: 12px; margin-left: 4px; }
+  .nav { gap: 4px; margin-left: 0; }
   .dataset { padding: 0 4px 0 8px; }
+  .topbar button.tag { padding: 0 8px; }
   .issues-btn > span:not(.num):not(.sev-mark):not(.ok-mark) { display: none; }
   button.tag { height: 44px; }
   .nav a, .tabs button { min-width: 44px; justify-content: center; }
