@@ -270,6 +270,16 @@ function SpeciesDetail({ species, member }: { species: Species; member: Member |
             <dd className="mono">{species.cas}</dd>
           </>
         ) : null}
+        {species.chebi_xref ? (
+          <>
+            <dt>ChEBI</dt>
+            <dd>
+              <a className="link mono" href={`https://www.ebi.ac.uk/chebi/${species.chebi_xref}`} target="_blank" rel="noreferrer">
+                {species.chebi_xref}
+              </a>
+            </dd>
+          </>
+        ) : null}
         <dt>正常沸点</dt>
         <dd>
           {bp ? (

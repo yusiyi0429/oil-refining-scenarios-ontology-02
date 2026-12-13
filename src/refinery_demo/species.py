@@ -2,14 +2,19 @@
 
 Formula, molar mass and sulfur mass fraction come from RDKit. Normal boiling points come from the
 `chemicals` package (cached in data/cache/boiling_points.json), else linear interpolation within the
-series, else (desulfurized product lumps) carried over from the feed cell.
+series, else (desulfurized product lumps) carried over from the feed cell. An explicit molecule's ChEBI
+id is the ChEBI entry with the same InChIKey (cached in data/cache/chebi.json).
 """
 
 from __future__ import annotations
 
 import json
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
@@ -18,6 +23,8 @@ from .config import ROOT
 from .model import DataSource, PropertyValue, Species
 
 BP_CACHE = ROOT / "data" / "cache" / "boiling_points.json"
+CHEBI_CACHE = ROOT / "data" / "cache" / "chebi.json"
+CHEBI_SEARCH = "https://www.ebi.ac.uk/chebi/backend/api/public/es_search/?term="
 GRID = tuple(range(6, 31, 4))  # C6 .. C30, step 4
 
 
@@ -116,14 +123,30 @@ def lookup_boiling_point(inchikey: str) -> dict:
     return {"cas": cas, "methods": methods, "method": chosen, "tb_k": tb_k}
 
 
-def load_bp_cache(keys: list[str], refresh: bool = False) -> dict[str, dict]:
-    cache = {} if refresh or not BP_CACHE.exists() else json.loads(BP_CACHE.read_text(encoding="utf-8"))
+def lookup_chebi(inchikey: str) -> dict:
+    """The ChEBI entry whose InChIKey equals this one, from ChEBI's public search; chebi is None when there is none."""
+    try:
+        with urllib.request.urlopen(CHEBI_SEARCH + urllib.parse.quote(inchikey), timeout=60) as resp:
+            hits = [h["_source"] for h in json.load(resp)["results"]]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:  # the search answers "no compound matches" with 404
+            raise
+        hits = []
+    same = [h for h in hits if h.get("inchikey") == inchikey]  # the search also matches names; keep exact keys only
+    if len(same) > 1:
+        raise ValueError(f"{inchikey}: {len(same)} ChEBI entries share this InChIKey")
+    return {"chebi": same[0]["chebi_accession"], "name": same[0]["name"]} if same else {"chebi": None, "name": None}
+
+
+def load_cache(path: Path, keys: list[str], lookup: Callable[[str], dict], refresh: bool = False) -> dict[str, dict]:
+    """Lookups by InChIKey, kept in a JSON file; only keys missing from the file are looked up."""
+    cache = {} if refresh or not path.exists() else json.loads(path.read_text(encoding="utf-8"))
     missing = [k for k in keys if k not in cache]
     for k in missing:
-        cache[k] = lookup_boiling_point(k)
+        cache[k] = lookup(k)
     if missing:
-        BP_CACHE.parent.mkdir(parents=True, exist_ok=True)
-        BP_CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     return cache
 
 
@@ -177,7 +200,8 @@ def build_library(refresh_cache: bool = False) -> Library:
     props = {sid: mol_props(smiles) for sid, _, _, smiles, _, _ in specs}
     carried = set(product_of[k] for k in product_of if k.startswith("lump-"))
     looked_up = [sid for sid, *_ in specs if sid not in carried]
-    cache = load_bp_cache(sorted({props[sid][3] for sid in looked_up}), refresh=refresh_cache)
+    cache = load_cache(BP_CACHE, sorted({props[sid][3] for sid in looked_up}), lookup_boiling_point, refresh_cache)
+    chebi = load_cache(CHEBI_CACHE, sorted(props[m.id][3] for m in MOLECULES), lookup_chebi, refresh_cache)
 
     # 2. Boiling points: reference/JOBACK lookups, then series interpolation, then carry-over.
     tb_c: dict[str, tuple[float, str, str]] = {}  # species -> (°C, origin, procedure)
@@ -207,7 +231,8 @@ def build_library(refresh_cache: bool = False) -> Library:
         species[sid] = Species(
             id=sid, kind=kind, label=label, formula=formula, molar_mass=mw, sulfur_mass_fraction=w_s,  # type: ignore[arg-type]
             smiles=smiles, approximate=kind == "lump", boiling_point=bp_id(sid),
-            inchikey=inchikey if kind == "molecule" else None, cas=cas, series=series, carbon_number=n,
+            inchikey=inchikey if kind == "molecule" else None, cas=cas,
+            chebi_xref=chebi[inchikey]["chebi"] if kind == "molecule" else None, series=series, carbon_number=n,
             representative_smiles=smiles if kind == "lump" else None,
         )
         value, origin, procedure = tb_c[sid]

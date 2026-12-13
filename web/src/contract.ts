@@ -41,6 +41,8 @@ export interface Species {
   smiles: string;
   inchikey?: string;
   cas?: string;
+  /** ChEBI CURIE ("CHEBI:30856"); absent when ChEBI has no entry with the same InChIKey */
+  chebi_xref?: string;
   series?: string;
   carbon_number?: number;
   representative_smiles?: string;
@@ -335,6 +337,7 @@ function species(v: unknown, p: string): Species {
     smiles: str(o, 'smiles', p),
     ...opt(o, 'inchikey', (x, k) => str(x, k, p)),
     ...opt(o, 'cas', (x, k) => str(x, k, p)),
+    ...opt(o, 'chebi_xref', (x, k) => str(x, k, p)),
     ...opt(o, 'series', (x, k) => str(x, k, p)),
     ...opt(o, 'carbon_number', (x, k) => num(x, k, p)),
     ...opt(o, 'representative_smiles', (x, k) => str(x, k, p)),

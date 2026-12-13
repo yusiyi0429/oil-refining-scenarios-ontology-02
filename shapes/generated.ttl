@@ -1,3 +1,4 @@
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rfd: <https://example.org/refinery-demo/> .
@@ -8,221 +9,223 @@
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 prov:SoftwareAgent a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n85 ;
-	sh:property _:c14n125 , _:c14n6 ;
+	sh:ignoredProperties _:c14n86 ;
+	sh:property _:c14n125 , _:c14n7 ;
 	sh:targetClass prov:SoftwareAgent .
 sosa:ObservableProperty a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n140 ;
-	sh:property _:c14n142 , _:c14n203 , _:c14n36 , _:c14n40 ;
+	sh:ignoredProperties _:c14n141 ;
+	sh:property _:c14n143 , _:c14n203 , _:c14n36 , _:c14n41 ;
 	sh:targetClass sosa:ObservableProperty .
 sosa:Observation a sh:NodeShape ;
 	rdfs:comment "一个性质值：实测、计算、查表或估算，用 origin 区分" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n116 ;
-	sh:property _:c14n127 , _:c14n145 , _:c14n154 , _:c14n185 , _:c14n195 , _:c14n48 , _:c14n49 , _:c14n70 , _:c14n76 , _:c14n83 , _:c14n91 ;
+	sh:ignoredProperties _:c14n117 ;
+	sh:property _:c14n127 , _:c14n146 , _:c14n155 , _:c14n185 , _:c14n195 , _:c14n49 , _:c14n50 , _:c14n71 , _:c14n77 , _:c14n84 , _:c14n92 ;
 	sh:targetClass sosa:Observation .
 rfd:CalculationRun a sh:NodeShape ;
 	rdfs:comment "一次计算运行（prov:Activity）" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n114 ;
-	sh:property _:c14n1 , _:c14n135 , _:c14n146 , _:c14n152 , _:c14n177 , _:c14n37 , _:c14n39 , _:c14n9 ;
+	sh:ignoredProperties _:c14n115 ;
+	sh:property _:c14n10 , _:c14n136 , _:c14n147 , _:c14n153 , _:c14n178 , _:c14n2 , _:c14n37 , _:c14n40 ;
 	sh:targetClass rfd:CalculationRun .
 rfd:Composition a sh:NodeShape ;
 	rdfs:comment "某物流某一版的组成；按版本存，不覆盖" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n71 ;
-	sh:property _:c14n100 , _:c14n111 , _:c14n130 , _:c14n157 , _:c14n193 , _:c14n206 , _:c14n4 , _:c14n88 , _:c14n90 ;
+	sh:ignoredProperties _:c14n72 ;
+	sh:property _:c14n101 , _:c14n112 , _:c14n130 , _:c14n158 , _:c14n193 , _:c14n206 , _:c14n5 , _:c14n89 , _:c14n91 ;
 	sh:targetClass rfd:Composition .
 rfd:CompositionEntry a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n118 ;
-	sh:property _:c14n104 , _:c14n204 , _:c14n65 , _:c14n75 ;
+	sh:ignoredProperties _:c14n119 ;
+	sh:property _:c14n105 , _:c14n204 , _:c14n66 , _:c14n76 ;
 	sh:targetClass rfd:CompositionEntry .
 rfd:CrudeSample a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n74 ;
-	sh:property _:c14n176 , _:c14n57 , _:c14n60 , _:c14n77 , _:c14n82 ;
+	sh:ignoredProperties _:c14n75 ;
+	sh:property _:c14n177 , _:c14n58 , _:c14n61 , _:c14n78 , _:c14n83 ;
 	sh:targetClass rfd:CrudeSample .
 rfd:Cut a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n81 ;
-	sh:property _:c14n121 , _:c14n196 , _:c14n200 , _:c14n53 , _:c14n89 ;
+	sh:ignoredProperties _:c14n82 ;
+	sh:property _:c14n122 , _:c14n196 , _:c14n200 , _:c14n54 , _:c14n90 ;
 	sh:targetClass rfd:Cut .
 rfd:CutScheme a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n133 ;
-	sh:property _:c14n0 , _:c14n137 , _:c14n210 , _:c14n46 , _:c14n97 ;
+	sh:ignoredProperties _:c14n134 ;
+	sh:property _:c14n0 , _:c14n138 , _:c14n210 , _:c14n47 , _:c14n98 ;
 	sh:targetClass rfd:CutScheme .
 rfd:DataSource a sh:NodeShape ;
 	rdfs:comment "查表或估算物性的数据源（chemicals 库的方法名、JOBACK、系列内插值）" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n21 ;
-	sh:property _:c14n28 , _:c14n72 ;
+	sh:ignoredProperties _:c14n22 ;
+	sh:property _:c14n29 , _:c14n73 ;
 	sh:targetClass rfd:DataSource .
 rfd:DefinedMolecule a sh:NodeShape ;
 	rdfs:comment "显式分子" ;
 	sh:closed true ;
 	sh:ignoredProperties _:c14n33 ;
-	sh:property _:c14n101 , _:c14n109 , _:c14n117 , _:c14n122 , _:c14n138 , _:c14n183 , _:c14n186 , _:c14n199 , _:c14n51 , _:c14n55 , _:c14n69 , _:c14n8 , _:c14n86 , _:c14n96 ;
+	sh:property _:c14n102 , _:c14n110 , _:c14n118 , _:c14n133 , _:c14n139 , _:c14n184 , _:c14n186 , _:c14n199 , _:c14n52 , _:c14n56 , _:c14n70 , _:c14n87 , _:c14n9 , _:c14n97 ;
 	sh:targetClass rfd:DefinedMolecule .
 rfd:MethodEdition a sh:NodeShape ;
 	rdfs:comment "测试方法的一个版本" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n44 ;
-	sh:property _:c14n113 , _:c14n181 , _:c14n188 , _:c14n189 , _:c14n19 ;
+	sh:ignoredProperties _:c14n45 ;
+	sh:property _:c14n114 , _:c14n182 , _:c14n188 , _:c14n189 , _:c14n20 ;
 	sh:targetClass rfd:MethodEdition .
 rfd:MolecularLump a sh:NodeShape ;
 	rdfs:comment "集总：同系物 × 碳数的一格；物性取自代表分子，近似" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n47 ;
-	sh:property _:c14n13 , _:c14n160 , _:c14n164 , _:c14n171 , _:c14n175 , _:c14n191 , _:c14n192 , _:c14n38 , _:c14n50 , _:c14n87 , _:c14n98 ;
+	sh:ignoredProperties _:c14n48 ;
+	sh:property _:c14n14 , _:c14n161 , _:c14n165 , _:c14n172 , _:c14n176 , _:c14n191 , _:c14n192 , _:c14n38 , _:c14n51 , _:c14n88 , _:c14n99 ;
 	sh:targetClass rfd:MolecularLump .
 rfd:Procedure a sh:NodeShape ;
 	sh:closed false ;
-	sh:ignoredProperties _:c14n159 ;
-	sh:property _:c14n202 , _:c14n79 ;
+	sh:ignoredProperties _:c14n160 ;
+	sh:property _:c14n202 , _:c14n80 ;
 	sh:targetClass rfd:Procedure .
 rfd:ProcessUnit a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n167 ;
-	sh:property _:c14n110 , _:c14n112 , _:c14n161 , _:c14n190 , _:c14n94 ;
+	sh:ignoredProperties _:c14n168 ;
+	sh:property _:c14n111 , _:c14n113 , _:c14n162 , _:c14n190 , _:c14n95 ;
 	sh:targetClass rfd:ProcessUnit .
 rfd:ReactionProduct a sh:NodeShape ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n66 ;
-	sh:property _:c14n119 , _:c14n208 , _:c14n209 , _:c14n23 ;
+	sh:ignoredProperties _:c14n67 ;
+	sh:property _:c14n120 , _:c14n208 , _:c14n209 , _:c14n24 ;
 	sh:targetClass rfd:ReactionProduct .
 rfd:ReactionRule a sh:NodeShape ;
 	rdfs:comment "示意转化规则（直接脱硫路径）；转化率是合成参数" ;
 	sh:closed true ;
-	sh:ignoredProperties _:c14n180 ;
-	sh:property _:c14n10 , _:c14n103 , _:c14n105 , _:c14n106 , _:c14n151 , _:c14n168 , _:c14n20 , _:c14n34 , _:c14n42 ;
+	sh:ignoredProperties _:c14n181 ;
+	sh:property _:c14n104 , _:c14n106 , _:c14n107 , _:c14n11 , _:c14n152 , _:c14n169 , _:c14n21 , _:c14n34 , _:c14n43 ;
 	sh:targetClass rfd:ReactionRule .
 rfd:Species a sh:NodeShape ;
 	rdfs:comment "组分。分子式、摩尔质量、硫质量分数由 RDKit 从 SMILES 算出；沸点走 PropertyValue。" ;
 	sh:closed false ;
-	sh:ignoredProperties _:c14n31 ;
-	sh:property _:c14n123 , _:c14n15 , _:c14n150 , _:c14n163 , _:c14n173 , _:c14n29 , _:c14n30 , _:c14n52 , _:c14n7 , _:c14n99 ;
+	sh:ignoredProperties _:c14n1 ;
+	sh:property _:c14n100 , _:c14n123 , _:c14n151 , _:c14n16 , _:c14n164 , _:c14n174 , _:c14n30 , _:c14n31 , _:c14n53 , _:c14n8 ;
 	sh:targetClass rfd:Species .
 rfd:Stream a sh:NodeShape ;
 	sh:closed true ;
 	sh:ignoredProperties _:c14n126 ;
-	sh:property _:c14n143 , _:c14n156 , _:c14n18 , _:c14n32 , _:c14n63 , _:c14n93 ;
+	sh:property _:c14n144 , _:c14n157 , _:c14n19 , _:c14n32 , _:c14n64 , _:c14n94 ;
 	sh:targetClass rfd:Stream .
 rfd:Thing a sh:NodeShape ;
 	sh:closed false ;
-	sh:ignoredProperties _:c14n45 ;
-	sh:property _:c14n153 , _:c14n174 ;
+	sh:ignoredProperties _:c14n46 ;
+	sh:property _:c14n154 , _:c14n175 ;
 	sh:targetClass rfd:Thing .
 _:c14n0 sh:class rfd:Cut ;
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
 	sh:path rfd:cut .
-_:c14n1 sh:maxCount 1 ;
+_:c14n1 rdf:first oboInOwl:hasDbXref ;
+	rdf:rest _:c14n215 .
+_:c14n10 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path rdfs:label .
+_:c14n100 sh:description "同系物，SKOS 概念 rfd:series-<代码>" ;
+	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
-	sh:order 6 ;
+	sh:order 3 ;
+	sh:path rfd:series .
+_:c14n101 sh:datatype xsd:double ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path rfd:basis_mass_kg .
+_:c14n102 sh:datatype xsd:double ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path rfd:molar_mass .
+_:c14n103 rdf:first rfd:origin ;
+	rdf:rest _:c14n167 .
+_:c14n104 sh:datatype xsd:integer ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path rfd:h2_nu .
+_:c14n105 sh:maxCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
 	sh:path rfd:id .
-_:c14n10 sh:datatype xsd:double ;
+_:c14n106 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 8 ;
+	sh:path rdfs:label .
+_:c14n107 sh:class rfd:ReactionProduct ;
+	sh:nodeKind sh:IRI ;
+	sh:order 3 ;
+	sh:path rfd:product .
+_:c14n108 rdf:first rfd:from_sample ;
+	rdf:rest _:c14n198 .
+_:c14n109 rdf:first prov:wasAssociatedWith ;
+	rdf:rest _:c14n23 .
+_:c14n11 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:maxInclusive 1 ;
 	sh:minInclusive 0 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 5 ;
 	sh:path rfd:conversion .
-_:c14n100 sh:datatype xsd:double ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 3 ;
-	sh:path rfd:basis_mass_kg .
-_:c14n101 sh:datatype xsd:double ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 5 ;
-	sh:path rfd:molar_mass .
-_:c14n102 rdf:first rfd:origin ;
-	rdf:rest _:c14n166 .
-_:c14n103 sh:datatype xsd:integer ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 4 ;
-	sh:path rfd:h2_nu .
-_:c14n104 sh:maxCount 1 ;
-	sh:nodeKind sh:IRI ;
-	sh:order 2 ;
-	sh:path rfd:id .
-_:c14n105 sh:datatype xsd:string ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 8 ;
-	sh:path rdfs:label .
-_:c14n106 sh:class rfd:ReactionProduct ;
-	sh:nodeKind sh:IRI ;
-	sh:order 3 ;
-	sh:path rfd:product .
-_:c14n107 rdf:first rfd:from_sample ;
-	rdf:rest _:c14n198 .
-_:c14n108 rdf:first prov:wasAssociatedWith ;
-	rdf:rest _:c14n22 .
-_:c14n109 sh:datatype xsd:string ;
+_:c14n110 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:inchikey .
-_:c14n11 rdf:first rfd:inlet ;
-	rdf:rest _:c14n144 .
-_:c14n110 sh:datatype xsd:string ;
+_:c14n111 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path rdfs:label .
-_:c14n111 sh:class rfd:CalculationRun ;
+_:c14n112 sh:class rfd:CalculationRun ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 5 ;
 	sh:path prov:wasGeneratedBy .
-_:c14n112 sh:maxCount 1 ;
+_:c14n113 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 3 ;
 	sh:path rfd:id .
-_:c14n113 sh:datatype xsd:string ;
+_:c14n114 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path rfd:source .
-_:c14n114 rdf:first rdf:type ;
+_:c14n115 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n115 rdf:first rfd:approximate ;
-	rdf:rest _:c14n27 .
-_:c14n116 rdf:first rdf:type ;
+_:c14n116 rdf:first rfd:approximate ;
+	rdf:rest _:c14n28 .
+_:c14n117 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n117 sh:datatype xsd:double ;
+_:c14n118 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:maxInclusive 1 ;
 	sh:minInclusive 0 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 6 ;
 	sh:path rfd:sulfur_mass_fraction .
-_:c14n118 rdf:first rdf:type ;
+_:c14n119 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n119 sh:class rfd:Species ;
+_:c14n12 rdf:first rfd:inlet ;
+	rdf:rest _:c14n145 .
+_:c14n120 sh:class rfd:Species ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:species .
-_:c14n12 rdf:first prov:used ;
-	rdf:rest _:c14n108 .
-_:c14n120 rdf:first rfd:smiles ;
+_:c14n121 rdf:first rfd:smiles ;
 	rdf:rest rdf:nil .
-_:c14n121 sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ;
+_:c14n122 sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:fraction_type .
-_:c14n122 sh:maxCount 1 ;
-	sh:nodeKind sh:IRI ;
-	sh:order 3 ;
-	sh:path rfd:chebi_xref .
 _:c14n123 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:maxInclusive 1 ;
@@ -246,12 +249,9 @@ _:c14n127 sh:class rfd:Thing ;
 _:c14n128 rdf:first rfd:carbon_number ;
 	rdf:rest _:c14n219 .
 _:c14n129 rdf:first "reference" ;
-	rdf:rest _:c14n67 .
-_:c14n13 sh:datatype xsd:string ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 10 ;
-	sh:path rdfs:label .
+	rdf:rest _:c14n68 .
+_:c14n13 rdf:first prov:used ;
+	rdf:rest _:c14n109 .
 _:c14n130 sh:datatype xsd:integer ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
@@ -260,200 +260,203 @@ _:c14n130 sh:datatype xsd:integer ;
 _:c14n131 rdf:first rfd:smiles ;
 	rdf:rest _:c14n216 .
 _:c14n132 rdf:first "blend" ;
-	rdf:rest _:c14n58 .
-_:c14n133 rdf:first rdf:type ;
+	rdf:rest _:c14n59 .
+_:c14n133 sh:description "ChEBI 里 InChIKey 相同的条目（obo:CHEBI_<编号>），只作交叉引用。谓词用 oboInOwl:hasDbXref 而不用 skos:exactMatch：显式分子是个体、ChEBI 条目是类，SKOS 映射属性会把两边都推成 skos:Concept" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 3 ;
+	sh:path oboInOwl:hasDbXref .
+_:c14n134 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n134 rdf:first "withdrawn" ;
+_:c14n135 rdf:first "withdrawn" ;
 	rdf:rest rdf:nil .
-_:c14n135 sh:class rfd:Thing ;
+_:c14n136 sh:class rfd:Thing ;
 	sh:nodeKind sh:IRI ;
 	sh:order 1 ;
 	sh:path prov:used .
-_:c14n136 rdf:first prov:wasInformedBy ;
-	rdf:rest _:c14n147 .
-_:c14n137 sh:datatype xsd:integer ;
+_:c14n137 rdf:first prov:wasInformedBy ;
+	rdf:rest _:c14n148 .
+_:c14n138 sh:datatype xsd:integer ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path rfd:version .
-_:c14n138 sh:class sosa:Observation ;
+_:c14n139 sh:class sosa:Observation ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 11 ;
 	sh:path rfd:boiling_point .
-_:c14n139 rdf:first rfd:molar_mass ;
-	rdf:rest _:c14n78 .
-_:c14n14 rdf:first rfd:date ;
-	rdf:rest _:c14n64 .
-_:c14n140 rdf:first rdf:type ;
+_:c14n14 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 10 ;
+	sh:path rdfs:label .
+_:c14n140 rdf:first rfd:molar_mass ;
+	rdf:rest _:c14n79 .
+_:c14n141 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n141 rdf:first rfd:lab ;
-	rdf:rest _:c14n73 .
-_:c14n142 sh:datatype xsd:double ;
+_:c14n142 rdf:first rfd:lab ;
+	rdf:rest _:c14n74 .
+_:c14n143 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:comparison_tolerance .
-_:c14n143 sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ;
+_:c14n144 sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:fraction_type .
-_:c14n144 rdf:first rfd:is_current ;
-	rdf:rest _:c14n54 .
-_:c14n145 sh:datatype xsd:date ;
+_:c14n145 rdf:first rfd:is_current ;
+	rdf:rest _:c14n55 .
+_:c14n146 sh:datatype xsd:date ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 8 ;
 	sh:path rfd:date .
-_:c14n146 sh:class rfd:Thing ;
+_:c14n147 sh:class rfd:Thing ;
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
 	sh:path prov:generated .
-_:c14n147 rdf:first prov:wasRevisionOf ;
-	rdf:rest _:c14n95 .
-_:c14n148 rdf:first rfd:cut_start ;
-	rdf:rest _:c14n14 .
-_:c14n149 rdf:first rfd:supersedes ;
+_:c14n148 rdf:first prov:wasRevisionOf ;
+	rdf:rest _:c14n96 .
+_:c14n149 rdf:first rfd:cut_start ;
+	rdf:rest _:c14n15 .
+_:c14n15 rdf:first rfd:date ;
+	rdf:rest _:c14n65 .
+_:c14n150 rdf:first rfd:supersedes ;
 	rdf:rest _:c14n124 .
-_:c14n15 sh:datatype xsd:boolean ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 5 ;
-	sh:path rfd:approximate .
-_:c14n150 sh:class sosa:Observation ;
+_:c14n151 sh:class sosa:Observation ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 7 ;
 	sh:path rfd:boiling_point .
-_:c14n151 sh:datatype xsd:integer ;
+_:c14n152 sh:datatype xsd:integer ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path rfd:version .
-_:c14n152 sh:datatype xsd:string ;
+_:c14n153 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 5 ;
 	sh:path rfd:code_version .
-_:c14n153 sh:maxCount 1 ;
+_:c14n154 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:id .
-_:c14n154 sh:maxCount 1 ;
+_:c14n155 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 3 ;
 	sh:path qudt:unit .
-_:c14n155 rdf:first "HDS" ;
-	rdf:rest _:c14n172 .
-_:c14n156 sh:class rfd:CrudeSample ;
+_:c14n156 rdf:first "HDS" ;
+	rdf:rest _:c14n173 .
+_:c14n157 sh:class rfd:CrudeSample ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
 	sh:path rfd:from_sample .
-_:c14n157 sh:maxCount 1 ;
+_:c14n158 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 7 ;
 	sh:path rfd:id .
-_:c14n158 rdf:first sosa:usedProcedure ;
-	rdf:rest _:c14n84 .
-_:c14n159 rdf:first rdf:type ;
+_:c14n159 rdf:first sosa:usedProcedure ;
+	rdf:rest _:c14n85 .
+_:c14n16 sh:datatype xsd:boolean ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path rfd:approximate .
+_:c14n160 rdf:first rdf:type ;
 	rdf:rest _:c14n217 .
-_:c14n16 rdf:first "superseded" ;
-	rdf:rest _:c14n134 .
-_:c14n160 sh:datatype xsd:string ;
+_:c14n161 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:formula .
-_:c14n161 sh:in _:c14n207 ;
+_:c14n162 sh:in _:c14n207 ;
 	sh:maxCount 1 ;
 	sh:order 0 ;
 	sh:path rfd:unit_type .
-_:c14n162 rdf:first rfd:series ;
+_:c14n163 rdf:first rfd:series ;
 	rdf:rest _:c14n131 .
-_:c14n163 sh:datatype xsd:double ;
+_:c14n164 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:molar_mass .
-_:c14n164 sh:datatype xsd:double ;
+_:c14n165 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path rfd:molar_mass .
-_:c14n165 rdf:first "calculated" ;
+_:c14n166 rdf:first "calculated" ;
 	rdf:rest _:c14n129 .
-_:c14n166 rdf:first rfd:outlet ;
+_:c14n167 rdf:first rfd:outlet ;
 	rdf:rest _:c14n187 .
-_:c14n167 rdf:first rdf:type ;
+_:c14n168 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n168 sh:datatype xsd:boolean ;
+_:c14n169 sh:datatype xsd:boolean ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 6 ;
 	sh:path rfd:illustrative .
-_:c14n169 rdf:first rfd:boiling_point ;
+_:c14n17 rdf:first "superseded" ;
+	rdf:rest _:c14n135 .
+_:c14n170 rdf:first rfd:boiling_point ;
 	rdf:rest _:c14n128 .
-_:c14n17 rdf:first sosa:observedProperty ;
-	rdf:rest _:c14n158 .
-_:c14n170 rdf:first rfd:received_on ;
-	rdf:rest _:c14n3 .
-_:c14n171 sh:datatype xsd:integer ;
+_:c14n171 rdf:first rfd:received_on ;
+	rdf:rest _:c14n4 .
+_:c14n172 sh:datatype xsd:integer ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 5 ;
 	sh:path rfd:carbon_number .
-_:c14n172 rdf:first "BLENDER" ;
+_:c14n173 rdf:first "BLENDER" ;
 	rdf:rest rdf:nil .
-_:c14n173 sh:datatype xsd:string ;
+_:c14n174 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path rfd:formula .
-_:c14n174 sh:datatype xsd:string ;
+_:c14n175 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rdfs:label .
-_:c14n175 sh:datatype xsd:boolean ;
+_:c14n176 sh:datatype xsd:boolean ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 6 ;
 	sh:path rfd:approximate .
-_:c14n176 sh:datatype xsd:string ;
+_:c14n177 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path rdfs:label .
-_:c14n177 sh:in _:c14n26 ;
+_:c14n178 sh:in _:c14n27 ;
 	sh:maxCount 1 ;
 	sh:order 0 ;
 	sh:path rfd:kind .
-_:c14n178 rdf:first rfd:cut ;
+_:c14n179 rdf:first rfd:cut ;
 	rdf:rest _:c14n35 .
-_:c14n179 rdf:first rfd:sulfur_mass_fraction ;
-	rdf:rest _:c14n149 .
-_:c14n18 sh:class rfd:CalculationRun ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:IRI ;
-	sh:order 3 ;
-	sh:path prov:wasGeneratedBy .
-_:c14n180 rdf:first rdf:type ;
+_:c14n18 rdf:first sosa:observedProperty ;
+	rdf:rest _:c14n159 .
+_:c14n180 rdf:first rfd:sulfur_mass_fraction ;
+	rdf:rest _:c14n150 .
+_:c14n181 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n181 sh:maxCount 1 ;
+_:c14n182 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 3 ;
 	sh:path rfd:id .
-_:c14n182 rdf:first rfd:supersedes ;
+_:c14n183 rdf:first rfd:supersedes ;
 	rdf:rest rdf:nil .
-_:c14n183 sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ;
+_:c14n184 sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 10 ;
 	sh:path rfd:representation .
-_:c14n184 rdf:first rdf:type ;
-	rdf:rest _:c14n2 .
 _:c14n185 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
@@ -465,7 +468,7 @@ _:c14n186 sh:datatype xsd:integer ;
 	sh:order 8 ;
 	sh:path rfd:carbon_number .
 _:c14n187 rdf:first rfd:product ;
-	rdf:rest _:c14n24 .
+	rdf:rest _:c14n25 .
 _:c14n188 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
@@ -476,10 +479,11 @@ _:c14n189 sh:class rfd:MethodEdition ;
 	sh:nodeKind sh:IRI ;
 	sh:order 1 ;
 	sh:path rfd:supersedes .
-_:c14n19 sh:in _:c14n41 ;
+_:c14n19 sh:class rfd:CalculationRun ;
 	sh:maxCount 1 ;
-	sh:order 0 ;
-	sh:path rfd:status .
+	sh:nodeKind sh:IRI ;
+	sh:order 3 ;
+	sh:path prov:wasGeneratedBy .
 _:c14n190 sh:class rfd:Stream ;
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
@@ -500,7 +504,7 @@ _:c14n193 sh:datatype xsd:boolean ;
 	sh:path rfd:is_current .
 _:c14n194 rdf:first rfd:version ;
 	rdf:rest rdf:nil .
-_:c14n195 sh:in _:c14n59 ;
+_:c14n195 sh:in _:c14n60 ;
 	sh:maxCount 1 ;
 	sh:order 4 ;
 	sh:path rfd:origin .
@@ -510,28 +514,29 @@ _:c14n196 sh:datatype xsd:double ;
 	sh:order 2 ;
 	sh:path rfd:cut_end .
 _:c14n197 rdf:first rfd:species ;
-	rdf:rest _:c14n222 .
+	rdf:rest _:c14n221 .
 _:c14n198 rdf:first rfd:h2_nu ;
-	rdf:rest _:c14n25 .
+	rdf:rest _:c14n26 .
 _:c14n199 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path rfd:smiles .
-_:c14n2 rdf:first prov:generated ;
-	rdf:rest _:c14n201 .
-_:c14n20 sh:class rfd:Species ;
-	sh:maxCount 1 ;
+_:c14n2 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
-	sh:order 2 ;
-	sh:path rfd:reactant .
+	sh:order 6 ;
+	sh:path rfd:id .
+_:c14n20 sh:in _:c14n42 ;
+	sh:maxCount 1 ;
+	sh:order 0 ;
+	sh:path rfd:status .
 _:c14n200 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:cut_start .
 _:c14n201 rdf:first prov:startedAtTime ;
-	rdf:rest _:c14n12 .
+	rdf:rest _:c14n13 .
 _:c14n202 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
@@ -549,14 +554,14 @@ _:c14n204 sh:datatype xsd:double ;
 	sh:order 1 ;
 	sh:path rfd:mass_fraction .
 _:c14n205 rdf:first sosa:hasSimpleResult ;
-	rdf:rest _:c14n17 .
+	rdf:rest _:c14n18 .
 _:c14n206 sh:class rfd:Stream ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:of_stream .
 _:c14n207 rdf:first "CDU" ;
-	rdf:rest _:c14n155 .
+	rdf:rest _:c14n156 .
 _:c14n208 sh:datatype xsd:integer ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
@@ -566,70 +571,73 @@ _:c14n209 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
 	sh:path rfd:id .
-_:c14n21 rdf:first rdf:type ;
-	rdf:rest rdf:nil .
+_:c14n21 sh:class rfd:Species ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path rfd:reactant .
 _:c14n210 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 3 ;
 	sh:path rfd:id .
 _:c14n211 rdf:first rfd:representative_smiles ;
-	rdf:rest _:c14n162 .
+	rdf:rest _:c14n163 .
 _:c14n212 rdf:first rfd:representative_smiles ;
-	rdf:rest _:c14n120 .
+	rdf:rest _:c14n121 .
 _:c14n213 rdf:first rfd:inchikey ;
 	rdf:rest _:c14n212 .
-_:c14n214 rdf:first rfd:chebi_xref ;
+_:c14n214 rdf:first rfd:cas ;
 	rdf:rest _:c14n213 .
-_:c14n215 rdf:first rfd:cas ;
+_:c14n215 rdf:first rdf:type ;
 	rdf:rest _:c14n214 .
 _:c14n216 rdf:first rfd:source ;
 	rdf:rest _:c14n197 .
 _:c14n217 rdf:first rfd:source ;
 	rdf:rest _:c14n218 .
 _:c14n218 rdf:first rfd:status ;
-	rdf:rest _:c14n182 .
+	rdf:rest _:c14n183 .
 _:c14n219 rdf:first rfd:cas ;
-	rdf:rest _:c14n220 .
-_:c14n22 rdf:first prov:wasGeneratedBy ;
-	rdf:rest _:c14n136 .
-_:c14n220 rdf:first rfd:chebi_xref ;
-	rdf:rest _:c14n92 .
-_:c14n221 rdf:first rfd:inchikey ;
-	rdf:rest _:c14n11 .
-_:c14n222 rdf:first rfd:status ;
-	rdf:rest _:c14n179 .
-_:c14n23 sh:datatype xsd:string ;
+	rdf:rest _:c14n93 .
+_:c14n22 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n220 rdf:first rfd:inchikey ;
+	rdf:rest _:c14n12 .
+_:c14n221 rdf:first rfd:status ;
+	rdf:rest _:c14n180 .
+_:c14n222 rdf:first rdf:type ;
+	rdf:rest _:c14n3 .
+_:c14n23 rdf:first prov:wasGeneratedBy ;
+	rdf:rest _:c14n137 .
+_:c14n24 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 3 ;
 	sh:path rdfs:label .
-_:c14n24 rdf:first rfd:reactant ;
+_:c14n25 rdf:first rfd:reactant ;
+	rdf:rest _:c14n171 .
+_:c14n26 rdf:first rfd:illustrative ;
+	rdf:rest _:c14n220 .
+_:c14n27 rdf:first "cut" ;
+	rdf:rest _:c14n81 .
+_:c14n28 rdf:first rfd:basis_mass_kg ;
 	rdf:rest _:c14n170 .
-_:c14n25 rdf:first rfd:illustrative ;
-	rdf:rest _:c14n221 .
-_:c14n26 rdf:first "cut" ;
-	rdf:rest _:c14n80 .
-_:c14n27 rdf:first rfd:basis_mass_kg ;
-	rdf:rest _:c14n169 .
-_:c14n28 sh:datatype xsd:string ;
+_:c14n29 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rdfs:label .
-_:c14n29 sh:datatype xsd:integer ;
+_:c14n3 rdf:first prov:generated ;
+	rdf:rest _:c14n201 .
+_:c14n30 sh:datatype xsd:integer ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path rfd:carbon_number .
-_:c14n3 rdf:first rfd:representation ;
-	rdf:rest _:c14n211 .
-_:c14n30 sh:datatype xsd:string ;
+_:c14n31 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 9 ;
 	sh:path rdfs:label .
-_:c14n31 rdf:first rdf:type ;
-	rdf:rest _:c14n215 .
 _:c14n32 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 4 ;
@@ -641,7 +649,7 @@ _:c14n34 sh:maxCount 1 ;
 	sh:order 7 ;
 	sh:path rfd:id .
 _:c14n35 rdf:first rfd:cut_end ;
-	rdf:rest _:c14n148 .
+	rdf:rest _:c14n149 .
 _:c14n36 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
@@ -656,254 +664,248 @@ _:c14n38 sh:class sosa:Observation ;
 	sh:nodeKind sh:IRI ;
 	sh:order 8 ;
 	sh:path rfd:boiling_point .
-_:c14n39 sh:class prov:SoftwareAgent ;
+_:c14n39 rdf:first oboInOwl:hasDbXref ;
+	rdf:rest _:c14n222 .
+_:c14n4 rdf:first rfd:representation ;
+	rdf:rest _:c14n211 .
+_:c14n40 sh:class prov:SoftwareAgent ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 4 ;
 	sh:path prov:wasAssociatedWith .
-_:c14n4 sh:datatype xsd:string ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 8 ;
-	sh:path rdfs:label .
-_:c14n40 sh:maxCount 1 ;
+_:c14n41 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 2 ;
 	sh:path rfd:id .
-_:c14n41 rdf:first "current" ;
-	rdf:rest _:c14n16 .
-_:c14n42 sh:description "系列概念（rfd:series-<代码>）或组分" ;
+_:c14n42 rdf:first "current" ;
+	rdf:rest _:c14n17 .
+_:c14n43 sh:description "系列概念（rfd:series-<代码>）或组分" ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 1 ;
 	sh:path rfd:applies_to .
-_:c14n43 rdf:first rfd:formula ;
-	rdf:rest _:c14n56 .
-_:c14n44 rdf:first rdf:type ;
+_:c14n44 rdf:first rfd:formula ;
+	rdf:rest _:c14n57 .
+_:c14n45 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n45 rdf:first qudt:unit ;
-	rdf:rest _:c14n184 .
-_:c14n46 sh:datatype xsd:string ;
+_:c14n46 rdf:first qudt:unit ;
+	rdf:rest _:c14n39 .
+_:c14n47 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path rdfs:label .
-_:c14n47 rdf:first rdf:type ;
+_:c14n48 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n48 sh:class sosa:ObservableProperty ;
+_:c14n49 sh:class sosa:ObservableProperty ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 1 ;
 	sh:path sosa:observedProperty .
-_:c14n49 sh:class rfd:CalculationRun ;
+_:c14n5 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 8 ;
+	sh:path rdfs:label .
+_:c14n50 sh:class rfd:CalculationRun ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 6 ;
 	sh:path prov:wasInformedBy .
-_:c14n5 rdf:first rfd:of_stream ;
-	rdf:rest _:c14n102 .
-_:c14n50 sh:datatype xsd:string ;
+_:c14n51 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path rfd:representative_smiles .
-_:c14n51 sh:datatype xsd:boolean ;
+_:c14n52 sh:datatype xsd:boolean ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 9 ;
 	sh:path rfd:approximate .
-_:c14n52 sh:maxCount 1 ;
+_:c14n53 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 8 ;
 	sh:path rfd:id .
-_:c14n53 sh:maxCount 1 ;
+_:c14n54 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 3 ;
 	sh:path rfd:id .
-_:c14n54 rdf:first rfd:kind ;
-	rdf:rest _:c14n141 .
-_:c14n55 sh:description "同系物，SKOS 概念 rfd:series-<代码>" ;
+_:c14n55 rdf:first rfd:kind ;
+	rdf:rest _:c14n142 .
+_:c14n56 sh:description "同系物，SKOS 概念 rfd:series-<代码>" ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 7 ;
 	sh:path rfd:series .
-_:c14n56 rdf:first rfd:fraction_type ;
-	rdf:rest _:c14n107 .
-_:c14n57 sh:datatype xsd:date ;
+_:c14n57 rdf:first rfd:fraction_type ;
+	rdf:rest _:c14n108 .
+_:c14n58 sh:datatype xsd:date ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 0 ;
 	sh:path rfd:received_on .
-_:c14n58 rdf:first "correction" ;
+_:c14n59 rdf:first "correction" ;
 	rdf:rest rdf:nil .
-_:c14n59 rdf:first "measured" ;
-	rdf:rest _:c14n165 .
-_:c14n6 sh:datatype xsd:string ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 1 ;
-	sh:path rdfs:label .
-_:c14n60 sh:maxCount 1 ;
+_:c14n6 rdf:first rfd:of_stream ;
+	rdf:rest _:c14n103 .
+_:c14n60 rdf:first "measured" ;
+	rdf:rest _:c14n166 .
+_:c14n61 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 3 ;
 	sh:path rfd:id .
-_:c14n61 rdf:first rfd:conversion ;
-	rdf:rest _:c14n178 .
-_:c14n62 rdf:first rfd:comparison_tolerance ;
-	rdf:rest _:c14n61 .
-_:c14n63 sh:datatype xsd:double ;
+_:c14n62 rdf:first rfd:conversion ;
+	rdf:rest _:c14n179 .
+_:c14n63 rdf:first rfd:comparison_tolerance ;
+	rdf:rest _:c14n62 .
+_:c14n64 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:basis_mass_kg .
-_:c14n64 rdf:first rfd:entry ;
-	rdf:rest _:c14n43 .
-_:c14n65 sh:class rfd:Species ;
+_:c14n65 rdf:first rfd:entry ;
+	rdf:rest _:c14n44 .
+_:c14n66 sh:class rfd:Species ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:species .
-_:c14n66 rdf:first rdf:type ;
+_:c14n67 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n67 rdf:first "estimated" ;
+_:c14n68 rdf:first "estimated" ;
 	rdf:rest rdf:nil .
-_:c14n68 rdf:first rfd:applies_to ;
-	rdf:rest _:c14n115 .
-_:c14n69 sh:maxCount 1 ;
+_:c14n69 rdf:first rfd:applies_to ;
+	rdf:rest _:c14n116 .
+_:c14n7 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path rdfs:label .
+_:c14n70 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 12 ;
 	sh:path rfd:id .
-_:c14n7 sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:IRI ;
-	sh:order 6 ;
-	sh:path rfd:representation .
-_:c14n70 sh:maxCount 1 ;
+_:c14n71 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 9 ;
 	sh:path rfd:id .
-_:c14n71 rdf:first rdf:type ;
+_:c14n72 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n72 sh:maxCount 1 ;
+_:c14n73 sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 0 ;
 	sh:path rfd:id .
-_:c14n73 rdf:first rfd:mass_fraction ;
-	rdf:rest _:c14n139 .
-_:c14n74 rdf:first rdf:type ;
+_:c14n74 rdf:first rfd:mass_fraction ;
+	rdf:rest _:c14n140 .
+_:c14n75 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n75 sh:datatype xsd:string ;
+_:c14n76 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 3 ;
 	sh:path rdfs:label .
-_:c14n76 sh:class rfd:Procedure ;
+_:c14n77 sh:class rfd:Procedure ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 5 ;
 	sh:path sosa:usedProcedure .
-_:c14n77 sh:datatype xsd:string ;
+_:c14n78 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path rfd:analyst .
-_:c14n78 rdf:first rfd:nu ;
-	rdf:rest _:c14n5 .
-_:c14n79 sh:datatype xsd:string ;
+_:c14n79 rdf:first rfd:nu ;
+	rdf:rest _:c14n6 .
+_:c14n8 sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 6 ;
+	sh:path rfd:representation .
+_:c14n80 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rdfs:label .
-_:c14n8 sh:datatype xsd:string ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 4 ;
-	sh:path rfd:formula .
-_:c14n80 rdf:first "hds" ;
+_:c14n81 rdf:first "hds" ;
 	rdf:rest _:c14n132 .
-_:c14n81 rdf:first rdf:type ;
+_:c14n82 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n82 sh:datatype xsd:string ;
+_:c14n83 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:lab .
-_:c14n83 sh:datatype xsd:double ;
+_:c14n84 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path sosa:hasSimpleResult .
-_:c14n84 rdf:first rfd:analyst ;
-	rdf:rest _:c14n68 .
-_:c14n85 rdf:first rdf:type ;
+_:c14n85 rdf:first rfd:analyst ;
+	rdf:rest _:c14n69 .
+_:c14n86 rdf:first rdf:type ;
 	rdf:rest rdf:nil .
-_:c14n86 sh:datatype xsd:string ;
+_:c14n87 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 2 ;
 	sh:path rfd:cas .
-_:c14n87 sh:datatype xsd:double ;
+_:c14n88 sh:datatype xsd:double ;
 	sh:maxCount 1 ;
 	sh:maxInclusive 1 ;
 	sh:minInclusive 0 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 3 ;
 	sh:path rfd:sulfur_mass_fraction .
-_:c14n88 sh:class rfd:Composition ;
+_:c14n89 sh:class rfd:Composition ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
 	sh:order 4 ;
 	sh:path prov:wasRevisionOf .
-_:c14n89 sh:datatype xsd:string ;
+_:c14n9 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path rfd:formula .
+_:c14n90 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 4 ;
 	sh:path rdfs:label .
-_:c14n9 sh:datatype xsd:string ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:Literal ;
-	sh:order 7 ;
-	sh:path rdfs:label .
-_:c14n90 sh:class rfd:CompositionEntry ;
+_:c14n91 sh:class rfd:CompositionEntry ;
 	sh:nodeKind sh:IRI ;
 	sh:order 6 ;
 	sh:path rfd:entry .
-_:c14n91 sh:datatype xsd:string ;
+_:c14n92 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 7 ;
 	sh:path rfd:lab .
-_:c14n92 rdf:first rfd:code_version ;
-	rdf:rest _:c14n62 .
-_:c14n93 sh:datatype xsd:string ;
+_:c14n93 rdf:first rfd:code_version ;
+	rdf:rest _:c14n63 .
+_:c14n94 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 5 ;
 	sh:path rdfs:label .
-_:c14n94 sh:class rfd:Stream ;
+_:c14n95 sh:class rfd:Stream ;
 	sh:nodeKind sh:IRI ;
 	sh:order 1 ;
 	sh:path rfd:inlet .
-_:c14n95 rdf:first sosa:hasFeatureOfInterest ;
+_:c14n96 rdf:first sosa:hasFeatureOfInterest ;
 	rdf:rest _:c14n205 .
-_:c14n96 sh:datatype xsd:string ;
+_:c14n97 sh:datatype xsd:string ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 13 ;
 	sh:path rdfs:label .
-_:c14n97 sh:datatype xsd:boolean ;
+_:c14n98 sh:datatype xsd:boolean ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:Literal ;
 	sh:order 1 ;
 	sh:path rfd:illustrative .
-_:c14n98 sh:description "同系物，SKOS 概念 rfd:series-<代码>" ;
-	sh:maxCount 1 ;
-	sh:nodeKind sh:IRI ;
-	sh:order 4 ;
-	sh:path rfd:series .
 _:c14n99 sh:description "同系物，SKOS 概念 rfd:series-<代码>" ;
 	sh:maxCount 1 ;
 	sh:nodeKind sh:IRI ;
-	sh:order 3 ;
+	sh:order 4 ;
 	sh:path rfd:series .
 

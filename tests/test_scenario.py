@@ -141,3 +141,14 @@ def test_edition_status_agrees_with_supersedes(scenario):
     assert replaced <= set(eds)
     for e in eds.values():
         assert (e.status == "superseded") == (e.id in replaced), e.id
+
+
+def test_chebi_ids_reach_rdf_as_xrefs(scenario):
+    """Only explicit molecules carry a ChEBI id; each one is an oboInOwl:hasDbXref to the OBO IRI in the instance graph."""
+    ns = scenario.meta.namespace
+    triples = {(s.value, p.value, o.value) for s, p, o in instance_triples(scenario)}
+    xrefs = {s.id: s.chebi_xref for s in scenario.species.values() if s.chebi_xref}
+    assert xrefs["thiophene"] == "CHEBI:30856"
+    for sid, curie in xrefs.items():
+        assert scenario.species[sid].kind == "molecule", sid
+        assert (ns + sid, iri("oboInOwl:hasDbXref").value, iri(curie).value) in triples, sid

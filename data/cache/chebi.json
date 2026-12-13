@@ -1,0 +1,42 @@
+{
+ "FCEHBMOGCRZNNI-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:35858",
+  "name": "1-benzothiophene"
+ },
+ "GVEDOIATHPCYGS-UHFFFAOYSA-N": {
+  "chebi": null,
+  "name": null
+ },
+ "IJDNQMDRQITEOD-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:37808",
+  "name": "butane"
+ },
+ "IYYZUPMFVPLQIF-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:23681",
+  "name": "dibenzothiophene"
+ },
+ "MYAQZIAVOLKEGW-UHFFFAOYSA-N": {
+  "chebi": null,
+  "name": null
+ },
+ "RWSOTUBLDIXVET-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:16136",
+  "name": "hydrogen sulfide"
+ },
+ "UFHFLCQGNIYNRP-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:18276",
+  "name": "dihydrogen"
+ },
+ "YNQLUTRBYVCPMQ-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:16101",
+  "name": "ethylbenzene"
+ },
+ "YTPLMLYBLZKORZ-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:30856",
+  "name": "thiophene"
+ },
+ "ZUOUZKKEUPVFJK-UHFFFAOYSA-N": {
+  "chebi": "CHEBI:17097",
+  "name": "biphenyl"
+ }
+}

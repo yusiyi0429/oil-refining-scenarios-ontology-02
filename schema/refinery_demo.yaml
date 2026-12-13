@@ -15,6 +15,7 @@ prefixes:
   unit: http://qudt.org/vocab/unit/
   skos: http://www.w3.org/2004/02/skos/core#
   rdfs: http://www.w3.org/2000/01/rdf-schema#
+  oboInOwl: http://www.geneontology.org/formats/oboInOwl#
 default_prefix: rfd
 default_range: string
 imports:
@@ -129,7 +130,9 @@ slots:
   inchikey: {}
   cas: {}
   chebi_xref:
+    slot_uri: oboInOwl:hasDbXref
     range: uriorcurie
+    description: ChEBI 里 InChIKey 相同的条目（obo:CHEBI_<编号>），只作交叉引用。谓词用 oboInOwl:hasDbXref 而不用 skos:exactMatch：显式分子是个体、ChEBI 条目是类，SKOS 映射属性会把两边都推成 skos:Concept
   series:
     range: uriorcurie
     description: 同系物，SKOS 概念 rfd:series-<代码>

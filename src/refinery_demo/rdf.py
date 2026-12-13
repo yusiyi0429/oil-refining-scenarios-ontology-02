@@ -36,6 +36,8 @@ PREFIXES = {
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "linkml": "https://w3id.org/linkml/",
+    "oboInOwl": "http://www.geneontology.org/formats/oboInOwl#",
+    "CHEBI": "http://purl.obolibrary.org/obo/CHEBI_",
 }
 RDF_TYPE = NamedNode(PREFIXES["rdf"] + "type")
 XSD = PREFIXES["xsd"]
@@ -98,6 +100,7 @@ def instance_triples(sc: Scenario) -> list[Triple]:
         add(sp.id, "rfd:smiles" if sp.kind == "molecule" else "rfd:representative_smiles", sp.smiles)
         add(sp.id, "rfd:inchikey", sp.inchikey)
         add(sp.id, "rfd:cas", sp.cas)
+        add(sp.id, "oboInOwl:hasDbXref", sp.chebi_xref and iri(sp.chebi_xref))
         add(sp.id, "rfd:series", ref(sp.series and f"series-{sp.series}"))
         add(sp.id, "rfd:carbon_number", sp.carbon_number)
         add(sp.id, "rfd:approximate", sp.approximate)

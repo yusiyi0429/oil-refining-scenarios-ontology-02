@@ -76,6 +76,8 @@ linkml_meta = LinkMLMeta({'default_prefix': 'rfd',
      'name': 'refinery_demo',
      'prefixes': {'linkml': {'prefix_prefix': 'linkml',
                              'prefix_reference': 'https://w3id.org/linkml/'},
+                  'oboInOwl': {'prefix_prefix': 'oboInOwl',
+                               'prefix_reference': 'http://www.geneontology.org/formats/oboInOwl#'},
                   'prov': {'prefix_prefix': 'prov',
                            'prefix_reference': 'http://www.w3.org/ns/prov#'},
                   'qudt': {'prefix_prefix': 'qudt',
@@ -154,7 +156,7 @@ class DefinedMolecule(Species):
     smiles: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
     inchikey: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
     cas: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
-    chebi_xref: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
+    chebi_xref: Optional[str] = Field(default=None, description="""ChEBI 里 InChIKey 相同的条目（obo:CHEBI_<编号>），只作交叉引用。谓词用 oboInOwl:hasDbXref 而不用 skos:exactMatch：显式分子是个体、ChEBI 条目是类，SKOS 映射属性会把两边都推成 skos:Concept""", json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule'], 'slot_uri': 'oboInOwl:hasDbXref'} })
     formula: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     molar_mass: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
     sulfur_mass_fraction: Optional[float] = Field(default=None, ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })

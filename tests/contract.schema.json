@@ -27,6 +27,7 @@
         "smiles": {"type": "string"},
         "inchikey": {"type": "string"},
         "cas": {"type": "string"},
+        "chebi_xref": {"type": "string", "pattern": "^CHEBI:[0-9]+$"},
         "series": {"type": "string"},
         "carbon_number": {"type": "integer"},
         "representative_smiles": {"type": "string"},

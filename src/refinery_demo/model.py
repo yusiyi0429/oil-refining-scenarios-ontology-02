@@ -27,6 +27,7 @@ class Species:
     boiling_point: str  # PropertyValue id
     inchikey: str | None = None
     cas: str | None = None
+    chebi_xref: str | None = None  # CURIE, e.g. CHEBI:30856
     series: str | None = None
     carbon_number: int | None = None
     representative_smiles: str | None = None
