@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { FRACTION_TYPES, type Composition as Comp, type Species, type Stream } from '../contract';
 import { currentComposition, fmt, formatValue, hdsFates, labelOf, REFRACTORY, titleOf, type Index, type Views } from '../data';
 import { useApp, type CompView, type Target } from '../state';
-import { ApproxMark, IdRow, mix, ORIGIN_LABEL, OriginMark, reveal, useTheme, type Theme } from '../ui';
+import { ApproxMark, arrowStep, IdRow, mix, ORIGIN_LABEL, OriginMark, reveal, useTheme, type Theme } from '../ui';
 import { IssueCallouts } from './IssueCallouts';
 
 echarts.use([CustomChart, GridComponent, TooltipComponent, SVGRenderer]);
@@ -225,13 +225,27 @@ function Chart({ grid, metric, max, selected, onPick }: { grid: Grid; metric: Me
     chart.current?.setOption(chartOption(grid, metric, max, selected, theme), { notMerge: true });
   }, [grid, metric, max, selected, theme]);
 
+  // each cell picks its first member, as a click does; rows top down, then carbon number
+  const cells = useMemo(
+    () => new Map([...grid.cells].sort((a, b) => a.row - b.row || a.col - b.col).flatMap((c) => (c.members[0] ? [[c.members[0].species.id, { x: c.col, y: c.row }] as const] : []))),
+    [grid],
+  );
+  const at = grid.cells.find((c) => c.members.some((m) => m.species.id === selected))?.members[0]?.species.id;
+
   return (
     <div
       className="heatmap"
       ref={box}
       style={{ height: grid.rows.length * ROW_H + 30 }}
-      role="img"
-      aria-label={`同系物 × 碳数，${metric === 'mass' ? '质量分数' : '硫含量'}`}
+      role="application"
+      tabIndex={0}
+      aria-label={`同系物 × 碳数，${metric === 'mass' ? '质量分数' : '硫含量'}；方向键在格子间移动，所选组分的详情在图下`}
+      onKeyDown={(e) => {
+        const next = arrowStep(cells, at, e.key);
+        if (next === undefined) return;
+        e.preventDefault();
+        onPick(next);
+      }}
     />
   );
 }

@@ -17,7 +17,7 @@ import {
   type Index,
 } from '../data';
 import { placeOf, useApp, type Target } from '../state';
-import { IdRow, ORIGIN_LABEL, ORIGIN_PATH, useTheme, type Theme } from '../ui';
+import { arrowStep, IdRow, ORIGIN_LABEL, ORIGIN_PATH, useTheme, type Theme } from '../ui';
 
 const PREDICATE_LABEL: Record<string, string> = {
   wasInformedBy: '由运行得出',
@@ -346,6 +346,14 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
     if (!core) return;
     core.nodes().removeClass('picked');
     if (picked && picked !== root) core.getElementById(picked).addClass('picked');
+    // a pick made with the arrow keys may sit below the fold of a tall chain
+    const el = box.current;
+    if (!el || document.activeElement !== el || picked === undefined) return;
+    const bb = core.getElementById(picked).renderedBoundingBox();
+    const top = el.getBoundingClientRect().top + bb.y1 - 8;
+    const below = top + bb.h + 16 - innerHeight;
+    const above = top - (document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0);
+    if (below > 0 || above < 0) scrollBy({ top: above < 0 ? above : below });
   }, [picked, root, chain, theme]);
 
   return (
@@ -354,8 +362,15 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
         className="prov-graph"
         ref={box}
         style={{ height: layout.rows * ROW_H + 24, minWidth: (layout.breadth * (NODE_W + GAP_X) * MIN_LABEL_PX) / FONT + 32 }}
-        role="img"
-        aria-label={`出处：${chain.nodes.map((n) => labelOf(ix, n)).join('，')}`}
+        role="application"
+        tabIndex={0}
+        aria-label={`出处图，${chain.nodes.length} 个节点；方向键在节点间移动，所选节点的详情在图下`}
+        onKeyDown={(e) => {
+          const next = arrowStep(layout.position, picked ?? root, e.key);
+          if (next === undefined) return;
+          e.preventDefault();
+          onPick(next);
+        }}
       />
     </div>
   );
@@ -419,7 +434,9 @@ function NodeFacts({ id }: { id: string }) {
   return (
     <section className="node-facts">
       <header>
-        <h3 title={titleOf(ix, id)}>{labelOf(ix, id)}</h3>
+        <h3 title={titleOf(ix, id)} aria-live="polite">
+          {labelOf(ix, id)}
+        </h3>
         {place && place.target.kind !== 'none' ? (
           <button type="button" className="link" onClick={() => dispatch({ type: 'open', id })}>
             转到{labelOf(ix, place.target.id)}

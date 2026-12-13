@@ -131,6 +131,29 @@ export function reveal(id: string): void {
   document.getElementById(id)?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
 }
 
+const ARROWS: Record<string, readonly [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
+/**
+ * Arrow keys over things a canvas draws, which Tab cannot reach one by one: from `from`, the nearest
+ * point the arrow points at, straight ahead counting more than sideways; the first point when `from`
+ * is not among them; undefined for any other key or when nothing lies that way.
+ */
+export function arrowStep(points: Map<string, { x: number; y: number }>, from: string | undefined, key: string): string | undefined {
+  const dir = ARROWS[key];
+  if (!dir) return undefined;
+  const at = from === undefined ? undefined : points.get(from);
+  if (!at) return points.keys().next().value;
+  let best: string | undefined;
+  let score = Infinity;
+  for (const [id, p] of points) {
+    const [dx, dy] = [p.x - at.x, p.y - at.y];
+    const ahead = dx * dir[0] + dy * dir[1];
+    const aside = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
+    if (ahead > 0 && ahead + 2 * aside < score) [best, score] = [id, ahead + 2 * aside];
+  }
+  return best;
+}
+
 // ---------------------------------------------------------------- theme colours for ECharts / Cytoscape
 
 export interface Theme {
