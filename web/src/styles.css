@@ -472,7 +472,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   :root { --h-ctl: 44px; --topbar-h: 56px; }
   /* two rows: pages, then the workspace's dataset and version */
   .topbar { flex-wrap: wrap; gap: 0 4px; padding: 0 8px; }
-  .topbar .spacer { flex-basis: 100%; }
+  .page-workspace .topbar .spacer { flex-basis: 100%; }
   .topbar .seg.version { margin-left: auto; }
   .topbar .spacer ~ :is(.dataset, .seg, button.tag) { margin-bottom: 6px; }
   .brand span { display: none; }
@@ -494,6 +494,10 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   .qlist ol { grid-auto-flow: column; grid-auto-columns: minmax(208px, 72%); overflow-x: auto; scroll-snap-type: x mandatory; }
   .qlist li { scroll-snap-align: start; }
   .balance { grid-template-columns: minmax(0, 1fr); }
+  /* the matrix scrolls sideways under its rule ids */
+  .matrix tbody th { position: sticky; left: 0; z-index: 1; background: var(--y-surface-100); }
+  .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--y-surface-100); }
+  .matrix tbody th > span:last-child { display: none; }
   .issue-list li { grid-template-columns: minmax(0, 1fr); }
   .issue-list li .btn { justify-self: start; }
 }
