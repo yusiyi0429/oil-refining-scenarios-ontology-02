@@ -311,7 +311,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .rows.static li + li { border-top: 1px solid var(--y-line); }
 .rows.static li > :first-child { margin-right: auto; }
 
-/* ---------------------------------------------------------------- validation page */
+/* ---------------------------------------------------------------- validation and mapping pages */
 .page { display: grid; gap: 1px; align-self: start; background: var(--y-line); }
 .table-scroll { overflow-x: auto; }
 .matrix { width: 100%; border-collapse: collapse; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
@@ -341,6 +341,21 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .issue .title { font-weight: 600; }
 .issue .msg { padding-left: 16px; color: var(--y-muted); overflow-wrap: anywhere; }
 .issue .where { padding-left: 16px; color: var(--y-muted); font-size: var(--t-xs); }
+.maps { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.maps th { padding: 12px 16px; border-bottom: 1px solid var(--y-line); color: var(--y-muted); text-align: left; font: 500 var(--t-xs)/1.2 var(--font-text); white-space: nowrap; }
+.maps td { padding: 12px 16px; border-bottom: 1px solid var(--y-line); vertical-align: top; }
+.maps td > :is(b, code, a, .tag, .obj) { display: flex; width: fit-content; max-width: 100%; }
+.maps td > * + * { margin-top: 4px; }
+.maps td code, .maps td .id-link { color: var(--y-muted); font: 400 var(--t-xs)/1.5 var(--font-mono); }
+/* local CURIEs and predicates stay whole; only the long upper-ontology IRIs may break */
+.maps td:nth-child(-n+2) { white-space: nowrap; }
+.maps td:nth-child(3) { min-width: 200px; max-width: 280px; }
+.maps td:nth-child(3) :is(code, .id-link) { overflow-wrap: anywhere; }
+.maps .obj { align-items: center; gap: 8px; }
+.maps .basis { min-width: 280px; }
+.maps .basis > span { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.maps .basis > .muted { font-size: var(--t-xs); line-height: 1.6; }
+.tag.pending { border-color: currentColor; color: var(--c-warning); }
 
 /* ---------------------------------------------------------------- react flow */
 .react-flow .react-flow__handle { opacity: 0; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; }

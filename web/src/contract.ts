@@ -230,6 +230,26 @@ export interface Validation {
   datasets: ValidationDataset[];
 }
 
+/** One SSSOM row (mappings.json, contract §4). object_id starting with UNVERIFIED is a placeholder, not a CURIE. */
+export interface Mapping {
+  subject_id: string;
+  subject_label: string;
+  predicate_id: string;
+  object_id: string;
+  object_label: string;
+  mapping_justification: string;
+  object_source?: string;
+  object_source_version?: string;
+  mapping_date?: string;
+  comment?: string;
+}
+export const UNVERIFIED = 'TODO-verify:';
+
+export interface Mappings {
+  curie_map: Record<string, string>;
+  mappings: Mapping[];
+}
+
 export interface Query {
   id: string;
   title: string;
@@ -551,4 +571,29 @@ export function parseQueries(v: unknown): Query[] {
     const o = record(x, p);
     return { id: str(o, 'id', p), title: str(o, 'title', p), question: str(o, 'question', p), sparql: str(o, 'sparql', p) };
   });
+}
+
+export function parseMappings(v: unknown): Mappings {
+  const p = 'mappings.json';
+  const o = record(v, p);
+  const curies = record(o['curie_map'], `${p}.curie_map`);
+  return {
+    curie_map: Object.fromEntries(Object.keys(curies).map((k) => [k, str(curies, k, `${p}.curie_map`)])),
+    mappings: list(o['mappings'], `${p}.mappings`, (x, xp) => {
+      const r = record(x, xp);
+      const optional = (k: string) => opt(r, k, (y, key) => str(y, key, xp));
+      return {
+        subject_id: str(r, 'subject_id', xp),
+        subject_label: str(r, 'subject_label', xp),
+        predicate_id: str(r, 'predicate_id', xp),
+        object_id: str(r, 'object_id', xp),
+        object_label: str(r, 'object_label', xp),
+        mapping_justification: str(r, 'mapping_justification', xp),
+        ...optional('object_source'),
+        ...optional('object_source_version'),
+        ...optional('mapping_date'),
+        ...optional('comment'),
+      };
+    }),
+  };
 }

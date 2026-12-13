@@ -8,9 +8,10 @@ import { ValidationPage } from './views/ValidationPage';
 import { Workspace } from './views/Workspace';
 
 const QueryPage = lazy(() => import('./views/QueryPage').then((m) => ({ default: m.QueryPage })));
+const MappingsPage = lazy(() => import('./views/MappingsPage').then((m) => ({ default: m.MappingsPage })));
 
-type Page = 'workspace' | 'validation' | 'query';
-const PAGES: Record<string, Page> = { '#validation': 'validation', '#query': 'query' };
+type Page = 'workspace' | 'validation' | 'query' | 'mappings';
+const PAGES: Record<string, Page> = { '#validation': 'validation', '#query': 'query', '#mappings': 'mappings' };
 const pageOf = (): Page => PAGES[location.hash] ?? 'workspace';
 function subscribeHash(cb: () => void) {
   window.addEventListener('hashchange', cb);
@@ -126,6 +127,7 @@ function Workbench({ data, views, versions }: { data: Data; views: Views; versio
     ['workspace', '#', '工作区'],
     ['validation', '#validation', '校验'],
     ['query', '#query', '查询'],
+    ['mappings', '#mappings', '映射'],
   ];
 
   return (
@@ -179,11 +181,15 @@ function Workbench({ data, views, versions }: { data: Data; views: Views; versio
         </header>
         {page === 'workspace' ? <Workspace problems={problems} /> : null}
         {page === 'validation' ? <ValidationPage /> : null}
-        {page === 'query' ? (
+        {page === 'query' || page === 'mappings' ? (
           <Suspense fallback={<Spinner />}>
-            <main className="query">
-              <QueryPage />
-            </main>
+            {page === 'query' ? (
+              <main className="query">
+                <QueryPage />
+              </main>
+            ) : (
+              <MappingsPage />
+            )}
           </Suspense>
         ) : null}
       </div>
