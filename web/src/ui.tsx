@@ -1,8 +1,9 @@
 // Small shared pieces: origin and severity marks, the popover, the copyable id row,
 // and the resolved theme colours that the canvas/SVG libraries need as plain strings.
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Origin, Severity } from './contract';
 import { useApp } from './state';
+import { useScheme } from './theme';
 
 export const ORIGIN_LABEL: Record<Origin, string> = {
   measured: '实测',
@@ -158,17 +159,11 @@ function readTheme(): Theme {
   };
 }
 
-const dark = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : undefined;
-function subscribe(cb: () => void) {
-  dark?.addEventListener('change', cb);
-  return () => dark?.removeEventListener('change', cb);
-}
-
+/** The colours of the light or dark theme; the theme module sets data-theme before React hears of a change. */
 export function useTheme(): Theme {
-  const isDark = useSyncExternalStore(subscribe, () => dark?.matches ?? false);
-  const [theme, setTheme] = useState(readTheme);
-  useEffect(() => setTheme(readTheme()), [isDark]);
-  return theme;
+  const scheme = useScheme();
+  // the scheme only keys the memo: the values come from the CSS it switched
+  return useMemo(readTheme, [scheme]);
 }
 
 /** Mix two #rrggbb colours: t = 0 gives a, t = 1 gives b. */

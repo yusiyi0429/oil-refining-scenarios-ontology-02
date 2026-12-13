@@ -3,6 +3,7 @@ import { ContractError } from './contract';
 import { datasetViews, deviations, loadData, versionsOf, type Data, type Views } from './data';
 import { issueMaps, issuesOf, worst } from './issues';
 import { Ctx, initialState, reduce, useApp, type Action, type State } from './state';
+import { setScheme, useScheme } from './theme';
 import { Popover, SeverityMark, Spinner } from './ui';
 import { ValidationPage } from './views/ValidationPage';
 import { Workspace } from './views/Workspace';
@@ -77,6 +78,26 @@ function VersionSwitch() {
         );
       })}
     </div>
+  );
+}
+
+/** Light or dark; the choice is kept for the next visit. The icon shows where a click goes. */
+function ThemeToggle() {
+  const dark = useScheme() === 'dark';
+  const label = dark ? '切换到浅色' : '切换到深色';
+  return (
+    <button type="button" className="icon-btn" aria-label={label} title={label} onClick={() => setScheme(dark ? 'light' : 'dark')}>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        {dark ? (
+          <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" />
+          </g>
+        ) : (
+          <path d="M13.5 9.6A5.6 5.6 0 016.4 2.5a5.6 5.6 0 107.1 7.1z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        )}
+      </svg>
+    </button>
   );
 }
 
@@ -178,6 +199,7 @@ function Workbench({ data, views, versions }: { data: Data; views: Views; versio
               </dl>
             </div>
           </Popover>
+          <ThemeToggle />
         </header>
         {page === 'workspace' ? <Workspace problems={problems} /> : null}
         {page === 'validation' ? <ValidationPage /> : null}
