@@ -23,35 +23,39 @@ interface Box {
   x: number;
   y: number;
 }
-// hand-placed: three cuts fan out of the CDU, diesel feeds the HDS, hydrogen joins it from the side
+// hand-placed: the CDU is a column with a side draw per cut, diesel feeds the HDS, hydrogen joins it from below
 const LAYOUT: Record<Orient, { stream: Record<FractionType, Box>; unit: Record<UnitType, Box> }> = {
   wide: {
     stream: {
-      crude: { x: 0, y: 120 },
-      naphtha: { x: 328, y: -4 },
-      diesel: { x: 328, y: 120 },
-      atm_residue: { x: 328, y: 244 },
-      hydrogen: { x: 510, y: 300 },
-      treated_diesel: { x: 680, y: 56 },
-      h2s: { x: 680, y: 190 },
+      crude: { x: 0, y: 230 },
+      naphtha: { x: 356, y: 0 },
+      diesel: { x: 356, y: 230 },
+      atm_residue: { x: 356, y: 460 },
+      hydrogen: { x: 542, y: 450 },
+      treated_diesel: { x: 720, y: 150 },
+      h2s: { x: 720, y: 310 },
     },
-    unit: { CDU: { x: 184, y: 78 }, HDS: { x: 536, y: 78 } },
+    unit: { CDU: { x: 208, y: 12 }, HDS: { x: 572, y: 162 } },
   },
   tall: {
     stream: {
       crude: { x: 126, y: 0 },
-      naphtha: { x: 0, y: 160 },
-      diesel: { x: 126, y: 160 },
-      atm_residue: { x: 252, y: 160 },
-      hydrogen: { x: 268, y: 258 },
-      treated_diesel: { x: 60, y: 356 },
-      h2s: { x: 190, y: 356 },
+      naphtha: { x: 0, y: 184 },
+      diesel: { x: 126, y: 184 },
+      atm_residue: { x: 252, y: 184 },
+      hydrogen: { x: 268, y: 286 },
+      treated_diesel: { x: 60, y: 388 },
+      h2s: { x: 192, y: 388 },
     },
-    unit: { CDU: { x: 0, y: 88 }, HDS: { x: 126, y: 268 } },
+    unit: { CDU: { x: 0, y: 104 }, HDS: { x: 126, y: 304 } },
   },
 };
-// in the tall layout a unit is a bar: the CDU spans its three cuts, the HDS sits under diesel
-const TALL_UNIT_W: Record<UnitType, number> = { CDU: 368, HDS: 116 };
+// node boxes in flow units; streams are fixed-size so a side draw meets its stream dead centre
+const STREAM: Record<Orient, { w: number; h: number }> = { wide: { w: 160, h: 84 }, tall: { w: 116, h: 76 } };
+const UNIT: Record<Orient, Record<UnitType, { w: number; h: number }>> = {
+  wide: { CDU: { w: 100, h: 520 }, HDS: { w: 100, h: 220 } },
+  tall: { CDU: { w: 368, h: 40 }, HDS: { w: 116, h: 40 } },
+};
 const IN: Record<Orient, Position> = { wide: Position.Left, tall: Position.Top };
 const OUT: Record<Orient, Position> = { wide: Position.Right, tall: Position.Bottom };
 // hydrogen enters the HDS from below (wide) or from the right (tall)
@@ -59,10 +63,11 @@ const SIDE_IN: Record<Orient, Position> = { wide: Position.Bottom, tall: Positio
 const SIDE_OUT: Record<Orient, Position> = { wide: Position.Top, tall: Position.Left };
 
 type StreamNode = Node<{ stream: Stream; orient: Orient }, 'stream'>;
-/** an outlet handle placed over its stream, so the edge drops straight down (tall CDU) */
+/** an outlet handle placed level with its stream, so the edge runs straight (the CDU's side draws) */
 interface Port {
   stream: string;
-  left: number;
+  /** along the unit's outlet side, in flow units */
+  offset: number;
 }
 type UnitNode = Node<{ unit: ProcessUnit; orient: Orient; ports: Port[] }, 'unit'>;
 type FlowNode = StreamNode | UnitNode;
@@ -122,12 +127,12 @@ function UnitBox({ data }: NodeProps<UnitNode>) {
       <Handle type="target" position={SIDE_IN[orient]} id="side" />
       <Handle type="source" position={OUT[orient]} id="out" />
       {ports.map((p) => (
-        <Handle key={p.stream} type="source" position={OUT[orient]} id={`out-${p.stream}`} style={{ left: p.left }} />
+        <Handle key={p.stream} type="source" position={OUT[orient]} id={`out-${p.stream}`} style={orient === 'tall' ? { left: p.offset } : { top: p.offset }} />
       ))}
       <button
         type="button"
         className={`rf-unit ${orient}`}
-        style={orient === 'tall' ? { width: TALL_UNIT_W[unit.unit_type] } : undefined}
+        style={{ width: UNIT[orient][unit.unit_type].w, height: UNIT[orient][unit.unit_type].h }}
         aria-pressed={on}
         onClick={() => dispatch({ type: 'open', id: unit.id })}
       >
@@ -140,27 +145,26 @@ function UnitBox({ data }: NodeProps<UnitNode>) {
 }
 
 const nodeTypes = { stream: StreamBox, unit: UnitBox };
-const FIT = { padding: 32, maxZoom: 1.15 };
+const FIT = { padding: { x: '4%', y: '6%' }, maxZoom: 1.25 } as const;
 // extent of each layout in flow units, node boxes included
-const SPAN: Record<Orient, { w: number; h: number }> = { wide: { w: 828, h: 360 }, tall: { w: 384, h: 411 } };
-const TALL_STREAM_W = 116;
+const SPAN: Record<Orient, { w: number; h: number }> = { wide: { w: 880, h: 544 }, tall: { w: 384, h: 464 } };
 
 function portsOf(unit: ProcessUnit, fraction: Map<string, FractionType>, orient: Orient): Port[] {
-  if (orient !== 'tall') return [];
-  const at = LAYOUT.tall;
-  const x0 = at.unit[unit.unit_type].x;
-  const width = TALL_UNIT_W[unit.unit_type];
+  const at = LAYOUT[orient];
+  const box = UNIT[orient][unit.unit_type];
+  const origin = at.unit[unit.unit_type];
   return unit.outlets.flatMap((s) => {
     const f = fraction.get(s);
-    const left = f ? at.stream[f].x + TALL_STREAM_W / 2 - x0 : -1;
-    return left > 0 && left < width ? [{ stream: s, left }] : [];
+    if (!f) return [];
+    const offset = orient === 'tall' ? at.stream[f].x + STREAM.tall.w / 2 - origin.x : at.stream[f].y + STREAM.wide.h / 2 - origin.y;
+    return offset > 0 && offset < (orient === 'tall' ? box.w : box.h) ? [{ stream: s, offset }] : [];
   });
 }
 
-/** left to right reads best; go top to bottom only when that keeps the nodes clearly larger */
+/** left to right reads best; go top to bottom only when left to right would shrink the nodes and top to bottom does not */
 function orientFor(w: number, h: number): Orient {
-  const zoom = (o: Orient) => Math.min(FIT.maxZoom, (w - 2 * FIT.padding) / SPAN[o].w, (h - 2 * FIT.padding) / SPAN[o].h);
-  return zoom('wide') >= 0.8 * zoom('tall') ? 'wide' : 'tall';
+  const zoom = (o: Orient) => Math.min(FIT.maxZoom, (w * 0.92) / SPAN[o].w, (h * 0.88) / SPAN[o].h);
+  return zoom('wide') >= 0.85 || zoom('wide') >= zoom('tall') ? 'wide' : 'tall';
 }
 
 function buildGraph(units: ProcessUnit[], streams: Stream[], orient: Orient): { nodes: FlowNode[]; edges: Edge[] } {

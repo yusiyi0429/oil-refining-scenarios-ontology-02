@@ -93,7 +93,7 @@ export function Popover({
 }
 
 /** The ontology identifier of an object: prefixed name shown, full IRI copied. */
-export function IdRow({ id, label = '标识' }: { id: string; label?: string }) {
+export function IdRow({ id }: { id: string }) {
   const { ix } = useApp();
   const iri = ix.scenario.meta.namespace + id;
   const [copied, setCopied] = useState(false);
@@ -103,18 +103,24 @@ export function IdRow({ id, label = '标识' }: { id: string; label?: string }) 
     return () => clearTimeout(t);
   }, [copied]);
   return (
-    <div className="id-row">
-      <span className="muted">{label}</span>
+    <span className="id-row">
       <code title={iri}>rfd:{id}</code>
       <button
         type="button"
-        className="btn secondary"
+        className="icon-btn sm"
         onClick={() => void navigator.clipboard?.writeText(iri).then(() => setCopied(true))}
         aria-label={`复制 IRI ${iri}`}
+        title={copied ? '已复制' : '复制 IRI'}
       >
-        {copied ? '已复制' : '复制 IRI'}
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          {copied ? (
+            <path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          ) : (
+            <path d="M5 2.5h5.5a1 1 0 011 1V9M3.5 5h5a1 1 0 011 1v5a1 1 0 01-1 1h-5a1 1 0 01-1-1V6a1 1 0 011-1z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          )}
+        </svg>
       </button>
-    </div>
+    </span>
   );
 }
 

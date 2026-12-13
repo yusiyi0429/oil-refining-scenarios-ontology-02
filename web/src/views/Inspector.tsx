@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef, type KeyboardEvent } from 'react';
 import type { Stream } from '../contract';
-import { fmt, UNIT_LABEL } from '../data';
+import { fmt, UNIT_LABEL, type Index } from '../data';
 import { useApp, type Tab } from '../state';
 import { CloseButton, IdRow, Spinner } from '../ui';
 import { Properties } from './Properties';
@@ -45,9 +45,13 @@ function Tabs({ tabs, active }: { tabs: Tab[]; active: Tab }) {
   );
 }
 
+function tabsOf(ix: Index, stream: Stream): Tab[] {
+  return ix.compositionsByStream.has(stream.id) ? ['properties', 'composition', 'provenance'] : ['properties', 'provenance'];
+}
+
 function StreamInspector({ stream, tab }: { stream: Stream; tab: Tab }) {
   const { ix } = useApp();
-  const tabs: Tab[] = ix.compositionsByStream.has(stream.id) ? ['properties', 'composition', 'provenance'] : ['properties', 'provenance'];
+  const tabs = tabsOf(ix, stream);
   const active = tabs.includes(tab) ? tab : 'properties';
   return (
     <>
@@ -63,6 +67,9 @@ function StreamInspector({ stream, tab }: { stream: Stream; tab: Tab }) {
   );
 }
 
+/** The heatmap and the lineage graph need room; list tabs do not. The canvas yields while one of them is open. */
+const WIDE: Tab[] = ['composition', 'provenance'];
+
 export function Inspector() {
   const { ix, state, dispatch } = useApp();
   const t = state.target;
@@ -70,19 +77,17 @@ export function Inspector() {
   const stream = t.kind === 'stream' ? ix.streams.get(t.id) : undefined;
   const unit = t.kind === 'unit' ? ix.scenario.units.find((u) => u.id === t.id) : undefined;
   if (!stream && !unit) return null;
+  const wide = stream !== undefined && t.kind === 'stream' && WIDE.includes(t.tab) && tabsOf(ix, stream).includes(t.tab);
   return (
-    <aside className="inspector" aria-label="检查器">
+    <aside className={`inspector${wide ? ' wide' : ''}`} aria-label="检查器">
       <header className="inspector-head">
         <div>
           <h2 id="inspector-title" tabIndex={-1}>
             {stream?.label ?? (unit ? UNIT_LABEL[unit.unit_type] : '')}
           </h2>
           <p className="muted">
-            {stream ? (
-              <span className="num">{fmt(stream.basis_mass_kg, 4)} kg / 100 kg 原油</span>
-            ) : unit ? (
-              <code>{unit.unit_type}</code>
-            ) : null}
+            {stream ? <span className="num">{fmt(stream.basis_mass_kg, 4)}&nbsp;kg / 100&nbsp;kg 原油</span> : null}
+            <IdRow id={t.id} />
           </p>
         </div>
         <CloseButton onClick={() => dispatch({ type: 'deselect' })} />
@@ -93,9 +98,6 @@ export function Inspector() {
           <UnitPanel unit={unit} />
         </div>
       ) : null}
-      <footer className="inspector-foot">
-        <IdRow id={t.id} />
-      </footer>
     </aside>
   );
 }
