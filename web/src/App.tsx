@@ -1,129 +1,189 @@
-import { useEffect, useMemo, useReducer, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { ContractError } from './contract';
 import { buildIndex, loadData, type Data, type Index } from './data';
-import { openStore } from './rdf';
-import { Ctx, initialState, reduce, type Page, type State, type StoreStatus } from './state';
-import { Legend } from './ui';
-import { FlowView } from './views/FlowView';
-import { MatrixView } from './views/MatrixView';
-import { ProvenanceView } from './views/ProvenanceView';
-import { QueryView } from './views/QueryView';
-import { ValidationView } from './views/ValidationView';
+import { issueMaps, issuesOf, worst } from './issues';
+import { Ctx, initialState, reduce, type Action, type State } from './state';
+import { Popover, SeverityMark, Spinner } from './ui';
+import { FlowCanvas } from './views/FlowCanvas';
+import { Inspector } from './views/Inspector';
+import { IssuesPanel } from './views/IssuesPanel';
 
-const DISCLAIMER = ['合成数据', '示意参数', '不含反应动力学', '理想切割'];
+const QueryPage = lazy(() => import('./views/QueryPage').then((m) => ({ default: m.QueryPage })));
 
-const pageFromHash = (): Page => (location.hash === '#query' ? 'query' : 'views');
+type Page = 'workspace' | 'query';
+const pageOf = (): Page => (location.hash === '#query' ? 'query' : 'workspace');
+function subscribeHash(cb: () => void) {
+  window.addEventListener('hashchange', cb);
+  return () => window.removeEventListener('hashchange', cb);
+}
 
 type Boot = { status: 'loading' } | { status: 'ready'; data: Data; ix: Index } | { status: 'error'; message: string; contract: boolean };
 
 export function App() {
   const [boot, setBoot] = useState<Boot>({ status: 'loading' });
-  useEffect(() => {
+  const load = useCallback(() => {
+    setBoot({ status: 'loading' });
     loadData().then(
       (data) => setBoot({ status: 'ready', data, ix: buildIndex(data.scenario) }),
       (e: unknown) => setBoot({ status: 'error', message: e instanceof Error ? e.message : String(e), contract: e instanceof ContractError }),
     );
   }, []);
+  useEffect(load, [load]);
 
   if (boot.status === 'loading') {
     return (
-      <div className="boot">
-        <p className="hint">正在载入 data/…</p>
+      <div className="boot" role="status">
+        <span className="spinner" aria-hidden="true" />
+        <span className="muted">正在载入</span>
       </div>
     );
   }
   if (boot.status === 'error') {
     return (
-      <div className="boot">
-        <h1>{boot.contract ? '数据不符合契约（docs/contract.md）' : '数据载入失败'}</h1>
+      <div className="boot" role="alert">
+        <h1>{boot.contract ? '数据格式与约定不符' : '数据载入失败'}</h1>
         <pre className="err">{boot.message}</pre>
-        <p className="hint">开发时先运行 pnpm fixtures，把示例数据拷进 public/data/。</p>
+        <button type="button" className="btn" onClick={load}>
+          重新载入
+        </button>
       </div>
     );
   }
-  return <Loaded data={boot.data} ix={boot.ix} />;
+  return <Workbench data={boot.data} ix={boot.ix} />;
 }
 
-function Loaded({ data, ix }: { data: Data; ix: Index }) {
-  const [state, dispatch] = useReducer(
-    (s: State, a: Parameters<typeof reduce>[2]) => reduce(ix, s, a),
-    undefined,
-    () => initialState(ix, data.validation.datasets.map((d) => d.id), pageFromHash()),
-  );
-
-  const [store, setStore] = useState<StoreStatus>({ status: 'loading' });
-  useEffect(() => {
-    const t0 = performance.now();
-    openStore(data.trig).then(
-      (rdf) => setStore({ status: 'ready', rdf, ms: performance.now() - t0 }),
-      (e: unknown) => setStore({ status: 'error', message: e instanceof Error ? e.message : String(e) }),
-    );
-  }, [data.trig]);
-
-  useEffect(() => {
-    const onHash = () => dispatch({ type: 'page', page: pageFromHash() });
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-  useEffect(() => {
-    const want = state.page === 'query' ? '#query' : '';
-    if (location.hash !== want) history.replaceState(null, '', want || location.pathname + location.search);
-    if (state.page === 'views') window.scrollTo({ top: 0 });
-  }, [state.page]);
-
+function Workbench({ data, ix }: { data: Data; ix: Index }) {
+  const [state, dispatch] = useReducer((s: State, a: Action) => reduce(ix, s, a), undefined, () => initialState(ix, data.validation));
+  const page = useSyncExternalStore(subscribeHash, pageOf);
+  const issues = useMemo(() => {
+    const list = issuesOf(ix, data.validation, state.dataset);
+    return { list, ...issueMaps(list) };
+  }, [ix, data.validation, state.dataset]);
   const ctx = useMemo(
-    () => ({ ix, validation: data.validation, queries: data.queries, store, state, dispatch }),
-    [ix, data.validation, data.queries, store, state],
+    () => ({ ix, validation: data.validation, queries: data.queries, state, dispatch, issues }),
+    [ix, data.validation, data.queries, state, issues],
   );
+
+  // fetch the tab chunks once the workspace has painted, so opening a tab does not wait on the network
+  useEffect(() => {
+    const t = setTimeout(() => {
+      void import('./views/Composition');
+      void import('./views/Provenance');
+    }, 1000);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Esc closes the issues panel, then the inspector; an open popover or a focused field keeps its own Esc
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || page !== 'workspace') return;
+      if (document.querySelector(':popover-open')) return;
+      if (e.target instanceof HTMLElement && e.target.matches('input, select, textarea')) return;
+      dispatch({ type: 'escape' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [page]);
+
+  // the issues list and the inspector share a column: picking an issue moves focus to the inspector,
+  // closing the list returns it to the issues button
+  const issuesButton = useRef<HTMLButtonElement>(null);
+  const picked = useRef(false);
+  const wasOpen = useRef(state.issuesOpen);
+  useEffect(() => {
+    const lost = document.activeElement === null || document.activeElement === document.body;
+    if (wasOpen.current && !state.issuesOpen && lost) {
+      (picked.current ? document.getElementById('inspector-title') : issuesButton.current)?.focus();
+    }
+    picked.current = false;
+    wasOpen.current = state.issuesOpen;
+  }, [state.issuesOpen]);
+
+  const sev = worst(issues.list);
   const { meta } = ix.scenario;
 
   return (
     <Ctx.Provider value={ctx}>
-      <div className="app">
-        <header className="header">
-          <div className="brand">
-            <h1>炼油场景本体</h1>
-            <p>点一个值，看它从哪来</p>
-          </div>
-          <ul className="disclaimer" aria-label="声明">
-            {DISCLAIMER.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-          <nav className="tabs" role="tablist" aria-label="页面">
-            <button type="button" role="tab" aria-selected={state.page === 'views'} onClick={() => dispatch({ type: 'page', page: 'views' })}>
-              视图
-            </button>
-            <button type="button" role="tab" aria-selected={state.page === 'query'} onClick={() => dispatch({ type: 'page', page: 'query' })}>
+      <div className={`app page-${page}`}>
+        <header className="topbar">
+          <a className="brand" href="#" aria-label="炼油场景本体 · 工作区">
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+              <rect width="16" height="16" rx="3" fill="currentColor" />
+              <path d="M8 3l4 5-4 5-4-5z" fill="var(--y-accent)" />
+            </svg>
+            <span>炼油场景本体</span>
+          </a>
+          <nav className="nav" aria-label="页面">
+            <a href="#" aria-current={page === 'workspace' ? 'page' : undefined}>
+              工作区
+            </a>
+            <a href="#query" aria-current={page === 'query' ? 'page' : undefined}>
               查询
-            </button>
+            </a>
           </nav>
+          <span className="spacer" />
+          {page === 'workspace' ? (
+            <label className="dataset">
+              <span className="sr-only">数据集</span>
+              <select
+                value={state.dataset}
+                title={data.validation.datasets.find((d) => d.id === state.dataset)?.label}
+                onChange={(e) => dispatch({ type: 'dataset', id: e.target.value })}
+              >
+                {data.validation.datasets.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          <button
+            ref={issuesButton}
+            type="button"
+            className="btn secondary issues-btn"
+            aria-expanded={state.issuesOpen && page === 'workspace'}
+            onClick={() => {
+              if (page !== 'workspace') location.hash = '';
+              dispatch({ type: 'issues', open: page !== 'workspace' || !state.issuesOpen });
+            }}
+          >
+            {sev ? <SeverityMark severity={sev} /> : <span className="ok-mark" aria-hidden="true" />}
+            <span>问题</span>
+            <span className="num">{issues.list.length}</span>
+          </button>
+          <Popover label="合成数据" className="tag" title="关于这份数据">
+            <div className="about">
+              <ul>
+                {meta.disclaimers.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+              <dl className="kv small">
+                <dt>种子</dt>
+                <dd className="mono">{meta.seed}</dd>
+                <dt>代码版本</dt>
+                <dd className="mono">{meta.code_version}</dd>
+                <dt>生成于</dt>
+                <dd className="mono">{meta.generated_at}</dd>
+              </dl>
+            </div>
+          </Popover>
         </header>
-        <Legend />
-        {state.page === 'views' ? (
-          <main className="views">
-            <FlowView />
-            <ProvenanceView />
-            <MatrixView />
-            <ValidationView />
+        {page === 'workspace' ? (
+          <main className="workspace">
+            <FlowCanvas />
+            {state.issuesOpen ? <IssuesPanel onPicked={() => (picked.current = true)} /> : <Inspector />}
           </main>
         ) : (
-          <main>
-            <QueryView />
+          <main className="query">
+            <Suspense fallback={<Spinner />}>
+              <QueryPage />
+            </Suspense>
           </main>
         )}
-        <footer className="footer">
-          <span>
-            种子 <span className="mono">{meta.seed}</span> · 代码版本 <span className="mono">{meta.code_version}</span> · 生成于{' '}
-            <span className="mono">{meta.generated_at}</span>
-          </span>
-          <ul>
-            {meta.disclaimers.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-        </footer>
       </div>
     </Ctx.Provider>
   );
 }
+

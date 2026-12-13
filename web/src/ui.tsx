@@ -1,8 +1,7 @@
-// Small shared pieces: origin markers, the legend, id chips, and the resolved theme colours
-// that the canvas/SVG libraries need as plain strings.
-import { useEffect, useState, useSyncExternalStore } from 'react';
+// Small shared pieces: origin and severity marks, the popover, the copyable id row,
+// and the resolved theme colours that the canvas/SVG libraries need as plain strings.
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { Origin, Severity } from './contract';
-import { labelOf } from './data';
 import { useApp } from './state';
 
 export const ORIGIN_LABEL: Record<Origin, string> = {
@@ -22,75 +21,109 @@ export const ORIGIN_PATH: Record<Origin, string> = {
 
 export function OriginMark({ origin, size = 10 }: { origin: Origin; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 10 10" aria-hidden="true" style={{ flex: 'none' }}>
+    <svg width={size} height={size} viewBox="0 0 10 10" role="img" aria-label={ORIGIN_LABEL[origin]} className="origin-mark">
+      <title>{ORIGIN_LABEL[origin]}</title>
       <path d={ORIGIN_PATH[origin]} fill="currentColor" />
     </svg>
   );
 }
 
-export function SeverityMark({ severity }: { severity: Severity }) {
-  return <span className={`status ${severity}`} aria-hidden="true" />;
+export const SEVERITY_LABEL: Record<Severity, string> = { violation: '违规', warning: '警告' };
+
+export function SeverityMark({ severity, title }: { severity: Severity; title?: string }) {
+  return <span className={`sev-mark ${severity}`} role="img" aria-label={SEVERITY_LABEL[severity]} title={title ?? SEVERITY_LABEL[severity]} />;
 }
 
-export const SEVERITY_LABEL: Record<Severity, string> = { violation: '违规', warning: '警告', info: '提示' };
-
-export function Legend() {
+/** The lump-cell notch, also used in the legend. */
+export function ApproxMark() {
   return (
-    <div className="legend" aria-label="图例">
-      <span className="label">来源</span>
-      <span className="group">
-        {(Object.keys(ORIGIN_LABEL) as Origin[]).map((o) => (
-          <span className="item" key={o}>
-            <OriginMark origin={o} />
-            {ORIGIN_LABEL[o]}
-          </span>
-        ))}
-      </span>
-      <span className="sep" />
-      <span className="label">校验</span>
-      <span className="group">
-        <span className="item">
-          <SeverityMark severity="violation" />
-          违规
-        </span>
-        <span className="item">
-          <SeverityMark severity="warning" />
-          警告
-        </span>
-      </span>
-      <span className="sep" />
-      <span className="item">
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="currentColor" />
-          <path d="M5 0.5h6.5V7z" fill="currentColor" />
-        </svg>
-        近似：集总格的物性取自代表分子
-      </span>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="currentColor" />
+      <path d="M5 0.5h6.5V7z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * A button that opens a light-dismiss panel in the top layer (popover API: Esc and outside
+ * clicks close it). Placed under its button, aligned to the button's start or end edge.
+ */
+export function Popover({
+  label,
+  title,
+  className,
+  align = 'end',
+  children,
+}: {
+  label: ReactNode;
+  title?: string;
+  className?: string;
+  align?: 'start' | 'end';
+  children: ReactNode;
+}) {
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    const place = (e: Event) => {
+      const b = button.current;
+      if ((e as ToggleEvent).newState !== 'open' || !b) return;
+      const r = b.getBoundingClientRect();
+      const below = r.bottom + 6 + 320 < innerHeight || r.top < 340;
+      el.style.top = below ? `${r.bottom + 6}px` : '';
+      el.style.bottom = below ? '' : `${innerHeight - r.top + 6}px`;
+      el.style.left = align === 'start' ? `${Math.max(8, r.left)}px` : '';
+      el.style.right = align === 'end' ? `${Math.max(8, innerWidth - r.right)}px` : '';
+    };
+    el.addEventListener('beforetoggle', place);
+    return () => el.removeEventListener('beforetoggle', place);
+  }, [align]);
+  return (
+    <>
+      <button ref={button} type="button" className={className} popoverTarget={id} title={title}>
+        {label}
+      </button>
+      <div ref={panel} id={id} popover="auto" className="popover">
+        {children}
+      </div>
+    </>
+  );
+}
+
+/** The ontology identifier of an object: prefixed name shown, full IRI copied. */
+export function IdRow({ id, label = '标识' }: { id: string; label?: string }) {
+  const { ix } = useApp();
+  const iri = ix.scenario.meta.namespace + id;
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 1200);
+    return () => clearTimeout(t);
+  }, [copied]);
+  return (
+    <div className="id-row">
+      <span className="muted">{label}</span>
+      <code title={iri}>rfd:{id}</code>
+      <button
+        type="button"
+        className="btn secondary"
+        onClick={() => void navigator.clipboard?.writeText(iri).then(() => setCopied(true))}
+        aria-label={`复制 IRI ${iri}`}
+      >
+        {copied ? '已复制' : '复制 IRI'}
+      </button>
     </div>
   );
 }
 
-/** An object id that jumps the whole page to that object. */
-export function IdChip({ id, title, onPick }: { id: string; title?: string; onPick?: () => void }) {
-  const { ix, dispatch } = useApp();
-  if (!ix.entities.has(id)) {
-    return (
-      <span className="chip dead" title="这个对象只在这份数据里，场景数据中没有">
-        {id}
-      </span>
-    );
-  }
+export function CloseButton({ onClick, label = '关闭' }: { onClick: () => void; label?: string }) {
   return (
-    <button
-      type="button"
-      className="chip"
-      title={title ?? labelOf(ix, id)}
-      onClick={() => {
-        dispatch({ type: 'select', id });
-        onPick?.();
-      }}
-    >
-      {id}
+    <button type="button" className="icon-btn" onClick={onClick} aria-label={label} title={`${label}（Esc）`}>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
     </button>
   );
 }
@@ -104,8 +137,6 @@ export interface Theme {
   muted: string;
   line: string;
   accent: string;
-  violation: string;
-  warning: string;
   mono: string;
   text: string;
 }
@@ -120,8 +151,6 @@ function readTheme(): Theme {
     muted: v('--y-muted'),
     line: v('--y-line'),
     accent: v('--y-accent'),
-    violation: v('--c-violation'),
-    warning: v('--c-warning'),
     mono: v('--font-mono'),
     text: v('--font-text'),
   };
@@ -145,4 +174,13 @@ export function mix(a: string, b: string, t: number): string {
   const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const [x, y] = [p(a), p(b)];
   return `#${x.map((c, i) => Math.round(c + ((y[i] ?? c) - c) * t).toString(16).padStart(2, '0')).join('')}`;
+}
+
+export function Spinner() {
+  return (
+    <div className="loading" role="status">
+      <span className="spinner" aria-hidden="true" />
+      <span className="sr-only">正在载入</span>
+    </div>
+  );
 }

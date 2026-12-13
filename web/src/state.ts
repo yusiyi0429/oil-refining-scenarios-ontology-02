@@ -1,166 +1,192 @@
-// The one shared selection state. Views dispatch `select` (or `inspect` from inside the
-// provenance graph); the reducer decides what every view follows from that one id.
+// Workspace state: what the inspector shows and how any id (a canvas node, an issue's focus,
+// a query result, a provenance node) maps to a place in the workspace.
 import { createContext, useContext, type Dispatch } from 'react';
 import type { Query, Validation } from './contract';
-import { compositionOfValue, currentComposition, headlineValue, type Index } from './data';
-import type { RdfStore } from './rdf';
+import { headlineValue, resolve, type Index } from './data';
+import type { Issue } from './issues';
 
-export type Selection =
-  | { kind: 'stream'; id: string }
-  | { kind: 'unit'; id: string }
-  | { kind: 'value'; id: string }
-  | { kind: 'species'; id: string }
-  | { kind: 'composition'; id: string }
-  /** runs, rules, cut schemes, method editions, the sample, or ids only a bad dataset knows */
-  | { kind: 'other'; id: string };
-
+export type Tab = 'properties' | 'composition' | 'provenance';
 export type Metric = 'mass' | 'sulfur';
-export type Page = 'views' | 'query';
 
-export interface MatrixFocus {
-  stream: string;
-  version: number;
+export type Target = { kind: 'none' } | { kind: 'stream'; id: string; tab: Tab } | { kind: 'unit'; id: string };
+
+export interface CompositionView {
+  /** undefined shows the current version */
+  version: number | undefined;
   metric: Metric;
+  species: string | undefined;
 }
 
 export interface State {
-  page: Page;
-  selection: Selection;
-  /** stream shown in the property card and highlighted in the flow */
-  stream: string;
-  /** root of the provenance chain */
-  trace: string;
-  matrix: MatrixFocus;
-  /** validation dataset on show */
+  target: Target;
+  /** root of the provenance graph: a value or composition of the target stream */
+  trace: string | undefined;
+  /** node picked inside the provenance graph */
+  traceNode: string | undefined;
+  comp: CompositionView;
+  /** the object an issue or a query result pointed at; the inspector rings it */
+  mark: string | undefined;
   dataset: string;
+  issuesOpen: boolean;
+  /** index of the clicked issue in the shown dataset */
+  activeIssue: number | undefined;
 }
 
 export type Action =
-  | { type: 'select'; id: string }
-  | { type: 'inspect'; id: string }
-  | { type: 'matrix'; patch: Partial<MatrixFocus> }
+  | { type: 'open'; id: string }
+  | { type: 'issue'; index: number; focus: string }
+  | { type: 'tab'; tab: Tab }
+  | { type: 'trace'; id: string }
+  | { type: 'pick'; id: string | undefined }
+  | { type: 'comp'; patch: Partial<CompositionView> }
   | { type: 'dataset'; id: string }
-  | { type: 'page'; page: Page };
+  | { type: 'issues'; open: boolean }
+  | { type: 'deselect' }
+  | { type: 'escape' };
 
-export function selectionOf(ix: Index, id: string): Selection {
-  const e = ix.entities.get(id);
+interface Place {
+  target: Target;
+  trace?: string;
+  version?: number;
+  species?: string;
+}
+
+function unitOfType(ix: Index, type: 'CDU' | 'HDS'): Place | undefined {
+  const u = ix.scenario.units.find((x) => x.unit_type === type);
+  return u ? { target: { kind: 'unit', id: u.id } } : undefined;
+}
+
+/** The stream that shows a species: the open one if its current composition holds it, else the first that does. */
+function speciesPlace(ix: Index, species: string, open: Target): Place | undefined {
+  const holds = (c: { entries: { species: string }[] }) => c.entries.some((e) => e.species === species);
+  const comps = ix.scenario.compositions.filter(holds);
+  const pick =
+    comps.find((c) => open.kind === 'stream' && c.stream === open.id && c.is_current) ??
+    comps.find((c) => c.is_current) ??
+    comps[0];
+  return pick ? { target: { kind: 'stream', id: pick.stream, tab: 'composition' }, version: pick.version, species } : undefined;
+}
+
+/** Where an id lives in the workspace; undefined for ids with no place (data sources, method editions). */
+export function placeOf(ix: Index, rawId: string, open: Target = { kind: 'none' }): Place | undefined {
+  const id = resolve(ix, rawId);
+  const e = id === undefined ? undefined : ix.entities.get(id);
   switch (e?.kind) {
     case 'stream':
-      return { kind: 'stream', id };
+      return { target: { kind: 'stream', id: e.stream.id, tab: 'properties' } };
     case 'unit':
-      return { kind: 'unit', id };
-    case 'value':
-      return { kind: 'value', id };
-    case 'species':
-      return { kind: 'species', id };
-    case 'composition':
-      return { kind: 'composition', id };
-    default:
-      return { kind: 'other', id };
-  }
-}
-
-function streamOf(ix: Index, s: Selection): string | undefined {
-  switch (s.kind) {
-    case 'stream':
-      return s.id;
+      return { target: { kind: 'unit', id: e.unit.id } };
     case 'value': {
-      const subject = ix.values.get(s.id)?.subject;
-      return subject !== undefined && ix.streams.has(subject) ? subject : undefined;
+      const v = e.value;
+      if (ix.streams.has(v.subject)) return { target: { kind: 'stream', id: v.subject, tab: 'properties' }, trace: v.id };
+      const p = speciesPlace(ix, v.subject, open);
+      return p ? { ...p, trace: v.id } : undefined;
     }
-    case 'composition':
-      return ix.compositions.get(s.id)?.stream;
-    default:
-      return undefined;
-  }
-}
-
-function traceOf(ix: Index, s: Selection): string | undefined {
-  switch (s.kind) {
-    case 'stream':
-      return headlineValue(ix, s.id)?.id ?? s.id;
     case 'species':
-      return ix.species.get(s.id)?.boiling_point;
-    case 'unit':
+      return speciesPlace(ix, e.species.id, open);
+    case 'composition':
+      return { target: { kind: 'stream', id: e.composition.stream, tab: 'composition' }, version: e.composition.version, trace: e.composition.id };
+    case 'run': {
+      if (e.run.kind === 'cut') return unitOfType(ix, 'CDU');
+      if (e.run.kind === 'hds') return unitOfType(ix, 'HDS');
+      const made = e.run.generated.map((g) => ix.compositions.get(g)).find((c) => c !== undefined);
+      return made ? { target: { kind: 'stream', id: made.stream, tab: 'provenance' }, trace: made.id } : undefined;
+    }
+    case 'cut_scheme':
+      return unitOfType(ix, 'CDU');
+    case 'rule':
+      return unitOfType(ix, 'HDS');
+    case 'sample': {
+      const s = ix.scenario.streams.find((x) => x.from_sample === e.sample.id);
+      return s ? { target: { kind: 'stream', id: s.id, tab: 'properties' } } : undefined;
+    }
+    case 'edition':
+    case 'source':
+    case undefined:
       return undefined;
-    default:
-      return s.id;
   }
 }
 
-/** Which composition the matrix should show for a selection; undefined keeps the current one. */
-function matrixOf(ix: Index, s: Selection): { stream: string; version: number } | undefined {
-  const pick = (c: { stream: string; version: number } | undefined) => (c ? { stream: c.stream, version: c.version } : undefined);
-  switch (s.kind) {
-    case 'stream':
-      return pick(currentComposition(ix, s.id));
-    case 'value': {
-      const v = ix.values.get(s.id);
-      if (!v || !ix.compositionsByStream.has(v.subject)) return undefined;
-      return pick(compositionOfValue(ix, v) ?? currentComposition(ix, v.subject));
-    }
-    case 'composition':
-      return pick(ix.compositions.get(s.id));
-    case 'other':
-      return pick(ix.scenario.compositions.find((c) => c.generated_by === s.id));
-    default:
-      return undefined;
-  }
+function go(ix: Index, state: State, place: Place, mark: string | undefined): State {
+  const t = place.target;
+  const sameStream = t.kind === 'stream' && state.target.kind === 'stream' && state.target.id === t.id;
+  return {
+    ...state,
+    target: t,
+    trace: place.trace ?? (sameStream ? state.trace : t.kind === 'stream' ? headlineValue(ix, t.id)?.id : undefined),
+    traceNode: undefined,
+    comp: { metric: state.comp.metric, version: place.version ?? (sameStream ? state.comp.version : undefined), species: place.species },
+    mark,
+  };
 }
 
 export function reduce(ix: Index, state: State, action: Action): State {
   switch (action.type) {
-    case 'select':
-    case 'inspect': {
-      const selection = selectionOf(ix, action.id);
-      return {
-        ...state,
-        selection,
-        stream: streamOf(ix, selection) ?? state.stream,
-        trace: action.type === 'select' ? (traceOf(ix, selection) ?? state.trace) : state.trace,
-        matrix: { ...state.matrix, ...matrixOf(ix, selection) },
-      };
+    case 'open': {
+      const place = placeOf(ix, action.id, state.target);
+      if (!place) return state;
+      const mark = resolve(ix, action.id);
+      return { ...go(ix, state, place, mark), activeIssue: undefined };
     }
-    case 'matrix': {
-      const matrix = { ...state.matrix, ...action.patch };
-      if (action.patch.stream !== undefined && action.patch.version === undefined) {
-        matrix.version = currentComposition(ix, action.patch.stream)?.version ?? matrix.version;
-      }
-      return { ...state, matrix };
+    case 'issue': {
+      const place = placeOf(ix, action.focus, state.target);
+      const next = place ? go(ix, state, place, resolve(ix, action.focus)) : state;
+      return { ...next, activeIssue: action.index, issuesOpen: false };
     }
+    case 'tab':
+      return state.target.kind === 'stream' ? { ...state, target: { ...state.target, tab: action.tab } } : state;
+    case 'trace':
+      return state.target.kind === 'stream'
+        ? { ...state, target: { ...state.target, tab: 'provenance' }, trace: action.id, traceNode: undefined }
+        : state;
+    case 'pick':
+      return { ...state, traceNode: action.id };
+    case 'comp':
+      return { ...state, comp: { ...state.comp, ...action.patch } };
     case 'dataset':
-      return { ...state, dataset: action.id };
-    case 'page':
-      return { ...state, page: action.page };
+      return { ...state, dataset: action.id, activeIssue: undefined, mark: undefined };
+    case 'issues':
+      return { ...state, issuesOpen: action.open };
+    case 'deselect':
+      return { ...state, target: { kind: 'none' }, mark: undefined, activeIssue: undefined };
+    case 'escape':
+      if (state.issuesOpen) return { ...state, issuesOpen: false };
+      return state.target.kind === 'none' ? state : reduce(ix, state, { type: 'deselect' });
   }
 }
 
-export function initialState(ix: Index, datasets: string[], page: Page): State {
-  const streams = ix.scenario.streams;
-  const start = streams.find((s) => s.fraction_type === 'diesel') ?? streams[0];
-  const firstWithComposition = ix.scenario.compositions[0]?.stream ?? '';
+export function initialState(ix: Index, validation: Validation): State {
+  const diesel = ix.scenario.streams.find((s) => s.fraction_type === 'diesel') ?? ix.scenario.streams[0];
+  const datasets = validation.datasets.map((d) => d.id);
   const base: State = {
-    page,
-    selection: { kind: 'other', id: '' },
-    stream: start?.id ?? '',
-    trace: '',
-    matrix: { stream: firstWithComposition, version: currentComposition(ix, firstWithComposition)?.version ?? 1, metric: 'sulfur' },
+    target: { kind: 'none' },
+    trace: undefined,
+    traceNode: undefined,
+    comp: { version: undefined, metric: 'sulfur', species: undefined },
+    mark: undefined,
     dataset: datasets.includes('good') ? 'good' : (datasets[0] ?? ''),
+    issuesOpen: false,
+    activeIssue: undefined,
   };
-  return start ? reduce(ix, base, { type: 'select', id: start.id }) : base;
+  return diesel ? reduce(ix, base, { type: 'open', id: diesel.id }) : base;
 }
 
 // ---------------------------------------------------------------- context
 
-export type StoreStatus = { status: 'loading' } | { status: 'ready'; rdf: RdfStore; ms: number } | { status: 'error'; message: string };
+export interface IssueIndex {
+  /** the shown dataset's issues, new ones first */
+  list: Issue[];
+  byObject: Map<string, Issue[]>;
+  byNode: Map<string, Issue[]>;
+}
 
 export interface AppContext {
   ix: Index;
   validation: Validation;
   queries: Query[];
-  store: StoreStatus;
   state: State;
   dispatch: Dispatch<Action>;
+  issues: IssueIndex;
 }
 
 export const Ctx = createContext<AppContext | null>(null);

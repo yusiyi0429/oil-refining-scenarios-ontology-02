@@ -1,4 +1,4 @@
-// Fetches the four export files, parses them at the boundary, and indexes the scenario.
+// Fetches the export files, parses them at the boundary, and indexes the scenario.
 // The helpers below are pure lookups over the index; views call them, never the raw arrays.
 import {
   parseQueries,
@@ -6,7 +6,9 @@ import {
   parseValidation,
   type CalculationRun,
   type Composition,
+  type CrudeSample,
   type CutScheme,
+  type DataSource,
   type LineageEdge,
   type MethodEdition,
   type ProcessUnit,
@@ -24,10 +26,9 @@ export interface Data {
   scenario: Scenario;
   validation: Validation;
   queries: Query[];
-  trig: string;
 }
 
-async function fetchText(name: string): Promise<string> {
+export async function fetchText(name: string): Promise<string> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/${name}`);
   if (!res.ok) throw new Error(`data/${name}: HTTP ${res.status}`);
   return res.text();
@@ -43,13 +44,12 @@ async function fetchJson(name: string): Promise<unknown> {
 }
 
 export async function loadData(): Promise<Data> {
-  const [scenario, validation, queries, trig] = await Promise.all([
+  const [scenario, validation, queries] = await Promise.all([
     fetchJson('scenario.json').then(parseScenario),
     fetchJson('validation.json').then(parseValidation),
     fetchJson('queries.json').then(parseQueries),
-    fetchText('store.trig'),
   ]);
-  return { scenario, validation, queries, trig };
+  return { scenario, validation, queries };
 }
 
 // ---------------------------------------------------------------- index
@@ -64,7 +64,8 @@ export type Entity =
   | { kind: 'cut_scheme'; scheme: CutScheme }
   | { kind: 'rule'; rule: ReactionRule }
   | { kind: 'edition'; edition: MethodEdition }
-  | { kind: 'sample'; id: string };
+  | { kind: 'sample'; sample: CrudeSample }
+  | { kind: 'source'; source: DataSource };
 
 export interface Index {
   scenario: Scenario;
@@ -78,6 +79,7 @@ export interface Index {
   compositionsByStream: Map<string, Composition[]>;
   valuesBySubject: Map<string, PropertyValue[]>;
   lineageFrom: Map<string, LineageEdge[]>;
+  tolerance: Map<PropertyKind, number>;
 }
 
 function group<T>(items: T[], key: (t: T) => string): Map<string, T[]> {
@@ -94,7 +96,8 @@ function group<T>(items: T[], key: (t: T) => string): Map<string, T[]> {
 export function buildIndex(scenario: Scenario): Index {
   const entities = new Map<string, Entity>();
   const put = (id: string, e: Entity) => entities.set(id, e);
-  for (const e of scenario.lineage) if (e.predicate === 'from_sample') put(e.to, { kind: 'sample', id: e.to });
+  for (const x of scenario.data_sources) put(x.id, { kind: 'source', source: x });
+  for (const x of scenario.samples) put(x.id, { kind: 'sample', sample: x });
   for (const x of scenario.method_editions) put(x.id, { kind: 'edition', edition: x });
   for (const x of scenario.reaction_rules) put(x.id, { kind: 'rule', rule: x });
   for (const x of scenario.cut_schemes) put(x.id, { kind: 'cut_scheme', scheme: x });
@@ -108,6 +111,9 @@ export function buildIndex(scenario: Scenario): Index {
   const compositionsByStream = group(scenario.compositions, (c) => c.stream);
   for (const list of compositionsByStream.values()) list.sort((a, b) => a.version - b.version);
 
+  const tolerance = new Map<PropertyKind, number>();
+  for (const p of scenario.observable_properties) if (p.comparison_tolerance !== undefined) tolerance.set(p.id, p.comparison_tolerance);
+
   return {
     scenario,
     entities,
@@ -119,7 +125,19 @@ export function buildIndex(scenario: Scenario): Index {
     compositionsByStream,
     valuesBySubject: group(scenario.properties, (v) => v.subject),
     lineageFrom: group(scenario.lineage, (e) => e.from),
+    tolerance,
   };
+}
+
+/**
+ * The scenario object an id stands for. Ids the contract derives from a parent
+ * (composition entries `<comp>-e<n>`, cuts, rule products, bad-data additions) resolve to that parent.
+ */
+export function resolve(ix: Index, id: string): string | undefined {
+  for (let probe = id; ; probe = probe.slice(0, probe.lastIndexOf('-'))) {
+    if (ix.entities.has(probe)) return probe;
+    if (!probe.includes('-')) return undefined;
+  }
 }
 
 // ---------------------------------------------------------------- lookups
@@ -129,16 +147,9 @@ export function currentComposition(ix: Index, stream: string): Composition | und
   return list.find((c) => c.is_current) ?? list.at(-1);
 }
 
-/** The composition a calculated value was computed alongside: same stream, same run. */
-export function compositionOfValue(ix: Index, v: PropertyValue): Composition | undefined {
-  if (v.origin !== 'calculated') return undefined;
-  return ix.compositionsByStream.get(v.subject)?.find((c) => c.generated_by === v.run) ?? usedComposition(ix, v.run);
-}
-
-/** The composition a run read as input (the composition version it was computed from). */
+/** The composition a run read as input (the version a calculated value was computed from). */
 export function usedComposition(ix: Index, runId: string): Composition | undefined {
-  const run = ix.runs.get(runId);
-  return run?.used.map((id) => ix.compositions.get(id)).find((c) => c !== undefined);
+  return ix.runs.get(runId)?.used.map((id) => ix.compositions.get(id)).find((c) => c !== undefined);
 }
 
 /** A calculated value is current when the composition version its run read is current. */
@@ -151,21 +162,58 @@ export function valuesOf(ix: Index, subject: string, property: PropertyKind): Pr
   return (ix.valuesBySubject.get(subject) ?? []).filter((v) => v.property === property);
 }
 
-/** The value that stands for a stream: its current calculated sulfur, else measured sulfur, else any value. */
-export function headlineValue(ix: Index, stream: string): PropertyValue | undefined {
-  const sulfur = valuesOf(ix, stream, 'sulfur_content');
-  return (
-    sulfur.find((v) => v.origin === 'calculated' && isCurrentValue(ix, v)) ??
-    sulfur.find((v) => v.origin === 'measured' && editionStatus(ix, v) === 'current') ??
-    sulfur[0] ??
-    ix.valuesBySubject.get(stream)?.[0]
-  );
-}
-
-export function editionStatus(ix: Index, v: PropertyValue): MethodEdition['status'] | undefined {
+export function editionOf(ix: Index, v: PropertyValue): MethodEdition | undefined {
   if (v.origin !== 'measured') return undefined;
   const e = ix.entities.get(v.procedure);
-  return e?.kind === 'edition' ? e.edition.status : undefined;
+  return e?.kind === 'edition' ? e.edition : undefined;
+}
+
+export interface Reading {
+  value: PropertyValue;
+  /** calculated − measured, in the property's unit; only for calculated values with a measurement to compare */
+  deviation?: number;
+  over: boolean;
+}
+
+/** Calculated vs measured for one property of one stream (R6 / CQ4 semantics). */
+export interface Comparison {
+  property: PropertyKind;
+  calculated?: Reading;
+  measured?: Reading;
+  /** superseded calculations and measurements by superseded methods */
+  history: Reading[];
+  tolerance?: number;
+}
+
+export function compare(ix: Index, stream: string, property: PropertyKind): Comparison | undefined {
+  const all = valuesOf(ix, stream, property);
+  if (all.length === 0) return undefined;
+  const tolerance = ix.tolerance.get(property);
+  const measured = all.find((v) => v.origin === 'measured' && editionOf(ix, v)?.status === 'current') ?? all.find((v) => v.origin === 'measured');
+  const calculated = all.find((v) => v.origin === 'calculated' && isCurrentValue(ix, v));
+  const reading = (value: PropertyValue): Reading => {
+    if (!measured || value.origin !== 'calculated') return { value, over: false };
+    const deviation = value.value - measured.value;
+    return { value, deviation, over: tolerance !== undefined && Math.abs(deviation) > tolerance };
+  };
+  return {
+    property,
+    ...(calculated ? { calculated: reading(calculated) } : {}),
+    ...(measured ? { measured: reading(measured) } : {}),
+    history: all.filter((v) => v !== measured && v !== calculated).map(reading),
+    ...(tolerance !== undefined ? { tolerance } : {}),
+  };
+}
+
+/** The value that answers "what is this stream's sulfur": current calculated, else current measured, else any. */
+export function headlineValue(ix: Index, stream: string): PropertyValue | undefined {
+  const c = compare(ix, stream, 'sulfur_content') ?? compare(ix, stream, 'yield');
+  return c?.calculated?.value ?? c?.measured?.value ?? ix.valuesBySubject.get(stream)?.[0];
+}
+
+export function sampleOf(ix: Index, id: string): CrudeSample | undefined {
+  const e = ix.entities.get(id);
+  return e?.kind === 'sample' ? e.sample : undefined;
 }
 
 export function labelOf(ix: Index, id: string): string {
@@ -178,37 +226,51 @@ export function labelOf(ix: Index, id: string): string {
     case 'composition':
       return `${ix.streams.get(e.composition.stream)?.label ?? e.composition.stream} 组成 v${e.composition.version}`;
     case 'value':
-      return `${labelOf(ix, e.value.subject)} ${PROPERTY_LABEL[e.value.property]}`;
+      return `${labelOf(ix, e.value.subject)} · ${PROPERTY_LABEL[e.value.property]}`;
     case 'run':
-      return `${RUN_LABEL[e.run.kind]}运行`;
+      return `${RUN_LABEL[e.run.kind]} v${runVersion(e.run)}`;
     case 'unit':
       return UNIT_LABEL[e.unit.unit_type];
     case 'cut_scheme':
       return `切割方案 v${e.scheme.version}`;
     case 'rule':
-      return `转化规则 ${e.rule.id}`;
+      return `${labelOf(ix, e.rule.reactant)}加氢规则`;
     case 'edition':
-      return e.edition.label;
+      return editionCode(e.edition.label);
     case 'sample':
-      return `样品 ${e.id}`;
+      return `样品 ${e.sample.id}`;
+    case 'source':
+      return e.source.label;
     case undefined:
       return id;
   }
+}
+
+/** "GB/T 17280-2017 原油蒸馏…" → "GB/T 17280-2017"; labels without a standard code stay whole */
+export function editionCode(label: string): string {
+  return /^[A-Z][A-Za-z/]*\s+[A-Z]?[\d.]+-\d+/.exec(label)?.[0] ?? label;
+}
+
+/** run ids end in -v<n> (contract §1) */
+export function runVersion(run: CalculationRun): string {
+  return /-v(\d+)$/.exec(run.id)?.[1] ?? '?';
 }
 
 export const PROPERTY_LABEL: Record<PropertyKind, string> = {
   sulfur_content: '硫含量',
   yield: '收率',
   normal_boiling_point: '正常沸点',
+  sulfur_removed: '加氢脱除硫',
 };
 
-export const RUN_LABEL: Record<CalculationRun['kind'], string> = { cut: '切割', hds: '加氢', blend: '混合' };
+export const RUN_LABEL: Record<CalculationRun['kind'], string> = { cut: '切割计算', hds: '加氢计算', blend: '调合计算', correction: '组成校正' };
 export const UNIT_LABEL: Record<ProcessUnit['unit_type'], string> = { CDU: '常压蒸馏', HDS: '加氢脱硫' };
-export const UNIT_SYMBOL: Record<PropertyValue['unit'], string> = { PERCENT: '%', DEG_C: '°C' };
+export const UNIT_SYMBOL: Record<PropertyValue['unit'], string> = { PERCENT: 'wt%', DEG_C: '°C' };
+export const EDITION_STATUS: Record<MethodEdition['status'], string> = { current: '现行', superseded: '已被代替', withdrawn: '已废止' };
 
 // ---------------------------------------------------------------- provenance
 
-/** Everything reachable from `root` along lineage edges (each edge points from the derived thing to its source). */
+/** Everything reachable from `root` along lineage edges (derived → source). Edges can cycle. */
 export function lineageFrom(ix: Index, root: string): { nodes: string[]; edges: LineageEdge[] } {
   const seen = new Set([root]);
   const edges: LineageEdge[] = [];
@@ -227,14 +289,24 @@ export function lineageFrom(ix: Index, root: string): { nodes: string[]; edges: 
 
 // ---------------------------------------------------------------- formatting
 
-export function fmt(x: number, digits = 3): string {
+/** significant digits, but never fewer than one decimal at 100 and above */
+export function fmt(x: number, digits = 4): string {
   if (x === 0) return '0';
   const abs = Math.abs(x);
   if (abs >= 100) return x.toFixed(1);
-  if (abs >= 1) return x.toFixed(Math.max(0, digits - 1));
+  if (abs >= 1) return x.toFixed(Math.max(0, digits - 1 - Math.floor(Math.log10(abs))));
   return x.toPrecision(digits);
 }
 
 export function formatValue(v: PropertyValue): string {
   return `${fmt(v.value)} ${UNIT_SYMBOL[v.unit]}`;
+}
+
+/** signed difference with a real minus sign */
+export function signed(x: number, digits = 3): string {
+  return `${x > 0 ? '+' : x < 0 ? '−' : '±'}${fmt(Math.abs(x), digits)}`;
+}
+
+export function shortDate(iso: string): string {
+  return iso.slice(0, 10);
 }

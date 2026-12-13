@@ -2,17 +2,25 @@
 // turn fetched JSON into them. Everything past parseScenario / parseValidation / parseQueries
 // trusts these types.
 
-export const NAMESPACE = 'https://example.org/refinery-demo/';
-
 export const ORIGINS = ['measured', 'calculated', 'reference', 'estimated'] as const;
-export const PROPERTY_KINDS = ['sulfur_content', 'yield', 'normal_boiling_point'] as const;
+export const PROPERTY_KINDS = ['sulfur_content', 'yield', 'normal_boiling_point', 'sulfur_removed'] as const;
 export const UNITS = ['PERCENT', 'DEG_C'] as const;
 export const FRACTION_TYPES = ['crude', 'naphtha', 'diesel', 'atm_residue', 'treated_diesel', 'hydrogen', 'h2s'] as const;
 export const SPECIES_KINDS = ['molecule', 'lump'] as const;
-export const RUN_KINDS = ['cut', 'hds', 'blend'] as const;
+export const RUN_KINDS = ['cut', 'hds', 'blend', 'correction'] as const;
 export const UNIT_TYPES = ['CDU', 'HDS'] as const;
 export const EDITION_STATUSES = ['current', 'superseded', 'withdrawn'] as const;
-export const SEVERITIES = ['violation', 'warning', 'info'] as const;
+export const LINEAGE_PREDICATES = [
+  'wasInformedBy',
+  'usedProcedure',
+  'hasFeatureOfInterest',
+  'used',
+  'wasGeneratedBy',
+  'wasRevisionOf',
+  'of_stream',
+  'from_sample',
+] as const;
+const SEVERITY_NAMES = ['Violation', 'Warning'] as const;
 
 export type Origin = (typeof ORIGINS)[number];
 export type PropertyKind = (typeof PROPERTY_KINDS)[number];
@@ -20,7 +28,8 @@ export type Unit = (typeof UNITS)[number];
 export type FractionType = (typeof FRACTION_TYPES)[number];
 export type RunKind = (typeof RUN_KINDS)[number];
 export type UnitType = (typeof UNIT_TYPES)[number];
-export type Severity = (typeof SEVERITIES)[number];
+export type LineagePredicate = (typeof LINEAGE_PREDICATES)[number];
+export type Severity = 'violation' | 'warning';
 
 export interface Species {
   id: string;
@@ -31,6 +40,7 @@ export interface Species {
   sulfur_mass_fraction: number;
   smiles: string;
   inchikey?: string;
+  cas?: string;
   series?: string;
   carbon_number?: number;
   representative_smiles?: string;
@@ -44,6 +54,7 @@ export interface Stream {
   fraction_type: FractionType;
   basis_mass_kg: number;
   generated_by?: string;
+  from_sample?: string;
 }
 
 export interface CompositionEntry {
@@ -110,6 +121,7 @@ export interface ReactionRule {
   id: string;
   version: number;
   applies_to: string;
+  reactant: string;
   products: { species: string; nu: number }[];
   h2_nu: number;
   conversion: number;
@@ -124,10 +136,31 @@ export interface MethodEdition {
   source: string;
 }
 
-// predicate keeps its local name only ("prov:used", "used" and the full IRI all become "used")
+export interface CrudeSample {
+  id: string;
+  label: string;
+  received_on: string;
+  lab: string;
+  analyst: string;
+}
+
+/** comparison_tolerance is absolute, in the property's own unit (R6: |calculated − measured| > tolerance) */
+export interface ObservableProperty {
+  id: PropertyKind;
+  label: string;
+  unit: Unit;
+  comparison_tolerance?: number;
+}
+
+export interface DataSource {
+  id: string;
+  label: string;
+}
+
+/** `from` is the derived thing, `to` the thing it came from. */
 export interface LineageEdge {
   from: string;
-  predicate: string;
+  predicate: LineagePredicate;
   to: string;
 }
 
@@ -136,6 +169,7 @@ export interface Meta {
   seed: string;
   code_version: string;
   generated_at: string;
+  namespace: string;
   disclaimers: string[];
 }
 
@@ -150,6 +184,9 @@ export interface Scenario {
   cut_schemes: CutScheme[];
   reaction_rules: ReactionRule[];
   method_editions: MethodEdition[];
+  samples: CrudeSample[];
+  observable_properties: ObservableProperty[];
+  data_sources: DataSource[];
   lineage: LineageEdge[];
 }
 
@@ -172,10 +209,11 @@ export interface ValidationDataset {
   results: ValidationResult[];
 }
 
+// matrix is not read: the issues panel diffs each dataset against good by (rule, focus),
+// which stays exact where a per-rule delta cannot (bad-R5 adds a second R5 result)
 export interface Validation {
   rules: ValidationRule[];
   datasets: ValidationDataset[];
-  matrix: Record<string, string[]>;
 }
 
 export interface Query {
@@ -236,17 +274,15 @@ function strings(o: Raw, key: string, path: string): string[] {
   return list(o[key], `${path}.${key}`, (x, p) => (typeof x === 'string' ? x : fail(p, 'a string', x)));
 }
 
-function nullableNum(o: Raw, key: string, path: string): number | null {
-  return o[key] === null || o[key] === undefined ? null : num(o, key, path);
+/** cut_start / cut_end: always present, null at an open end */
+function numOrNull(o: Raw, key: string, path: string): number | null {
+  if (!(key in o)) fail(`${path}.${key}`, 'a number or null', undefined);
+  return o[key] === null ? null : num(o, key, path);
 }
 
-// optional fields are left out of the object when absent (exactOptionalPropertyTypes)
+// optional fields are absent when they have no value (contract §2: never null)
 function opt<K extends string, T>(o: Raw, key: K, read: (o: Raw, key: string) => T): { [P in K]?: T } {
-  return o[key] === undefined || o[key] === null ? {} : ({ [key]: read(o, key) } as { [P in K]?: T });
-}
-
-export function localName(iriOrCurie: string): string {
-  return iriOrCurie.replace(/^.*[#/:]/, '');
+  return o[key] === undefined ? {} : ({ [key]: read(o, key) } as { [P in K]?: T });
 }
 
 function species(v: unknown, p: string): Species {
@@ -260,6 +296,7 @@ function species(v: unknown, p: string): Species {
     sulfur_mass_fraction: num(o, 'sulfur_mass_fraction', p),
     smiles: str(o, 'smiles', p),
     ...opt(o, 'inchikey', (x, k) => str(x, k, p)),
+    ...opt(o, 'cas', (x, k) => str(x, k, p)),
     ...opt(o, 'series', (x, k) => str(x, k, p)),
     ...opt(o, 'carbon_number', (x, k) => num(x, k, p)),
     ...opt(o, 'representative_smiles', (x, k) => str(x, k, p)),
@@ -276,6 +313,7 @@ function stream(v: unknown, p: string): Stream {
     fraction_type: oneOf(o, 'fraction_type', p, FRACTION_TYPES),
     basis_mass_kg: num(o, 'basis_mass_kg', p),
     ...opt(o, 'generated_by', (x, k) => str(x, k, p)),
+    ...opt(o, 'from_sample', (x, k) => str(x, k, p)),
   };
 }
 
@@ -355,8 +393,8 @@ function cutScheme(v: unknown, p: string): CutScheme {
       const r = record(c, cp);
       return {
         fraction_type: oneOf(r, 'fraction_type', cp, FRACTION_TYPES),
-        cut_start: nullableNum(r, 'cut_start', cp),
-        cut_end: nullableNum(r, 'cut_end', cp),
+        cut_start: numOrNull(r, 'cut_start', cp),
+        cut_end: numOrNull(r, 'cut_end', cp),
       };
     }),
   };
@@ -368,6 +406,7 @@ function reactionRule(v: unknown, p: string): ReactionRule {
     id: str(o, 'id', p),
     version: num(o, 'version', p),
     applies_to: str(o, 'applies_to', p),
+    reactant: str(o, 'reactant', p),
     products: list(o['products'], `${p}.products`, (x, xp) => {
       const r = record(x, xp);
       return { species: str(r, 'species', xp), nu: num(r, 'nu', xp) };
@@ -389,9 +428,35 @@ function methodEdition(v: unknown, p: string): MethodEdition {
   };
 }
 
+function sample(v: unknown, p: string): CrudeSample {
+  const o = record(v, p);
+  return {
+    id: str(o, 'id', p),
+    label: str(o, 'label', p),
+    received_on: str(o, 'received_on', p),
+    lab: str(o, 'lab', p),
+    analyst: str(o, 'analyst', p),
+  };
+}
+
+function observableProperty(v: unknown, p: string): ObservableProperty {
+  const o = record(v, p);
+  return {
+    id: oneOf(o, 'id', p, PROPERTY_KINDS),
+    label: str(o, 'label', p),
+    unit: oneOf(o, 'unit', p, UNITS),
+    ...opt(o, 'comparison_tolerance', (x, k) => num(x, k, p)),
+  };
+}
+
+function dataSource(v: unknown, p: string): DataSource {
+  const o = record(v, p);
+  return { id: str(o, 'id', p), label: str(o, 'label', p) };
+}
+
 function lineageEdge(v: unknown, p: string): LineageEdge {
   const o = record(v, p);
-  return { from: str(o, 'from', p), predicate: localName(str(o, 'predicate', p)), to: str(o, 'to', p) };
+  return { from: str(o, 'from', p), predicate: oneOf(o, 'predicate', p, LINEAGE_PREDICATES), to: str(o, 'to', p) };
 }
 
 export function parseScenario(v: unknown): Scenario {
@@ -406,6 +471,7 @@ export function parseScenario(v: unknown): Scenario {
       seed: String(seed),
       code_version: str(m, 'code_version', `${p}.meta`),
       generated_at: str(m, 'generated_at', `${p}.meta`),
+      namespace: str(m, 'namespace', `${p}.meta`),
       disclaimers: strings(m, 'disclaimers', `${p}.meta`),
     },
     species: list(o['species'], `${p}.species`, species),
@@ -417,21 +483,20 @@ export function parseScenario(v: unknown): Scenario {
     cut_schemes: list(o['cut_schemes'], `${p}.cut_schemes`, cutScheme),
     reaction_rules: list(o['reaction_rules'], `${p}.reaction_rules`, reactionRule),
     method_editions: list(o['method_editions'], `${p}.method_editions`, methodEdition),
+    samples: list(o['samples'], `${p}.samples`, sample),
+    observable_properties: list(o['observable_properties'], `${p}.observable_properties`, observableProperty),
+    data_sources: list(o['data_sources'], `${p}.data_sources`, dataSource),
     lineage: list(o['lineage'], `${p}.lineage`, lineageEdge),
   };
 }
 
-// "Violation", "sh:Violation" and the full SHACL IRI all read as 'violation'
 function severity(o: Raw, key: string, path: string): Severity {
-  const name = localName(str(o, key, path)).toLowerCase();
-  if (!(SEVERITIES as readonly string[]).includes(name)) fail(`${path}.${key}`, 'Violation/Warning/Info', o[key]);
-  return name as Severity;
+  return oneOf(o, key, path, SEVERITY_NAMES).toLowerCase() as Severity;
 }
 
 export function parseValidation(v: unknown): Validation {
   const p = 'validation.json';
   const o = record(v, p);
-  const matrixRaw = record(o['matrix'], `${p}.matrix`);
   return {
     rules: list(o['rules'], `${p}.rules`, (x, xp) => {
       const r = record(x, xp);
@@ -448,7 +513,6 @@ export function parseValidation(v: unknown): Validation {
         }),
       };
     }),
-    matrix: Object.fromEntries(Object.keys(matrixRaw).map((k) => [k, strings(matrixRaw, k, `${p}.matrix`)])),
   };
 }
 

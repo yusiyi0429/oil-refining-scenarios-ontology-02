@@ -1,0 +1,164 @@
+import type { PropertyKind, PropertyValue, Stream } from '../contract';
+import {
+  compare,
+  EDITION_STATUS,
+  editionOf,
+  formatValue,
+  labelOf,
+  PROPERTY_LABEL,
+  sampleOf,
+  shortDate,
+  signed,
+  UNIT_SYMBOL,
+  usedComposition,
+  type Comparison,
+  type Index,
+  type Reading,
+} from '../data';
+import { worst } from '../issues';
+import { useApp } from '../state';
+import { ORIGIN_LABEL, OriginMark, SeverityMark } from '../ui';
+import { IssueCallouts } from './IssueCallouts';
+
+const SHOWN: PropertyKind[] = ['sulfur_content', 'yield'];
+
+/** Where a value came from, in a few words: the method and date, or the run and the composition it read. */
+function sourceOf(ix: Index, v: PropertyValue): string {
+  switch (v.origin) {
+    case 'measured':
+      return [labelOf(ix, v.procedure), v.date && shortDate(v.date)].filter(Boolean).join(' · ');
+    case 'calculated': {
+      const comp = usedComposition(ix, v.run);
+      return [labelOf(ix, v.run), comp ? labelOf(ix, comp.id) : undefined].filter(Boolean).join(' · ');
+    }
+    default:
+      return labelOf(ix, v.procedure);
+  }
+}
+
+/** The one over-tolerance deviation that may carry the accent: the largest relative to its tolerance. */
+function accentDeviation(blocks: Comparison[]): string | undefined {
+  let best: { id: string; score: number } | undefined;
+  for (const b of blocks) {
+    const c = b.calculated;
+    if (!c?.over || c.deviation === undefined || !b.tolerance) continue;
+    const score = Math.abs(c.deviation) / b.tolerance;
+    if (!best || score > best.score) best = { id: c.value.id, score };
+  }
+  return best?.id;
+}
+
+function ReadingCard({ reading, marked }: { reading: Reading; marked: boolean }) {
+  const { ix, dispatch, issues } = useApp();
+  const v = reading.value;
+  const sev = worst(issues.byObject.get(v.id));
+  return (
+    <div className={`reading${marked ? ' mark-ring' : ''}`}>
+      <span className="head">
+        <OriginMark origin={v.origin} />
+        {ORIGIN_LABEL[v.origin]}
+        {sev ? <SeverityMark severity={sev} /> : null}
+      </span>
+      <span className="big num">{formatValue(v)}</span>
+      <button type="button" className="link src" onClick={() => dispatch({ type: 'trace', id: v.id })} title="查看出处">
+        {sourceOf(ix, v)}
+        <span aria-hidden="true"> ›</span>
+      </button>
+    </div>
+  );
+}
+
+function HistoryRow({ reading, marked }: { reading: Reading; marked: boolean }) {
+  const { ix, dispatch, issues } = useApp();
+  const v = reading.value;
+  const edition = editionOf(ix, v);
+  const sev = worst(issues.byObject.get(v.id));
+  return (
+    <li>
+      <button type="button" className={marked ? 'mark-ring' : undefined} onClick={() => dispatch({ type: 'trace', id: v.id })} title="查看出处">
+        <OriginMark origin={v.origin} />
+        <span className="what">
+          {sourceOf(ix, v)}
+          {edition && edition.status !== 'current' ? <span className="muted"> · {EDITION_STATUS[edition.status]}</span> : null}
+        </span>
+        {sev ? <SeverityMark severity={sev} /> : null}
+        <span className="num">{formatValue(v)}</span>
+        <span className="num dev" title={reading.over ? '超出容差' : undefined}>
+          {reading.deviation !== undefined ? `${signed(reading.deviation)}${reading.over ? ' 超差' : ''}` : ''}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function PropertyBlock({ block, accentId }: { block: Comparison; accentId: string | undefined }) {
+  const { state } = useApp();
+  const unit = UNIT_SYMBOL[(block.calculated ?? block.measured ?? block.history[0])?.value.unit ?? 'PERCENT'];
+  const calc = block.calculated;
+  const ids = [calc, block.measured, ...block.history].flatMap((r) => (r ? [r.value.id] : []));
+  return (
+    <section className="prop">
+      <header>
+        <h3>{PROPERTY_LABEL[block.property]}</h3>
+        {block.tolerance !== undefined ? (
+          <span className="muted num" title="计算值与实测值之差的容许范围">
+            容差 ±{block.tolerance} {unit}
+          </span>
+        ) : null}
+      </header>
+      <div className="readings">
+        {calc ? <ReadingCard reading={calc} marked={state.mark === calc.value.id} /> : null}
+        {block.measured ? <ReadingCard reading={block.measured} marked={state.mark === block.measured.value.id} /> : null}
+      </div>
+      {calc?.deviation !== undefined ? (
+        <p className="deviation">
+          <span className={calc.value.id === accentId ? 'accent' : undefined}>
+            偏差 <span className="num">{signed(calc.deviation)} {unit}</span>
+          </span>
+          <span className="muted">{calc.over ? '超出容差' : '在容差内'}</span>
+        </p>
+      ) : null}
+      <IssueCallouts ids={ids} />
+      {block.history.length > 0 ? (
+        <ul className="history" aria-label="历史记录">
+          {block.history.map((h) => (
+            <HistoryRow key={h.value.id} reading={h} marked={state.mark === h.value.id} />
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
+
+export function Properties({ stream }: { stream: Stream }) {
+  const { ix, state } = useApp();
+  const blocks = SHOWN.map((p) => compare(ix, stream.id, p)).filter((b) => b !== undefined);
+  const accentId = state.activeIssue === undefined ? accentDeviation(blocks) : undefined;
+  const sample = stream.from_sample ? sampleOf(ix, stream.from_sample) : undefined;
+  return (
+    <div className="tab-body">
+      <IssueCallouts ids={[stream.id]} />
+      {blocks.length === 0 ? <p className="empty">暂无性质记录</p> : null}
+      {blocks.map((b) => (
+        <PropertyBlock key={`${stream.id}-${b.property}`} block={b} accentId={accentId} />
+      ))}
+      {sample ? (
+        <section className="prop">
+          <header>
+            <h3>样品</h3>
+          </header>
+          <dl className="kv">
+            <dt>名称</dt>
+            <dd>{sample.label}</dd>
+            <dt>实验室</dt>
+            <dd>{sample.lab}</dd>
+            <dt>分析员</dt>
+            <dd>{sample.analyst}</dd>
+            <dt>收样</dt>
+            <dd className="num">{shortDate(sample.received_on)}</dd>
+          </dl>
+        </section>
+      ) : null}
+    </div>
+  );
+}
