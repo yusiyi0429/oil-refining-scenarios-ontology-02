@@ -318,6 +318,8 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .seg.presets { justify-self: start; }
 .prov-scroll { overflow-x: auto; border-radius: var(--r-md); background: var(--y-surface-200); }
 .prov-graph { width: 100%; }
+/* the canvases sit in clipping boxes: their focus ring goes inside */
+:is(.prov-graph, .heatmap):focus-visible { outline-offset: -2px; }
 .node-facts { display: grid; gap: 12px; }
 .node-facts header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .node-facts .link { font-size: var(--t-sm); }

@@ -51,7 +51,41 @@ export async function loadData(): Promise<Data> {
     fetchJson('validation.json').then(parseValidation),
     fetchJson('queries.json').then(parseQueries),
   ]);
-  return { scenario, validation, queries };
+  return forDisplay({ scenario, validation, queries });
+}
+
+/**
+ * Display text with every token held whole: a number to its unit ("100 kg"), a standard's code to its
+ * number ("GB/T 17040-2019") and a name across its hyphens ("4,6-DMDBT", "C-01", "lab-A"). Lines still
+ * break between CJK characters and at other spaces. The joins are a no-break space and a word joiner;
+ * text already unbroken comes back unchanged.
+ */
+export function unbroken(text: string): string {
+  return text
+    .replace(/(\d) (kg|wt%|°C|g\/mol)/g, '$1\u00a0$2')
+    .replace(/\b([A-Z][A-Za-z/]*) (?=[A-Z]?\d[\d.]*-)/g, '$1\u00a0')
+    .replace(/(\S)-(?=[^\s\u2060])/g, '$1-\u2060');
+}
+
+/** The fetched data with its display text unbroken, so every view shows it whole; ids, IRIs and messages stay as fetched. */
+function forDisplay({ scenario: sc, validation: v, queries }: Data): Data {
+  const named = <T extends { label: string }>(x: T): T => ({ ...x, label: unbroken(x.label) });
+  return {
+    scenario: {
+      ...sc,
+      meta: { ...sc.meta, disclaimers: sc.meta.disclaimers.map(unbroken) },
+      species: sc.species.map(named),
+      streams: sc.streams.map(named),
+      samples: sc.samples.map((x) => ({ ...named(x), lab: unbroken(x.lab), analyst: unbroken(x.analyst) })),
+      method_editions: sc.method_editions.map(named),
+      data_sources: sc.data_sources.map(named),
+      observable_properties: sc.observable_properties.map(named),
+      properties: sc.properties.map((p) => (p.origin === 'measured' && p.lab !== undefined ? { ...p, lab: unbroken(p.lab) } : p)),
+      runs: sc.runs.map((r) => ({ ...r, agent: unbroken(r.agent) })),
+    },
+    validation: { ...v, rules: v.rules.map((r) => ({ ...r, title: unbroken(r.title) })), datasets: v.datasets.map(named) },
+    queries: queries.map((q) => ({ ...q, title: unbroken(q.title), question: unbroken(q.question) })),
+  };
 }
 
 /** One dataset at one composition version, as the workspace shows it. */
@@ -300,6 +334,64 @@ export function deviations(ix: Index): Deviation[] {
     .sort((a, b) => b.score - a.score);
 }
 
+// ---------------------------------------------------------------- 脱硫归因 (CQ3)
+
+/** Below this conversion more than half a species' sulfur rides through into the product: refractory. */
+export const REFRACTORY = 0.5;
+
+/** Where one sulfur species of the HDS feed went, in kg of sulfur per 100 kg of crude. */
+export interface Fate {
+  species: Species;
+  /** the exported sulfur_removed share (CQ3's answer) of the feed's sulfur */
+  removed: number;
+  /** its entry in the product's composition */
+  left: number;
+  /** share of its feed sulfur the unit took out */
+  conversion: number;
+  /** under REFRACTORY: most of its sulfur rides through into the product */
+  refractory: boolean;
+  /** the sulfur_removed value behind `removed` */
+  value: string | undefined;
+}
+
+export interface HdsFates {
+  unit: string;
+  run: CalculationRun;
+  feed: Composition;
+  product: Composition;
+  /** sulfur in the feed, kg per 100 kg crude */
+  fed: number;
+  /** most sulfur left in the product first */
+  fates: Fate[];
+}
+
+/** The HDS run behind the shown version's treated diesel: each feed sulfur species, split into removed and left. */
+export function hdsFates(ix: Index): HdsFates | undefined {
+  const unit = ix.scenario.units.find((u) => u.unit_type === 'HDS');
+  const stream = unit?.outlets.map((id) => ix.streams.get(id)).find((s) => s?.fraction_type === 'treated_diesel');
+  const run = stream?.generated_by === undefined ? undefined : ix.runs.get(stream.generated_by);
+  const feed = usedComposition(ix, run?.id);
+  const product = stream ? currentComposition(ix, stream.id) : undefined;
+  if (!unit || !run || !feed || !product) return undefined;
+  const sulfurKg = (c: Composition) =>
+    new Map(c.entries.map((e) => [e.species, e.mass_fraction * (ix.species.get(e.species)?.sulfur_mass_fraction ?? 0) * c.basis_mass_kg]));
+  const inFeed = sulfurKg(feed);
+  const inProduct = sulfurKg(product);
+  const fed = [...inFeed.values()].reduce((a, b) => a + b, 0);
+  const removed = new Map(ix.scenario.properties.filter((v) => v.property === 'sulfur_removed' && v.origin === 'calculated' && v.run === run.id).map((v) => [v.subject, v]));
+  const fates = [...inFeed].flatMap(([id, kg]): Fate[] => {
+    const species = ix.species.get(id);
+    if (!species || kg <= 0) return [];
+    const r = removed.get(id);
+    const out = ((r?.value ?? 0) / 100) * fed;
+    const left = inProduct.get(id) ?? 0;
+    const conversion = out + left > 0 ? out / (out + left) : 0;
+    return [{ species, removed: out, left, conversion, refractory: conversion < REFRACTORY, value: r?.id }];
+  });
+  fates.sort((a, b) => b.left - a.left || b.removed - a.removed);
+  return { unit: unit.id, run, feed, product, fed, fates };
+}
+
 /** The cut a stream was drawn with: the fraction's cut in the scheme its run used. */
 export function cutOf(ix: Index, stream: Stream): Cut | undefined {
   const run = stream.generated_by === undefined ? undefined : ix.runs.get(stream.generated_by);
@@ -308,9 +400,6 @@ export function cutOf(ix: Index, stream: Stream): Cut | undefined {
     .flatMap((s) => s.cuts)
     .find((c) => c.fraction_type === stream.fraction_type);
 }
-
-/** Prose from the data ("100 kg 原油基准") with each number held to its unit. */
-export const keepUnits = (text: string): string => text.replace(/(\d) (kg|wt%|°C|g\/mol)/g, '$1\u00a0$2');
 
 /** "180–350 °C", "< 180 °C", "≥ 350 °C"; the number and its unit never part */
 export function cutRange(c: Cut): string {
@@ -349,7 +438,7 @@ export function labelOf(ix: Index, id: string): string {
     case 'edition':
       return editionCode(e.edition.label);
     case 'sample':
-      return `样品 ${e.sample.id}`;
+      return unbroken(`样品 ${e.sample.id}`);
     case 'source':
       return SOURCE_SHORT[e.source.id] ?? clip(e.source.label);
     case undefined:
@@ -381,9 +470,9 @@ export function clip(text: string): string {
   return text.split(/[（(；;]/)[0]?.trim() || text;
 }
 
-/** "GB/T 17280-2017 原油蒸馏…" → "GB/T 17280-2017"; labels without a standard code stay whole */
+/** "GB/T 17280-2017 原油蒸馏…" → "GB/T 17280-2017" (as `unbroken` holds it together); labels without a standard code stay whole */
 export function editionCode(label: string): string {
-  return /^[A-Z][A-Za-z/]*\s+[A-Z]?[\d.]+-\d+/.exec(label)?.[0] ?? label;
+  return /^[A-Z][A-Za-z/]*\s+[A-Z]?[\d.]+-\u2060?\d+/.exec(label)?.[0] ?? label;
 }
 
 /** run ids end in -v<n> (contract §1) */

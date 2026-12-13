@@ -214,6 +214,23 @@ function orientFor(w: number, h: number): Orient {
   return zoom('wide') >= 0.85 || zoom('wide') >= zoom('tall') ? 'wide' : 'tall';
 }
 
+/**
+ * Node ids in the order the material flows, which is the order Tab takes: each unit after the units
+ * that feed it, between its inlets and its outlets; streams no unit touches come last.
+ */
+function flowOrder(units: ProcessUnit[], streams: Stream[]): string[] {
+  const made = new Set(units.flatMap((u) => u.outlets));
+  const order = new Set<string>();
+  for (let left = units; left.length > 0; ) {
+    const next = left.find((u) => u.inlets.every((s) => !made.has(s) || order.has(s))) ?? left[0];
+    if (!next) break;
+    for (const id of [...next.inlets, next.id, ...next.outlets]) order.add(id);
+    left = left.filter((u) => u !== next);
+  }
+  for (const s of streams) order.add(s.id);
+  return [...order];
+}
+
 function buildGraph(units: ProcessUnit[], streams: Stream[], orient: Orient): { nodes: FlowNode[]; edges: Edge[] } {
   const at = LAYOUT[orient];
   const fraction = new Map(streams.map((s) => [s.id, s.fraction_type]));
@@ -234,6 +251,8 @@ function buildGraph(units: ProcessUnit[], streams: Stream[], orient: Orient): { 
       ariaLabel: stream.label,
     })),
   ];
+  const rank = new Map(flowOrder(units, streams).map((id, i) => [id, i]));
+  nodes.sort((a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0));
   const marker = { type: MarkerType.ArrowClosed, width: 14, height: 14 };
   // the unit's side each stream meets; the stream's handle faces it
   const sideOf = (s: string, main: Position) => {

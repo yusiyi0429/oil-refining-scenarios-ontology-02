@@ -1,7 +1,7 @@
 // Validation results of one dataset, resolved against the scenario: where each one points
 // in the workspace, whether good data reports it too, and which data change caused it.
 import type { Diff, Severity, Term, Validation, ValidationResult, ValidationRule } from './contract';
-import { fmt, labelOf, resolve, UNIT_SYMBOL, type Index } from './data';
+import { fmt, labelOf, resolve, unbroken, UNIT_SYMBOL, type Index } from './data';
 import { SLOTS, TYPE, type Shows } from './overlay';
 import { placeOf } from './state';
 import { ORIGIN_LABEL } from './ui';
@@ -51,12 +51,14 @@ function nameOf(ix: Index, id: string): string {
 function readable(ix: Index, message: string): string {
   const ns = ix.scenario.meta.namespace.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const ids = new RegExp(`<?${ns}([\\w.-]+)>?|\\b[A-Za-z][\\w.]*(?:-[\\w.]+)+`, 'g');
-  return message
-    .replace(ids, (whole, iri: string | undefined) => {
-      const id = iri ?? whole;
-      return iri !== undefined || resolve(ix, id) !== undefined ? nameOf(ix, id) : whole;
-    })
-    .replace(/-?\d+\.\d{5,}(?:e-?\d+)?/g, (x) => fmt(Number(x)));
+  return unbroken(
+    message
+      .replace(ids, (whole, iri: string | undefined) => {
+        const id = iri ?? whole;
+        return iri !== undefined || resolve(ix, id) !== undefined ? nameOf(ix, id) : whole;
+      })
+      .replace(/-?\d+\.\d{5,}(?:e-?\d+)?/g, (x) => fmt(Number(x))),
+  );
 }
 
 /** Where an id sits: the object it resolves to and the canvas node it is pinned to. */
