@@ -6,8 +6,8 @@ from pathlib import Path
 import jsonschema
 import pytest
 
-from refinery_demo.cli import (GOLDEN, dataset_texts, query_trig, queries_json, same, validate_texts,
-                               validation_json)
+from refinery_demo.cli import (GOLDEN, dataset_diffs, dataset_texts, query_trig, queries_json, same,
+                               validate_texts, validation_json)
 from refinery_demo.config import load_config
 from refinery_demo.export import scenario_json
 from refinery_demo.pipeline import build_scenario
@@ -25,6 +25,11 @@ def trig(scenario):
 @pytest.fixture(scope="module")
 def validation(scenario):
     return validate_texts(dataset_texts(scenario), scenario.meta.namespace)
+
+
+@pytest.fixture(scope="module")
+def diffs(scenario):
+    return dataset_diffs(dataset_texts(scenario), scenario.meta.namespace)
 
 
 def test_validation_matrix_meets_contract(validation):
@@ -47,18 +52,32 @@ def test_queries_match_golden(trig, scenario, cq):
     assert same(result, golden)
 
 
-def test_validation_matches_golden(validation):
+def test_validation_matches_golden(validation, diffs):
     golden = json.loads((GOLDEN / "validation.json").read_text(encoding="utf-8"))
-    assert same(validation_json(validation), golden)
+    assert same(validation_json(validation, diffs), golden)
+
+
+def test_each_bad_dataset_differs_from_good(diffs):
+    assert diffs["good"] == {"removed": [], "added": []}
+    assert set(diffs) == {"good"} | {f"bad-R{i}" for i in range(1, 9)}
+    for ds, diff in diffs.items():
+        assert ds == "good" or diff["removed"] or diff["added"], ds
+
+
+def test_diff_names_the_changed_triple(diffs):
+    """bad-R6 moves one literal: the measured diesel sulfur, from the good value to the bad one."""
+    (old,), (new,) = diffs["bad-R6"]["removed"], diffs["bad-R6"]["added"]
+    assert old[:2] == new[:2] == ["obs-diesel-S-meas", "sosa:hasSimpleResult"]
+    assert new[2] > old[2]
 
 
 def conforms(instance: object, definition: str) -> None:
     jsonschema.validate(instance, {**SCHEMA, "$ref": f"#/$defs/{definition}"})
 
 
-def test_exports_follow_contract(scenario, validation):
+def test_exports_follow_contract(scenario, validation, diffs):
     conforms(scenario_json(scenario), "scenario")
-    conforms(validation_json(validation), "validation")
+    conforms(validation_json(validation, diffs), "validation")
     conforms(queries_json(), "queries")
 
 

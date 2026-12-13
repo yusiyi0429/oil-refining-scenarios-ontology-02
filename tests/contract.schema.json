@@ -5,6 +5,14 @@
     "id": {"type": "string", "pattern": "^[^\\s]+$"},
     "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
     "number": {"type": "number"},
+    "triples": {
+      "$comment": "[subject, predicate, object]: subject a short id, predicate a CURIE, object a short id, a CURIE outside rfd:, or a JSON literal",
+      "type": "array",
+      "items": {
+        "type": "array", "minItems": 3, "maxItems": 3,
+        "prefixItems": [{"$ref": "#/$defs/id"}, {"type": "string", "pattern": "^[a-z]+:\\S+$"}, {"type": ["string", "number", "boolean"]}]
+      }
+    },
     "species": {
       "type": "object",
       "required": ["id", "kind", "label", "formula", "molar_mass", "sulfur_mass_fraction", "smiles", "approximate", "boiling_point"],
@@ -236,7 +244,7 @@
         "datasets": {
           "type": "array",
           "items": {
-            "type": "object", "required": ["id", "label", "results"], "additionalProperties": false,
+            "type": "object", "required": ["id", "label", "results", "diff"], "additionalProperties": false,
             "properties": {
               "id": {"type": "string", "pattern": "^(good|bad-R[1-8])$"},
               "label": {"type": "string"},
@@ -245,6 +253,10 @@
                 "items": {"type": "object", "required": ["rule", "severity", "focus", "message"], "additionalProperties": false,
                           "properties": {"rule": {"type": "string"}, "severity": {"enum": ["Violation", "Warning", "Info"]},
                                          "focus": {"type": "string"}, "message": {"type": "string"}}}
+              },
+              "diff": {
+                "type": "object", "required": ["removed", "added"], "additionalProperties": false,
+                "properties": {"removed": {"$ref": "#/$defs/triples"}, "added": {"$ref": "#/$defs/triples"}}
               }
             }
           }

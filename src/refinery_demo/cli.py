@@ -7,13 +7,13 @@ import shutil
 import sys
 from pathlib import Path
 
-from pyoxigraph import Literal, NamedNode, RdfFormat, Store
+from pyoxigraph import BlankNode, Literal, NamedNode, RdfFormat, Store
 
 from .config import ROOT, code_version, load_config
 from .export import scenario_json, write_json
 from .pipeline import build_scenario
 from .model import Scenario
-from .rdf import PREFIXES, all_graphs, instance_triples, round_sig, to_trig, to_turtle
+from .rdf import PREFIXES, all_graphs, instance_triples, parse_turtle, round_sig, to_trig, to_turtle
 from .validate import BAD, RULES, Result, acceptance, datasets, format_matrix, matrix, shapes_turtle, validate_turtle
 
 DATA = ROOT / "data"
@@ -53,13 +53,33 @@ def validate_texts(texts: dict[str, str], namespace: str) -> dict[str, list[Resu
     return {ds: validate_turtle(text, shapes, namespace) for ds, text in texts.items()}
 
 
-def validation_json(results: dict[str, list[Result]]) -> dict:
+def dataset_diffs(texts: dict[str, str], ns: str) -> dict[str, dict[str, list[list]]]:
+    """Each dataset against good, as triples: subject and object like CQ results, predicate as a CURIE."""
+    def triples(text: str) -> set:
+        ts = set(parse_turtle(text))
+        assert not any(isinstance(t, BlankNode) for s, _, o in ts for t in (s, o)), "diff needs IRIs, not blank nodes"
+        return ts
+
+    def rows(ts: set) -> list[list]:
+        return sorted(([_short(s, ns), _curie(p), _short(o, ns)] for s, p, o in ts),
+                      key=lambda r: json.dumps(r, ensure_ascii=False))
+
+    good = triples(texts["good"])
+    out = {}
+    for ds, text in texts.items():
+        bad = triples(text)
+        out[ds] = {"removed": rows(good - bad), "added": rows(bad - good)}
+    return out
+
+
+def validation_json(results: dict[str, list[Result]], diffs: dict[str, dict[str, list[list]]]) -> dict:
     labels = dict(datasets())
     return {
         "rules": [{"id": r, "title": t, "severity": s} for r, t, s in RULES],
         "datasets": [{"id": ds, "label": labels[ds],
                       "results": [{"rule": r.rule, "severity": r.severity, "focus": r.focus, "message": r.message}
-                                  for r in rs]}
+                                  for r in rs],
+                      "diff": diffs[ds]}
                      for ds, rs in results.items()],
         "matrix": matrix(results),
     }
@@ -67,13 +87,21 @@ def validation_json(results: dict[str, list[Result]]) -> dict:
 
 def cmd_validate() -> int:
     texts = {ds: dataset_path(ds).read_text(encoding="utf-8") for ds, _ in datasets()}
-    results = validate_texts(texts, load_config().namespace)
-    write_json(OUT / "validation.json", validation_json(results))
+    ns = load_config().namespace
+    results = validate_texts(texts, ns)
+    write_json(OUT / "validation.json", validation_json(results, dataset_diffs(texts, ns)))
     print(format_matrix(results))
     failures = acceptance(results)
     for f in failures:
         print("FAIL", f)
     return 1 if failures else 0
+
+
+def _curie(term: NamedNode) -> str:
+    for k, base in sorted(PREFIXES.items()):
+        if term.value.startswith(base):
+            return f"{k}:{term.value[len(base):]}"
+    raise ValueError(f"no prefix for {term.value}")
 
 
 def _short(term: object, ns: str) -> object:
