@@ -2,13 +2,13 @@
  "meta": {
   "synthetic": true,
   "seed": 20261213,
-  "code_version": "86ca261",
+  "code_version": "b4662fe",
   "generated_at": "2026-12-02T12:00:00+08:00",
   "namespace": "https://example.org/refinery-demo/",
   "disclaimers": [
-   "合成数据：原油组成和实测值都由固定种子的脚本生成，不代表任何真实原油或真实化验单。",
-   "示意参数：切割点、加氢转化率、对照阈值都是示意值，不代表真实装置或方法再现性。",
-   "不含反应动力学和严格精馏：切割按正常沸点理想分配，加氢只用示意转化规则。",
+   "合成数据：原油组成和实测值都由固定种子的脚本生成，低硫调和组分的组成直接写在配置里，不代表任何真实原油、油品或真实化验单。",
+   "示意参数：切割点、加氢转化率、调和组分配入量、对照阈值都是示意值，不代表真实装置或方法再现性。",
+   "不含反应动力学和严格精馏：切割按正常沸点理想分配，加氢只用示意转化规则，调和按质量混合。",
    "集总的物性取自代表分子，标为近似；查不到的沸点按同系列插值或沿用原料值，标为估算。"
   ]
  },
@@ -1121,6 +1121,19 @@
    "generated_by": "run-cut-v2"
   },
   {
+   "id": "blended_diesel",
+   "label": "调和柴油",
+   "fraction_type": "blended_diesel",
+   "basis_mass_kg": 63.85954616,
+   "generated_by": "run-blend-v2"
+  },
+  {
+   "id": "blendstock",
+   "label": "低硫调和组分",
+   "fraction_type": "blendstock",
+   "basis_mass_kg": 20.0
+  },
+  {
    "id": "crude",
    "label": "原油 C-01",
    "fraction_type": "crude",
@@ -1406,6 +1419,276 @@
     {
      "species": "lump-T-C30",
      "mass_fraction": 0.00653187754
+    }
+   ]
+  },
+  {
+   "id": "comp-blended_diesel-v1",
+   "stream": "blended_diesel",
+   "version": 1,
+   "is_current": false,
+   "basis_mass_kg": 64.23386513,
+   "generated_by": "run-blend-v1",
+   "entries": [
+    {
+     "species": "benzothiophene",
+     "mass_fraction": 0.0005671518867
+    },
+    {
+     "species": "biphenyl",
+     "mass_fraction": 0.01409031972
+    },
+    {
+     "species": "dbt",
+     "mass_fraction": 0.002971071812
+    },
+    {
+     "species": "dmbp33",
+     "mass_fraction": 0.007826448629
+    },
+    {
+     "species": "dmdbt46",
+     "mass_fraction": 0.01120506438
+    },
+    {
+     "species": "ethylbenzene",
+     "mass_fraction": 0.008524803831
+    },
+    {
+     "species": "lump-A1-C10",
+     "mass_fraction": 0.03700221478
+    },
+    {
+     "species": "lump-A1-C14",
+     "mass_fraction": 0.05963754391
+    },
+    {
+     "species": "lump-A1-C18",
+     "mass_fraction": 0.05068729605
+    },
+    {
+     "species": "lump-A2-C10",
+     "mass_fraction": 0.02966028844
+    },
+    {
+     "species": "lump-A2-C14",
+     "mass_fraction": 0.04522163374
+    },
+    {
+     "species": "lump-A2-C18",
+     "mass_fraction": 0.03064670794
+    },
+    {
+     "species": "lump-BT-C10",
+     "mass_fraction": 0.0006659402571
+    },
+    {
+     "species": "lump-BT_HDS-C10",
+     "mass_fraction": 0.01046668452
+    },
+    {
+     "species": "lump-I-C14",
+     "mass_fraction": 0.09662459766
+    },
+    {
+     "species": "lump-I-C18",
+     "mass_fraction": 0.08105810459
+    },
+    {
+     "species": "lump-N-C10",
+     "mass_fraction": 0.05814633751
+    },
+    {
+     "species": "lump-N-C14",
+     "mass_fraction": 0.101722598
+    },
+    {
+     "species": "lump-N-C18",
+     "mass_fraction": 0.09121634834
+    },
+    {
+     "species": "lump-P-C14",
+     "mass_fraction": 0.132482407
+    },
+    {
+     "species": "lump-P-C18",
+     "mass_fraction": 0.1153599121
+    },
+    {
+     "species": "lump-T-C10",
+     "mass_fraction": 7.782406486e-05
+    },
+    {
+     "species": "lump-T-C14",
+     "mass_fraction": 8.613937312e-05
+    },
+    {
+     "species": "lump-T_HDS-C10",
+     "mass_fraction": 0.006513497605
+    },
+    {
+     "species": "lump-T_HDS-C14",
+     "mass_fraction": 0.007539063888
+    }
+   ]
+  },
+  {
+   "id": "comp-blended_diesel-v2",
+   "stream": "blended_diesel",
+   "version": 2,
+   "is_current": true,
+   "basis_mass_kg": 63.85954616,
+   "was_revision_of": "comp-blended_diesel-v1",
+   "generated_by": "run-blend-v2",
+   "entries": [
+    {
+     "species": "benzothiophene",
+     "mass_fraction": 0.0004793675421
+    },
+    {
+     "species": "biphenyl",
+     "mass_fraction": 0.01190940573
+    },
+    {
+     "species": "dbt",
+     "mass_fraction": 0.002511206302
+    },
+    {
+     "species": "dmbp33",
+     "mass_fraction": 0.006615062968
+    },
+    {
+     "species": "dmdbt46",
+     "mass_fraction": 0.009480736753
+    },
+    {
+     "species": "ethylbenzene",
+     "mass_fraction": 0.007205326043
+    },
+    {
+     "species": "lump-A1-C10",
+     "mass_fraction": 0.03754588195
+    },
+    {
+     "species": "lump-A1-C14",
+     "mass_fraction": 0.06034880537
+    },
+    {
+     "species": "lump-A1-C18",
+     "mass_fraction": 0.05132204729
+    },
+    {
+     "species": "lump-A2-C10",
+     "mass_fraction": 0.03009608194
+    },
+    {
+     "species": "lump-A2-C14",
+     "mass_fraction": 0.0457766289
+    },
+    {
+     "species": "lump-A2-C18",
+     "mass_fraction": 0.03109699473
+    },
+    {
+     "species": "lump-BT-C10",
+     "mass_fraction": 0.0005628653483
+    },
+    {
+     "species": "lump-BT_HDS-C10",
+     "mass_fraction": 0.00884664047
+    },
+    {
+     "species": "lump-I-C14",
+     "mass_fraction": 0.09760433237
+    },
+    {
+     "species": "lump-I-C18",
+     "mass_fraction": 0.08191911197
+    },
+    {
+     "species": "lump-N-C10",
+     "mass_fraction": 0.05900067163
+    },
+    {
+     "species": "lump-N-C14",
+     "mass_fraction": 0.1028872252
+    },
+    {
+     "species": "lump-N-C18",
+     "mass_fraction": 0.09228160328
+    },
+    {
+     "species": "lump-P-C14",
+     "mass_fraction": 0.1338790058
+    },
+    {
+     "species": "lump-P-C18",
+     "mass_fraction": 0.1166149216
+    },
+    {
+     "species": "lump-T-C10",
+     "mass_fraction": 6.577837712e-05
+    },
+    {
+     "species": "lump-T-C14",
+     "mass_fraction": 7.280663353e-05
+    },
+    {
+     "species": "lump-T_HDS-C10",
+     "mass_fraction": 0.005505331835
+    },
+    {
+     "species": "lump-T_HDS-C14",
+     "mass_fraction": 0.006372159928
+    }
+   ]
+  },
+  {
+   "id": "comp-blendstock-v1",
+   "stream": "blendstock",
+   "version": 1,
+   "is_current": true,
+   "basis_mass_kg": 20.0,
+   "entries": [
+    {
+     "species": "dmdbt46",
+     "mass_fraction": 0.0002
+    },
+    {
+     "species": "lump-A1-C14",
+     "mass_fraction": 0.06
+    },
+    {
+     "species": "lump-A1-C18",
+     "mass_fraction": 0.04
+    },
+    {
+     "species": "lump-A2-C14",
+     "mass_fraction": 0.0398
+    },
+    {
+     "species": "lump-I-C14",
+     "mass_fraction": 0.16
+    },
+    {
+     "species": "lump-I-C18",
+     "mass_fraction": 0.12
+    },
+    {
+     "species": "lump-N-C14",
+     "mass_fraction": 0.12
+    },
+    {
+     "species": "lump-N-C18",
+     "mass_fraction": 0.1
+    },
+    {
+     "species": "lump-P-C14",
+     "mass_fraction": 0.2
+    },
+    {
+     "species": "lump-P-C18",
+     "mass_fraction": 0.16
     }
    ]
   },
@@ -2503,6 +2786,24 @@
    "procedure": "chemicals-CRC_ORG"
   },
   {
+   "id": "obs-blended_diesel-S-calc-v1",
+   "subject": "blended_diesel",
+   "property": "sulfur_content",
+   "value": 0.2503656483,
+   "unit": "PERCENT",
+   "origin": "calculated",
+   "run": "run-blend-v1"
+  },
+  {
+   "id": "obs-blended_diesel-S-calc-v2",
+   "subject": "blended_diesel",
+   "property": "sulfur_content",
+   "value": 0.2117648873,
+   "unit": "PERCENT",
+   "origin": "calculated",
+   "run": "run-blend-v2"
+  },
+  {
    "id": "obs-crude-S-meas",
    "subject": "crude",
    "property": "sulfur_content",
@@ -3453,6 +3754,36 @@
  ],
  "runs": [
   {
+   "id": "run-blend-v1",
+   "kind": "blend",
+   "used": [
+    "comp-treated_diesel-v1",
+    "comp-blendstock-v1"
+   ],
+   "generated": [
+    "comp-blended_diesel-v1",
+    "obs-blended_diesel-S-calc-v1"
+   ],
+   "started_at": "2026-12-01T09:10:00+08:00",
+   "agent": "refinery-demo-pipeline",
+   "code_version": "b4662fe"
+  },
+  {
+   "id": "run-blend-v2",
+   "kind": "blend",
+   "used": [
+    "comp-treated_diesel-v2",
+    "comp-blendstock-v1"
+   ],
+   "generated": [
+    "comp-blended_diesel-v2",
+    "obs-blended_diesel-S-calc-v2"
+   ],
+   "started_at": "2026-12-02T10:15:00+08:00",
+   "agent": "refinery-demo-pipeline",
+   "code_version": "b4662fe"
+  },
+  {
    "id": "run-correct-v2",
    "kind": "correction",
    "used": [
@@ -3466,7 +3797,7 @@
    ],
    "started_at": "2026-12-02T10:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "86ca261"
+   "code_version": "b4662fe"
   },
   {
    "id": "run-cut-v1",
@@ -3488,7 +3819,7 @@
    ],
    "started_at": "2026-12-01T09:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "86ca261"
+   "code_version": "b4662fe"
   },
   {
    "id": "run-cut-v2",
@@ -3510,7 +3841,7 @@
    ],
    "started_at": "2026-12-02T10:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "86ca261"
+   "code_version": "b4662fe"
   },
   {
    "id": "run-hds-v1",
@@ -3537,7 +3868,7 @@
    ],
    "started_at": "2026-12-01T09:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "86ca261"
+   "code_version": "b4662fe"
   },
   {
    "id": "run-hds-v2",
@@ -3564,10 +3895,21 @@
    ],
    "started_at": "2026-12-02T10:10:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "86ca261"
+   "code_version": "b4662fe"
   }
  ],
  "units": [
+  {
+   "id": "blender",
+   "unit_type": "BLENDER",
+   "inlets": [
+    "treated_diesel",
+    "blendstock"
+   ],
+   "outlets": [
+    "blended_diesel"
+   ]
+  },
   {
    "id": "cdu",
    "unit_type": "CDU",
@@ -3810,6 +4152,11 @@
    "to": "run-cut-v2"
   },
   {
+   "from": "blended_diesel",
+   "predicate": "wasGeneratedBy",
+   "to": "run-blend-v2"
+  },
+  {
    "from": "comp-atm_residue-v1",
    "predicate": "of_stream",
    "to": "atm_residue"
@@ -3833,6 +4180,36 @@
    "from": "comp-atm_residue-v2",
    "predicate": "wasRevisionOf",
    "to": "comp-atm_residue-v1"
+  },
+  {
+   "from": "comp-blended_diesel-v1",
+   "predicate": "of_stream",
+   "to": "blended_diesel"
+  },
+  {
+   "from": "comp-blended_diesel-v1",
+   "predicate": "wasGeneratedBy",
+   "to": "run-blend-v1"
+  },
+  {
+   "from": "comp-blended_diesel-v2",
+   "predicate": "of_stream",
+   "to": "blended_diesel"
+  },
+  {
+   "from": "comp-blended_diesel-v2",
+   "predicate": "wasGeneratedBy",
+   "to": "run-blend-v2"
+  },
+  {
+   "from": "comp-blended_diesel-v2",
+   "predicate": "wasRevisionOf",
+   "to": "comp-blended_diesel-v1"
+  },
+  {
+   "from": "comp-blendstock-v1",
+   "predicate": "of_stream",
+   "to": "blendstock"
   },
   {
    "from": "comp-crude-v1",
@@ -4063,6 +4440,16 @@
    "from": "obs-biphenyl-tb",
    "predicate": "usedProcedure",
    "to": "chemicals-CRC_ORG"
+  },
+  {
+   "from": "obs-blended_diesel-S-calc-v1",
+   "predicate": "wasInformedBy",
+   "to": "run-blend-v1"
+  },
+  {
+   "from": "obs-blended_diesel-S-calc-v2",
+   "predicate": "wasInformedBy",
+   "to": "run-blend-v2"
   },
   {
    "from": "obs-crude-S-meas",
@@ -4613,6 +5000,26 @@
    "from": "obs-treated_diesel-yield-calc-v2",
    "predicate": "wasInformedBy",
    "to": "run-hds-v2"
+  },
+  {
+   "from": "run-blend-v1",
+   "predicate": "used",
+   "to": "comp-blendstock-v1"
+  },
+  {
+   "from": "run-blend-v1",
+   "predicate": "used",
+   "to": "comp-treated_diesel-v1"
+  },
+  {
+   "from": "run-blend-v2",
+   "predicate": "used",
+   "to": "comp-blendstock-v1"
+  },
+  {
+   "from": "run-blend-v2",
+   "predicate": "used",
+   "to": "comp-treated_diesel-v2"
   },
   {
    "from": "run-correct-v2",

@@ -22,7 +22,7 @@
       dct:license "CC-BY-4.0" ;
       dct:title "炼油场景本体 demo（分子层面 · 工艺流程 · 出处）" ;
       rdfs:label "refinery_demo" ;
-      skos:definition "合成原油从分子组成到常压切割、示意加氢脱硫的小流程。槽名与 docs/contract.md 的 JSON 字段同名， slot_uri 给出 RDF 谓词。所有实例数据都是合成的。" .
+      skos:definition "合成原油从分子组成到常压切割、示意加氢脱硫、按质量调和的小流程。槽名与 docs/contract.md 的 JSON 字段同名， slot_uri 给出 RDF 谓词。所有实例数据都是合成的。" .
 
   <https://example.org/refinery-demo/EditionStatusEnum#current>
       a owl:Class ;
@@ -78,6 +78,11 @@
       a owl:Class ;
       rdfs:label "hds" ;
       rdfs:subClassOf rfd:RunKindEnum .
+
+  <https://example.org/refinery-demo/UnitTypeEnum#BLENDER>
+      a owl:Class ;
+      rdfs:label "BLENDER" ;
+      rdfs:subClassOf rfd:UnitTypeEnum .
 
   <https://example.org/refinery-demo/UnitTypeEnum#CDU>
       a owl:Class ;
@@ -285,8 +290,8 @@
 
   rfd:UnitTypeEnum
       a owl:Class ;
-      linkml:permissible_values <https://example.org/refinery-demo/UnitTypeEnum#CDU> , <https://example.org/refinery-demo/UnitTypeEnum#HDS> ;
-      owl:unionOf [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#CDU> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#HDS> ; rdf:rest rdf:nil ] ] ;
+      linkml:permissible_values <https://example.org/refinery-demo/UnitTypeEnum#BLENDER> , <https://example.org/refinery-demo/UnitTypeEnum#CDU> , <https://example.org/refinery-demo/UnitTypeEnum#HDS> ;
+      owl:unionOf [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#CDU> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#HDS> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#BLENDER> ; rdf:rest rdf:nil ] ] ] ;
       rdfs:label "UnitTypeEnum" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
@@ -697,7 +702,7 @@
       a sh:NodeShape ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:Stream ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:inlet ] , [ sh:class rfd:Stream ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:outlet ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:in [ rdf:first "CDU" ; rdf:rest [ rdf:first "HDS" ; rdf:rest rdf:nil ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:unit_type ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:Stream ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:inlet ] , [ sh:class rfd:Stream ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:outlet ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:in [ rdf:first "CDU" ; rdf:rest [ rdf:first "HDS" ; rdf:rest [ rdf:first "BLENDER" ; rdf:rest rdf:nil ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:unit_type ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
       sh:targetClass rfd:ProcessUnit .
 
   rfd:R1-UnitMatchesProperty
@@ -774,7 +779,7 @@ WHERE {
         sosa:observedProperty ?property ;
         sosa:hasSimpleResult ?calc_value ;
         prov:wasInformedBy ?run .
-  ?run prov:used ?composition . ?composition rfd:is_current true .
+  FILTER NOT EXISTS { ?run prov:used ?read . ?read rfd:is_current false }
   ?meas rfd:origin \"measured\" ;
         sosa:hasFeatureOfInterest ?subject ;
         sosa:observedProperty ?property ;
@@ -867,6 +872,18 @@ WHERE {
       skos:inScheme rfd:fraction ;
       skos:notation "atm_residue" ;
       skos:prefLabel "atmospheric residue"@en , "常压渣油"@zh .
+
+  rfd:fraction-blended_diesel
+      a skos:Concept ;
+      skos:inScheme rfd:fraction ;
+      skos:notation "blended_diesel" ;
+      skos:prefLabel "blended diesel"@en , "调和柴油"@zh .
+
+  rfd:fraction-blendstock
+      a skos:Concept ;
+      skos:inScheme rfd:fraction ;
+      skos:notation "blendstock" ;
+      skos:prefLabel "low-sulfur diesel blendstock"@en , "低硫调和组分"@zh .
 
   rfd:fraction-crude
       a skos:Concept ;
@@ -1131,6 +1148,25 @@ WHERE {
       rfd:series rfd:series-DBT_HDS ;
       rfd:smiles "c1ccc(-c2ccccc2)cc1" ;
       rfd:sulfur_mass_fraction "0.0"^^xsd:double .
+
+  rfd:blended_diesel
+      a rfd:Stream ;
+      prov:wasGeneratedBy rfd:run-blend-v2 ;
+      rdfs:label "调和柴油" ;
+      rfd:basis_mass_kg "63.85954616"^^xsd:double ;
+      rfd:fraction_type rfd:fraction-blended_diesel .
+
+  rfd:blender
+      a rfd:ProcessUnit ;
+      rfd:inlet rfd:blendstock , rfd:treated_diesel ;
+      rfd:outlet rfd:blended_diesel ;
+      rfd:unit_type "BLENDER" .
+
+  rfd:blendstock
+      a rfd:Stream ;
+      rdfs:label "低硫调和组分" ;
+      rfd:basis_mass_kg "20.0"^^xsd:double ;
+      rfd:fraction_type rfd:fraction-blendstock .
 
   rfd:cdu
       a rfd:ProcessUnit ;
@@ -1456,6 +1492,333 @@ WHERE {
       a rfd:CompositionEntry ;
       rfd:mass_fraction "0.01885075683"^^xsd:double ;
       rfd:species rfd:lump-BT-C22 .
+
+  rfd:comp-blended_diesel-v1
+      a rfd:Composition ;
+      prov:wasGeneratedBy rfd:run-blend-v1 ;
+      rfd:basis_mass_kg "64.23386513"^^xsd:double ;
+      rfd:entry rfd:comp-blended_diesel-v1-e1 , rfd:comp-blended_diesel-v1-e10 , rfd:comp-blended_diesel-v1-e11 , rfd:comp-blended_diesel-v1-e12 , rfd:comp-blended_diesel-v1-e13 , rfd:comp-blended_diesel-v1-e14 , rfd:comp-blended_diesel-v1-e15 , rfd:comp-blended_diesel-v1-e16 , rfd:comp-blended_diesel-v1-e17 , rfd:comp-blended_diesel-v1-e18 , rfd:comp-blended_diesel-v1-e19 , rfd:comp-blended_diesel-v1-e2 , rfd:comp-blended_diesel-v1-e20 , rfd:comp-blended_diesel-v1-e21 , rfd:comp-blended_diesel-v1-e22 , rfd:comp-blended_diesel-v1-e23 , rfd:comp-blended_diesel-v1-e24 , rfd:comp-blended_diesel-v1-e25 , rfd:comp-blended_diesel-v1-e3 , rfd:comp-blended_diesel-v1-e4 , rfd:comp-blended_diesel-v1-e5 , rfd:comp-blended_diesel-v1-e6 , rfd:comp-blended_diesel-v1-e7 , rfd:comp-blended_diesel-v1-e8 , rfd:comp-blended_diesel-v1-e9 ;
+      rfd:is_current false ;
+      rfd:of_stream rfd:blended_diesel ;
+      rfd:version 1 .
+
+  rfd:comp-blended_diesel-v1-e1
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0005671518867"^^xsd:double ;
+      rfd:species rfd:benzothiophene .
+
+  rfd:comp-blended_diesel-v1-e10
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.02966028844"^^xsd:double ;
+      rfd:species rfd:lump-A2-C10 .
+
+  rfd:comp-blended_diesel-v1-e11
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.04522163374"^^xsd:double ;
+      rfd:species rfd:lump-A2-C14 .
+
+  rfd:comp-blended_diesel-v1-e12
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.03064670794"^^xsd:double ;
+      rfd:species rfd:lump-A2-C18 .
+
+  rfd:comp-blended_diesel-v1-e13
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0006659402571"^^xsd:double ;
+      rfd:species rfd:lump-BT-C10 .
+
+  rfd:comp-blended_diesel-v1-e14
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.01046668452"^^xsd:double ;
+      rfd:species rfd:lump-BT_HDS-C10 .
+
+  rfd:comp-blended_diesel-v1-e15
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.09662459766"^^xsd:double ;
+      rfd:species rfd:lump-I-C14 .
+
+  rfd:comp-blended_diesel-v1-e16
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.08105810459"^^xsd:double ;
+      rfd:species rfd:lump-I-C18 .
+
+  rfd:comp-blended_diesel-v1-e17
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.05814633751"^^xsd:double ;
+      rfd:species rfd:lump-N-C10 .
+
+  rfd:comp-blended_diesel-v1-e18
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.101722598"^^xsd:double ;
+      rfd:species rfd:lump-N-C14 .
+
+  rfd:comp-blended_diesel-v1-e19
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.09121634834"^^xsd:double ;
+      rfd:species rfd:lump-N-C18 .
+
+  rfd:comp-blended_diesel-v1-e2
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.01409031972"^^xsd:double ;
+      rfd:species rfd:biphenyl .
+
+  rfd:comp-blended_diesel-v1-e20
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.132482407"^^xsd:double ;
+      rfd:species rfd:lump-P-C14 .
+
+  rfd:comp-blended_diesel-v1-e21
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.1153599121"^^xsd:double ;
+      rfd:species rfd:lump-P-C18 .
+
+  rfd:comp-blended_diesel-v1-e22
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "7.782406486e-05"^^xsd:double ;
+      rfd:species rfd:lump-T-C10 .
+
+  rfd:comp-blended_diesel-v1-e23
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "8.613937312e-05"^^xsd:double ;
+      rfd:species rfd:lump-T-C14 .
+
+  rfd:comp-blended_diesel-v1-e24
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.006513497605"^^xsd:double ;
+      rfd:species rfd:lump-T_HDS-C10 .
+
+  rfd:comp-blended_diesel-v1-e25
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.007539063888"^^xsd:double ;
+      rfd:species rfd:lump-T_HDS-C14 .
+
+  rfd:comp-blended_diesel-v1-e3
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.002971071812"^^xsd:double ;
+      rfd:species rfd:dbt .
+
+  rfd:comp-blended_diesel-v1-e4
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.007826448629"^^xsd:double ;
+      rfd:species rfd:dmbp33 .
+
+  rfd:comp-blended_diesel-v1-e5
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.01120506438"^^xsd:double ;
+      rfd:species rfd:dmdbt46 .
+
+  rfd:comp-blended_diesel-v1-e6
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.008524803831"^^xsd:double ;
+      rfd:species rfd:ethylbenzene .
+
+  rfd:comp-blended_diesel-v1-e7
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.03700221478"^^xsd:double ;
+      rfd:species rfd:lump-A1-C10 .
+
+  rfd:comp-blended_diesel-v1-e8
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.05963754391"^^xsd:double ;
+      rfd:species rfd:lump-A1-C14 .
+
+  rfd:comp-blended_diesel-v1-e9
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.05068729605"^^xsd:double ;
+      rfd:species rfd:lump-A1-C18 .
+
+  rfd:comp-blended_diesel-v2
+      a rfd:Composition ;
+      prov:wasGeneratedBy rfd:run-blend-v2 ;
+      prov:wasRevisionOf rfd:comp-blended_diesel-v1 ;
+      rfd:basis_mass_kg "63.85954616"^^xsd:double ;
+      rfd:entry rfd:comp-blended_diesel-v2-e1 , rfd:comp-blended_diesel-v2-e10 , rfd:comp-blended_diesel-v2-e11 , rfd:comp-blended_diesel-v2-e12 , rfd:comp-blended_diesel-v2-e13 , rfd:comp-blended_diesel-v2-e14 , rfd:comp-blended_diesel-v2-e15 , rfd:comp-blended_diesel-v2-e16 , rfd:comp-blended_diesel-v2-e17 , rfd:comp-blended_diesel-v2-e18 , rfd:comp-blended_diesel-v2-e19 , rfd:comp-blended_diesel-v2-e2 , rfd:comp-blended_diesel-v2-e20 , rfd:comp-blended_diesel-v2-e21 , rfd:comp-blended_diesel-v2-e22 , rfd:comp-blended_diesel-v2-e23 , rfd:comp-blended_diesel-v2-e24 , rfd:comp-blended_diesel-v2-e25 , rfd:comp-blended_diesel-v2-e3 , rfd:comp-blended_diesel-v2-e4 , rfd:comp-blended_diesel-v2-e5 , rfd:comp-blended_diesel-v2-e6 , rfd:comp-blended_diesel-v2-e7 , rfd:comp-blended_diesel-v2-e8 , rfd:comp-blended_diesel-v2-e9 ;
+      rfd:is_current true ;
+      rfd:of_stream rfd:blended_diesel ;
+      rfd:version 2 .
+
+  rfd:comp-blended_diesel-v2-e1
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0004793675421"^^xsd:double ;
+      rfd:species rfd:benzothiophene .
+
+  rfd:comp-blended_diesel-v2-e10
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.03009608194"^^xsd:double ;
+      rfd:species rfd:lump-A2-C10 .
+
+  rfd:comp-blended_diesel-v2-e11
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0457766289"^^xsd:double ;
+      rfd:species rfd:lump-A2-C14 .
+
+  rfd:comp-blended_diesel-v2-e12
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.03109699473"^^xsd:double ;
+      rfd:species rfd:lump-A2-C18 .
+
+  rfd:comp-blended_diesel-v2-e13
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0005628653483"^^xsd:double ;
+      rfd:species rfd:lump-BT-C10 .
+
+  rfd:comp-blended_diesel-v2-e14
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.00884664047"^^xsd:double ;
+      rfd:species rfd:lump-BT_HDS-C10 .
+
+  rfd:comp-blended_diesel-v2-e15
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.09760433237"^^xsd:double ;
+      rfd:species rfd:lump-I-C14 .
+
+  rfd:comp-blended_diesel-v2-e16
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.08191911197"^^xsd:double ;
+      rfd:species rfd:lump-I-C18 .
+
+  rfd:comp-blended_diesel-v2-e17
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.05900067163"^^xsd:double ;
+      rfd:species rfd:lump-N-C10 .
+
+  rfd:comp-blended_diesel-v2-e18
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.1028872252"^^xsd:double ;
+      rfd:species rfd:lump-N-C14 .
+
+  rfd:comp-blended_diesel-v2-e19
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.09228160328"^^xsd:double ;
+      rfd:species rfd:lump-N-C18 .
+
+  rfd:comp-blended_diesel-v2-e2
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.01190940573"^^xsd:double ;
+      rfd:species rfd:biphenyl .
+
+  rfd:comp-blended_diesel-v2-e20
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.1338790058"^^xsd:double ;
+      rfd:species rfd:lump-P-C14 .
+
+  rfd:comp-blended_diesel-v2-e21
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.1166149216"^^xsd:double ;
+      rfd:species rfd:lump-P-C18 .
+
+  rfd:comp-blended_diesel-v2-e22
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "6.577837712e-05"^^xsd:double ;
+      rfd:species rfd:lump-T-C10 .
+
+  rfd:comp-blended_diesel-v2-e23
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "7.280663353e-05"^^xsd:double ;
+      rfd:species rfd:lump-T-C14 .
+
+  rfd:comp-blended_diesel-v2-e24
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.005505331835"^^xsd:double ;
+      rfd:species rfd:lump-T_HDS-C10 .
+
+  rfd:comp-blended_diesel-v2-e25
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.006372159928"^^xsd:double ;
+      rfd:species rfd:lump-T_HDS-C14 .
+
+  rfd:comp-blended_diesel-v2-e3
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.002511206302"^^xsd:double ;
+      rfd:species rfd:dbt .
+
+  rfd:comp-blended_diesel-v2-e4
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.006615062968"^^xsd:double ;
+      rfd:species rfd:dmbp33 .
+
+  rfd:comp-blended_diesel-v2-e5
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.009480736753"^^xsd:double ;
+      rfd:species rfd:dmdbt46 .
+
+  rfd:comp-blended_diesel-v2-e6
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.007205326043"^^xsd:double ;
+      rfd:species rfd:ethylbenzene .
+
+  rfd:comp-blended_diesel-v2-e7
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.03754588195"^^xsd:double ;
+      rfd:species rfd:lump-A1-C10 .
+
+  rfd:comp-blended_diesel-v2-e8
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.06034880537"^^xsd:double ;
+      rfd:species rfd:lump-A1-C14 .
+
+  rfd:comp-blended_diesel-v2-e9
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.05132204729"^^xsd:double ;
+      rfd:species rfd:lump-A1-C18 .
+
+  rfd:comp-blendstock-v1
+      a rfd:Composition ;
+      rfd:basis_mass_kg "20.0"^^xsd:double ;
+      rfd:entry rfd:comp-blendstock-v1-e1 , rfd:comp-blendstock-v1-e10 , rfd:comp-blendstock-v1-e2 , rfd:comp-blendstock-v1-e3 , rfd:comp-blendstock-v1-e4 , rfd:comp-blendstock-v1-e5 , rfd:comp-blendstock-v1-e6 , rfd:comp-blendstock-v1-e7 , rfd:comp-blendstock-v1-e8 , rfd:comp-blendstock-v1-e9 ;
+      rfd:is_current true ;
+      rfd:of_stream rfd:blendstock ;
+      rfd:version 1 .
+
+  rfd:comp-blendstock-v1-e1
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0002"^^xsd:double ;
+      rfd:species rfd:dmdbt46 .
+
+  rfd:comp-blendstock-v1-e10
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.16"^^xsd:double ;
+      rfd:species rfd:lump-P-C18 .
+
+  rfd:comp-blendstock-v1-e2
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.06"^^xsd:double ;
+      rfd:species rfd:lump-A1-C14 .
+
+  rfd:comp-blendstock-v1-e3
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.04"^^xsd:double ;
+      rfd:species rfd:lump-A1-C18 .
+
+  rfd:comp-blendstock-v1-e4
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.0398"^^xsd:double ;
+      rfd:species rfd:lump-A2-C14 .
+
+  rfd:comp-blendstock-v1-e5
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.16"^^xsd:double ;
+      rfd:species rfd:lump-I-C14 .
+
+  rfd:comp-blendstock-v1-e6
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.12"^^xsd:double ;
+      rfd:species rfd:lump-I-C18 .
+
+  rfd:comp-blendstock-v1-e7
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.12"^^xsd:double ;
+      rfd:species rfd:lump-N-C14 .
+
+  rfd:comp-blendstock-v1-e8
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.1"^^xsd:double ;
+      rfd:species rfd:lump-N-C18 .
+
+  rfd:comp-blendstock-v1-e9
+      a rfd:CompositionEntry ;
+      rfd:mass_fraction "0.2"^^xsd:double ;
+      rfd:species rfd:lump-P-C14 .
 
   rfd:comp-crude-v1
       a rfd:Composition ;
@@ -3924,6 +4287,24 @@ WHERE {
       sosa:observedProperty rfd:normal_boiling_point ;
       sosa:usedProcedure rfd:chemicals-CRC_ORG .
 
+  rfd:obs-blended_diesel-S-calc-v1
+      a sosa:Observation ;
+      prov:wasInformedBy rfd:run-blend-v1 ;
+      qudt:unit unit:PERCENT ;
+      rfd:origin "calculated" ;
+      sosa:hasFeatureOfInterest rfd:blended_diesel ;
+      sosa:hasSimpleResult "0.2503656483"^^xsd:double ;
+      sosa:observedProperty rfd:sulfur_content .
+
+  rfd:obs-blended_diesel-S-calc-v2
+      a sosa:Observation ;
+      prov:wasInformedBy rfd:run-blend-v2 ;
+      qudt:unit unit:PERCENT ;
+      rfd:origin "calculated" ;
+      sosa:hasFeatureOfInterest rfd:blended_diesel ;
+      sosa:hasSimpleResult "0.2117648873"^^xsd:double ;
+      sosa:observedProperty rfd:sulfur_content .
+
   rfd:obs-crude-S-meas
       a sosa:Observation ;
       qudt:unit unit:PERCENT ;
@@ -4876,13 +5257,31 @@ WHERE {
       a prov:SoftwareAgent ;
       rdfs:label "refinery-demo-pipeline（Python 管线）" .
 
+  rfd:run-blend-v1
+      a prov:Activity , rfd:CalculationRun ;
+      prov:generated rfd:comp-blended_diesel-v1 , rfd:obs-blended_diesel-S-calc-v1 ;
+      prov:startedAtTime "2026-12-01T09:10:00+08:00"^^xsd:dateTime ;
+      prov:used rfd:comp-blendstock-v1 , rfd:comp-treated_diesel-v1 ;
+      prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
+      rfd:code_version "b4662fe" ;
+      rfd:kind "blend" .
+
+  rfd:run-blend-v2
+      a prov:Activity , rfd:CalculationRun ;
+      prov:generated rfd:comp-blended_diesel-v2 , rfd:obs-blended_diesel-S-calc-v2 ;
+      prov:startedAtTime "2026-12-02T10:15:00+08:00"^^xsd:dateTime ;
+      prov:used rfd:comp-blendstock-v1 , rfd:comp-treated_diesel-v2 ;
+      prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
+      rfd:code_version "b4662fe" ;
+      rfd:kind "blend" .
+
   rfd:run-correct-v2
       a prov:Activity , rfd:CalculationRun ;
       prov:generated rfd:comp-crude-v2 ;
       prov:startedAtTime "2026-12-02T10:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 , rfd:obs-diesel-S-calc-v1 , rfd:obs-diesel-S-meas ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "86ca261" ;
+      rfd:code_version "b4662fe" ;
       rfd:kind "correction" .
 
   rfd:run-cut-v1
@@ -4891,7 +5290,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "86ca261" ;
+      rfd:code_version "b4662fe" ;
       rfd:kind "cut" .
 
   rfd:run-cut-v2
@@ -4900,7 +5299,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v2 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "86ca261" ;
+      rfd:code_version "b4662fe" ;
       rfd:kind "cut" .
 
   rfd:run-hds-v1
@@ -4909,7 +5308,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v1 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "86ca261" ;
+      rfd:code_version "b4662fe" ;
       rfd:kind "hds" .
 
   rfd:run-hds-v2
@@ -4918,7 +5317,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:10:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v2 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "86ca261" ;
+      rfd:code_version "b4662fe" ;
       rfd:kind "hds" .
 
   rfd:series_interpolation
@@ -4976,7 +5375,7 @@ WHERE {
       dct:issued "2026-12-02"^^xsd:date ;
       dct:license <https://creativecommons.org/licenses/by/4.0/> ;
       dct:title "合成原油 C-01 炼油场景 demo 数据（合成数据）"@zh ;
-      rfd:code_version "86ca261" ;
+      rfd:code_version "b4662fe" ;
       rfd:seed 20261213 ;
       rfd:synthetic true .
 
