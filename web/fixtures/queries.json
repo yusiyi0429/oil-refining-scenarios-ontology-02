@@ -1,0 +1,44 @@
+[
+ {
+  "id": "cq1",
+  "title": "CQ1",
+  "question": "柴油馏分硫含量是多少？是实测还是计算？计算用了哪版组成、哪版切割方案？",
+  "sparql": "# CQ1 柴油馏分硫含量是多少？是实测还是计算？计算用了哪版组成、哪版切割方案？\nPREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nSELECT ?obs ?origin ?value ?unit ?procedure ?lab ?run ?composition ?is_current ?cut_scheme\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  ?obs sosa:hasFeatureOfInterest rfd:diesel ;\n       sosa:observedProperty rfd:sulfur_content ;\n       rfd:origin ?origin ;\n       sosa:hasSimpleResult ?value ;\n       qudt:unit ?unit .\n  OPTIONAL { ?obs sosa:usedProcedure ?procedure }\n  OPTIONAL { ?obs rfd:lab ?lab }\n  OPTIONAL {\n    ?obs prov:wasInformedBy ?run .\n    ?run prov:used ?composition , ?cut_scheme .\n    ?composition a rfd:Composition ; rfd:is_current ?is_current .\n    ?cut_scheme a rfd:CutScheme .\n  }\n}\nORDER BY ?origin ?obs\n"
+ },
+ {
+  "id": "cq2",
+  "title": "CQ2",
+  "question": "柴油馏分（当前组成版本）里哪几个组分贡献了大部分硫？累计到 80% 的截断在 Python 里做。",
+  "sparql": "# CQ2 柴油馏分（当前组成版本）里哪几个组分贡献了大部分硫？累计到 80% 的截断在 Python 里做。\nPREFIX rfd: <https://example.org/refinery-demo/>\nSELECT ?composition ?species ?mass_fraction ?sulfur_mass_fraction ?share\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  { SELECT ?composition (SUM(?w0 * ?s0) AS ?total) WHERE {\n      ?composition rfd:of_stream rfd:diesel ; rfd:is_current true ; rfd:entry ?e0 .\n      ?e0 rfd:species ?sp0 ; rfd:mass_fraction ?w0 .\n      ?sp0 rfd:sulfur_mass_fraction ?s0 .\n    } GROUP BY ?composition }\n  ?composition rfd:entry ?e .\n  ?e rfd:species ?species ; rfd:mass_fraction ?mass_fraction .\n  ?species rfd:sulfur_mass_fraction ?sulfur_mass_fraction .\n  FILTER (?sulfur_mass_fraction > 0)\n  BIND (?mass_fraction * ?sulfur_mass_fraction / ?total AS ?share)\n}\nORDER BY DESC(?share) ?species\n"
+ },
+ {
+  "id": "cq3",
+  "title": "CQ3",
+  "question": "加氢后硫降了多少，降低来自哪些组分的转化？（当前组成版本的那次加氢）",
+  "sparql": "# CQ3 加氢后硫降了多少，降低来自哪些组分的转化？（当前组成版本的那次加氢）\n# 每个组分脱除的硫占进料硫的百分比由 Python 把进料、产物两个组成按组分对齐相减算出，写回成 PropertyValue。\nPREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nSELECT ?run ?diesel_sulfur ?treated_sulfur ?species ?removed_share\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  ?run rfd:kind \"hds\" ; prov:used ?feed .\n  ?feed a rfd:Composition ; rfd:is_current true ; prov:wasGeneratedBy ?cut_run .\n  ?d sosa:hasFeatureOfInterest rfd:diesel ; sosa:observedProperty rfd:sulfur_content ;\n     prov:wasInformedBy ?cut_run ; sosa:hasSimpleResult ?diesel_sulfur .\n  ?t sosa:hasFeatureOfInterest rfd:treated_diesel ; sosa:observedProperty rfd:sulfur_content ;\n     prov:wasInformedBy ?run ; sosa:hasSimpleResult ?treated_sulfur .\n  ?r sosa:observedProperty rfd:sulfur_removed ; prov:wasInformedBy ?run ;\n     sosa:hasFeatureOfInterest ?species ; sosa:hasSimpleResult ?removed_share .\n}\nORDER BY DESC(?removed_share) ?species\n"
+ },
+ {
+  "id": "cq4",
+  "title": "CQ4",
+  "question": "哪些馏分的计算值和实测值偏差超过阈值？（含已被组成 v2 校正的历史偏差）",
+  "sparql": "# CQ4 哪些馏分的计算值和实测值偏差超过阈值？（含已被组成 v2 校正的历史偏差）\n# R6 用同一段查询体：#@this 指定焦点变量，#@shape 行只在 SHACL 形状里生效（只比较当前组成版本算出的值）。\n#@this ?calc\nPREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nSELECT ?calc ?subject ?property ?calc_value ?meas ?meas_value ?deviation ?tolerance ?run\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  ?calc rfd:origin \"calculated\" ;\n        sosa:hasFeatureOfInterest ?subject ;\n        sosa:observedProperty ?property ;\n        sosa:hasSimpleResult ?calc_value ;\n        prov:wasInformedBy ?run .\n  #@shape ?run prov:used ?composition . ?composition rfd:is_current true .\n  ?meas rfd:origin \"measured\" ;\n        sosa:hasFeatureOfInterest ?subject ;\n        sosa:observedProperty ?property ;\n        sosa:hasSimpleResult ?meas_value .\n  ?property rfd:comparison_tolerance ?tolerance .\n  BIND (ABS(?calc_value - ?meas_value) AS ?deviation)\n  FILTER (?deviation > ?tolerance)\n}\nORDER BY ?subject ?property ?calc\n"
+ },
+ {
+  "id": "cq5",
+  "title": "CQ5",
+  "question": "哪个装置的物料不平衡？列出每个装置的进出质量和相对误差（100 kg 原油基准）。",
+  "sparql": "# CQ5 哪个装置的物料不平衡？列出每个装置的进出质量和相对误差（100 kg 原油基准）。\n# R3 用同一段查询体：#@shape 行只在 SHACL 形状里生效（相对误差超过 0.1% 才报）。\n#@this ?unit\nPREFIX rfd: <https://example.org/refinery-demo/>\nSELECT ?unit ?in_mass ?out_mass ?rel_error\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  { SELECT ?unit (SUM(?mi) AS ?in_mass) WHERE {\n      ?unit rfd:inlet ?si . ?si rfd:basis_mass_kg ?mi .\n    } GROUP BY ?unit }\n  { SELECT ?unit (SUM(?mo) AS ?out_mass) WHERE {\n      ?unit rfd:outlet ?so . ?so rfd:basis_mass_kg ?mo .\n    } GROUP BY ?unit }\n  BIND (ABS(?in_mass - ?out_mass) / ?in_mass AS ?rel_error)\n  #@shape FILTER (?rel_error > 0.001)\n}\nORDER BY ?unit\n"
+ },
+ {
+  "id": "cq6",
+  "title": "CQ6",
+  "question": "哪些实测值用了已被代替的方法版本？现行的是哪一版（沿代替链走到头）？",
+  "sparql": "# CQ6 哪些实测值用了已被代替的方法版本？现行的是哪一版（沿代替链走到头）？\nPREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nSELECT ?obs ?edition ?current\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  ?obs sosa:usedProcedure ?edition .\n  ?current rfd:supersedes+ ?edition .\n  FILTER NOT EXISTS { ?newer rfd:supersedes ?current }\n}\nORDER BY ?obs\n"
+ },
+ {
+  "id": "cq7",
+  "title": "CQ7",
+  "question": "精制柴油的计算硫含量（当前版本）能追到哪些运行、组成和规则版本、实测值、方法版本和样品？",
+  "sparql": "# CQ7 精制柴油的计算硫含量（当前版本）能追到哪些运行、组成和规则版本、实测值、方法版本和样品？\n# 属性路径只给节点；要画链时再查这些节点之间的边（scenario.json 的 lineage）。\nPREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nSELECT DISTINCT ?node ?type ?lab ?time\nFROM <https://example.org/refinery-demo/graph/instances>\nWHERE {\n  rfd:obs-treated_diesel-S-calc-v2\n    (prov:wasInformedBy|prov:used|prov:wasGeneratedBy|sosa:usedProcedure|rfd:of_stream|rfd:from_sample)+ ?node .\n  ?node a ?type .\n  FILTER (?type != prov:Activity)\n  OPTIONAL { ?node rfd:lab ?lab }\n  OPTIONAL { ?node prov:startedAtTime ?time }\n}\nORDER BY ?type ?node\n"
+ }
+]

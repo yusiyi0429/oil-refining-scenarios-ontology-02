@@ -1,0 +1,186 @@
+// Small shared pieces: origin and severity marks, the popover, the copyable id row,
+// and the resolved theme colours that the canvas/SVG libraries need as plain strings.
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import type { Origin, Severity } from './contract';
+import { useApp } from './state';
+
+export const ORIGIN_LABEL: Record<Origin, string> = {
+  measured: '实测',
+  calculated: '计算',
+  reference: '查表',
+  estimated: '估算',
+};
+
+// one shape per origin, drawn in a 10x10 box: square, diamond, triangle, plus
+export const ORIGIN_PATH: Record<Origin, string> = {
+  measured: 'M1 1h8v8H1z',
+  calculated: 'M5 0.4L9.6 5 5 9.6 0.4 5z',
+  reference: 'M5 0.8L9.6 9H0.4z',
+  estimated: 'M3.6 0.6h2.8v3h3v2.8h-3v3H3.6v-3h-3V3.6h3z',
+};
+
+export function OriginMark({ origin, size = 10 }: { origin: Origin; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 10 10" role="img" aria-label={ORIGIN_LABEL[origin]} className="origin-mark">
+      <title>{ORIGIN_LABEL[origin]}</title>
+      <path d={ORIGIN_PATH[origin]} fill="currentColor" />
+    </svg>
+  );
+}
+
+export const SEVERITY_LABEL: Record<Severity, string> = { violation: '违规', warning: '警告' };
+
+export function SeverityMark({ severity, title }: { severity: Severity; title?: string }) {
+  return <span className={`sev-mark ${severity}`} role="img" aria-label={SEVERITY_LABEL[severity]} title={title ?? SEVERITY_LABEL[severity]} />;
+}
+
+/** The lump-cell notch, also used in the legend. */
+export function ApproxMark() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="0.5" y="0.5" width="11" height="11" fill="none" stroke="currentColor" />
+      <path d="M5 0.5h6.5V7z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * A button that opens a light-dismiss panel in the top layer (popover API: Esc and outside
+ * clicks close it). Placed under its button, aligned to the button's start or end edge.
+ */
+export function Popover({
+  label,
+  title,
+  className,
+  align = 'end',
+  children,
+}: {
+  label: ReactNode;
+  title?: string;
+  className?: string;
+  align?: 'start' | 'end';
+  children: ReactNode;
+}) {
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    const place = (e: Event) => {
+      const b = button.current;
+      if ((e as ToggleEvent).newState !== 'open' || !b) return;
+      const r = b.getBoundingClientRect();
+      const below = r.bottom + 6 + 320 < innerHeight || r.top < 340;
+      el.style.top = below ? `${r.bottom + 6}px` : '';
+      el.style.bottom = below ? '' : `${innerHeight - r.top + 6}px`;
+      el.style.left = align === 'start' ? `${Math.max(8, r.left)}px` : '';
+      el.style.right = align === 'end' ? `${Math.max(8, innerWidth - r.right)}px` : '';
+    };
+    el.addEventListener('beforetoggle', place);
+    return () => el.removeEventListener('beforetoggle', place);
+  }, [align]);
+  return (
+    <>
+      <button ref={button} type="button" className={className} popoverTarget={id} title={title}>
+        {label}
+      </button>
+      <div ref={panel} id={id} popover="auto" className="popover">
+        {children}
+      </div>
+    </>
+  );
+}
+
+/** The ontology identifier of an object: prefixed name shown, full IRI copied. */
+export function IdRow({ id, label = '标识' }: { id: string; label?: string }) {
+  const { ix } = useApp();
+  const iri = ix.scenario.meta.namespace + id;
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 1200);
+    return () => clearTimeout(t);
+  }, [copied]);
+  return (
+    <div className="id-row">
+      <span className="muted">{label}</span>
+      <code title={iri}>rfd:{id}</code>
+      <button
+        type="button"
+        className="btn secondary"
+        onClick={() => void navigator.clipboard?.writeText(iri).then(() => setCopied(true))}
+        aria-label={`复制 IRI ${iri}`}
+      >
+        {copied ? '已复制' : '复制 IRI'}
+      </button>
+    </div>
+  );
+}
+
+export function CloseButton({ onClick, label = '关闭' }: { onClick: () => void; label?: string }) {
+  return (
+    <button type="button" className="icon-btn" onClick={onClick} aria-label={label} title={`${label}（Esc）`}>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    </button>
+  );
+}
+
+// ---------------------------------------------------------------- theme colours for ECharts / Cytoscape
+
+export interface Theme {
+  surface100: string;
+  surface200: string;
+  ink: string;
+  muted: string;
+  line: string;
+  accent: string;
+  mono: string;
+  text: string;
+}
+
+function readTheme(): Theme {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name: string) => css.getPropertyValue(name).trim();
+  return {
+    surface100: v('--y-surface-100'),
+    surface200: v('--y-surface-200'),
+    ink: v('--y-ink'),
+    muted: v('--y-muted'),
+    line: v('--y-line'),
+    accent: v('--y-accent'),
+    mono: v('--font-mono'),
+    text: v('--font-text'),
+  };
+}
+
+const dark = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : undefined;
+function subscribe(cb: () => void) {
+  dark?.addEventListener('change', cb);
+  return () => dark?.removeEventListener('change', cb);
+}
+
+export function useTheme(): Theme {
+  const isDark = useSyncExternalStore(subscribe, () => dark?.matches ?? false);
+  const [theme, setTheme] = useState(readTheme);
+  useEffect(() => setTheme(readTheme()), [isDark]);
+  return theme;
+}
+
+/** Mix two #rrggbb colours: t = 0 gives a, t = 1 gives b. */
+export function mix(a: string, b: string, t: number): string {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return `#${x.map((c, i) => Math.round(c + ((y[i] ?? c) - c) * t).toString(16).padStart(2, '0')).join('')}`;
+}
+
+export function Spinner() {
+  return (
+    <div className="loading" role="status">
+      <span className="spinner" aria-hidden="true" />
+      <span className="sr-only">正在载入</span>
+    </div>
+  );
+}

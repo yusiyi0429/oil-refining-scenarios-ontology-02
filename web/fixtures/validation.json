@@ -1,0 +1,236 @@
+{
+ "rules": [
+  {
+   "id": "R1",
+   "title": "性质和单位对得上",
+   "severity": "Violation"
+  },
+  {
+   "id": "R2",
+   "title": "组成的质量分数之和为 1",
+   "severity": "Violation"
+  },
+  {
+   "id": "R3",
+   "title": "装置进出质量平衡（0.1%）",
+   "severity": "Violation"
+  },
+  {
+   "id": "R4",
+   "title": "同一切割方案里区间不重叠",
+   "severity": "Violation"
+  },
+  {
+   "id": "R5",
+   "title": "实测用的方法版本已被代替",
+   "severity": "Warning"
+  },
+  {
+   "id": "R6",
+   "title": "计算值与实测值偏差超过阈值",
+   "severity": "Warning"
+  },
+  {
+   "id": "R7",
+   "title": "计算值必须指向一个计算运行",
+   "severity": "Violation"
+  },
+  {
+   "id": "R8",
+   "title": "实测值必须写方法版本",
+   "severity": "Violation"
+  },
+  {
+   "id": "schema",
+   "title": "gen-shacl 生成的形状（类型、基数、封闭）",
+   "severity": "Violation"
+  }
+ ],
+ "datasets": [
+  {
+   "id": "good",
+   "label": "好数据",
+   "results": [
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    }
+   ]
+  },
+  {
+   "id": "bad-R1",
+   "label": "坏数据 R1：柴油硫实测值的单位写成 DEG_C",
+   "results": [
+    {
+     "rule": "R1",
+     "severity": "Violation",
+     "focus": "obs-diesel-S-meas",
+     "message": "性质和单位对不上：硫含量、收率、脱除硫用 unit:PERCENT，沸点用 unit:DEG_C"
+    },
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    }
+   ]
+  },
+  {
+   "id": "bad-R2",
+   "label": "坏数据 R2：柴油组成 v2 多一条 0.03 的条目，和为 1.03",
+   "results": [
+    {
+     "rule": "R2",
+     "severity": "Violation",
+     "focus": "comp-diesel-v2",
+     "message": "质量分数之和为 1.03，应为 1（容差 1e-6）"
+    },
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    }
+   ]
+  },
+  {
+   "id": "bad-R3",
+   "label": "坏数据 R3：HDS 漏记硫化氢出口",
+   "results": [
+    {
+     "rule": "R3",
+     "severity": "Violation",
+     "focus": "hds",
+     "message": "进口 44.55191918 kg，出口 43.85954616 kg，相对误差 0.01554081237 超过 0.1%"
+    },
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    }
+   ]
+  },
+  {
+   "id": "bad-R4",
+   "label": "坏数据 R4：柴油段起点改成 170 °C，和石脑油段重叠",
+   "results": [
+    {
+     "rule": "R4",
+     "severity": "Violation",
+     "focus": "cutscheme-v1",
+     "message": "切割区间 cutscheme-v1-diesel 与 cutscheme-v1-naphtha 重叠"
+    },
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    }
+   ]
+  },
+  {
+   "id": "bad-R5",
+   "label": "坏数据 R5：石脑油收率实测改挂已被代替的 GB/T 17280-2009",
+   "results": [
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    },
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-naphtha-yield-meas",
+     "message": "方法版本 gbt-17280-2009 已被 gbt-17280-2017 代替"
+    }
+   ]
+  },
+  {
+   "id": "bad-R6",
+   "label": "坏数据 R6：柴油硫实测值改成比当前计算值高 3 倍阈值",
+   "results": [
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    },
+    {
+     "rule": "R6",
+     "severity": "Warning",
+     "focus": "obs-diesel-S-calc-v2",
+     "message": "计算值 1.769 与实测值 1.919（obs-diesel-S-meas）偏差 0.15，超过阈值 0.05"
+    }
+   ]
+  },
+  {
+   "id": "bad-R7",
+   "label": "坏数据 R7：精制柴油计算硫删掉 prov:wasInformedBy",
+   "results": [
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    },
+    {
+     "rule": "R7",
+     "severity": "Violation",
+     "focus": "obs-treated_diesel-S-calc-v2",
+     "message": "计算值没有用 prov:wasInformedBy 指向一个计算运行"
+    }
+   ]
+  },
+  {
+   "id": "bad-R8",
+   "label": "坏数据 R8：柴油收率实测删掉 sosa:usedProcedure",
+   "results": [
+    {
+     "rule": "R5",
+     "severity": "Warning",
+     "focus": "obs-crude-S-meas-hist",
+     "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+    },
+    {
+     "rule": "R8",
+     "severity": "Violation",
+     "focus": "obs-diesel-yield-meas",
+     "message": "实测值没有用 sosa:usedProcedure 写方法版本"
+    }
+   ]
+  }
+ ],
+ "matrix": {
+  "good": [
+   "R5"
+  ],
+  "bad-R1": [
+   "R1"
+  ],
+  "bad-R2": [
+   "R2"
+  ],
+  "bad-R3": [
+   "R3"
+  ],
+  "bad-R4": [
+   "R4"
+  ],
+  "bad-R5": [
+   "R5"
+  ],
+  "bad-R6": [
+   "R6"
+  ],
+  "bad-R7": [
+   "R7"
+  ],
+  "bad-R8": [
+   "R8"
+  ]
+ }
+}
