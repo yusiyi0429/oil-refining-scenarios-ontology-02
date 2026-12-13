@@ -120,6 +120,7 @@ def instance_triples(sc: Scenario) -> list[Triple]:
         add(c.id, "rfd:of_stream", node(c.stream))
         add(c.id, "rfd:version", c.version)
         add(c.id, "rfd:is_current", sc.is_current(c.id))
+        add(c.id, "rfd:basis_mass_kg", c.basis_mass_kg)
         add(c.id, "prov:wasRevisionOf", ref(c.was_revision_of))
         add(c.id, "prov:wasGeneratedBy", ref(c.generated_by))
         for i, e in enumerate(c.entries, 1):

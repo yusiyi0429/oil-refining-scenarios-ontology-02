@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | Species | `id`, `kind` (`molecule`/`lump`), `label`, `formula`, `molar_mass` (g/mol), `sulfur_mass_fraction` (0–1), `smiles`, `inchikey`?, `cas`?, `series`?, `carbon_number`?, `representative_smiles`?, `approximate` (bool), `boiling_point` → PropertyValue id | molecule 是显式分子；lump 是 series × carbon_number 一格，物性取自代表分子，`approximate=true`，`smiles` 等于 `representative_smiles`。含硫显式分子也带 series / carbon_number（噻吩 T@4、苯并噻吩 BT@8、DBT DBT@12、4,6-DMDBT DBT@14）。加氢产物的系列是 `T_HDS`/`BT_HDS`/`DBT_HDS` |
 | Stream | `id`, `label`, `fraction_type` (`crude`/`naphtha`/`diesel`/`atm_residue`/`treated_diesel`/`hydrogen`/`h2s`), `basis_mass_kg`, `generated_by` → run id?, `from_sample`?（只有原油） | 基准：100 kg 原油。质量和 generated_by 取当前组成版本那次运行 |
-| Composition | `id`, `stream`, `version` (int), `is_current`, `was_revision_of`?, `generated_by`?, `entries: [{species, mass_fraction}]` | 按版本存，不覆盖 |
+| Composition | `id`, `stream`, `version` (int), `is_current`, `basis_mass_kg`, `was_revision_of`?, `generated_by`?, `entries: [{species, mass_fraction}]` | 按版本存，不覆盖。`basis_mass_kg` 是这一版物流的质量（100 kg 原油基准）；当前版本的值等于 Stream 的 `basis_mass_kg`，旧版本的物流质量只在这里 |
 | PropertyValue | `id`, `subject` (stream 或 species id), `property` (`sulfur_content`/`yield`/`normal_boiling_point`/`sulfur_removed`), `value`, `unit` (`PERCENT`/`DEG_C`), `origin` (`measured`/`calculated`/`reference`/`estimated`), `procedure`?, `run`?, `lab`?, `date`? | measured → `procedure` 必填（方法版本 id）；calculated → `run` 必填；reference/estimated → `procedure` 记数据源 id，必须等于某个 `data_sources[].id`（如 `chemicals-CRC_INORG_ORG`、`JOBACK`、`series_interpolation`、`hds_feed_carryover`；RDF 里是 `rfd:<id>`，所以 id 只用 IRI 安全的字符，不含冒号）。`sulfur_removed`：subject 是组分，值是该组分加氢脱掉的硫占进料总硫的百分比，`run` 指向那次加氢（CQ3） |
 | CalculationRun | `id`, `kind` (`cut`/`hds`/`blend`/`correction`), `used: [id]`, `generated: [id]`, `started_at` (ISO，取自配置，保证可复现), `agent`, `code_version` | prov:Activity。`correction`：`run-correct-v2` 用原油组成 v1、切割方案、柴油硫实测值和 v1 计算值，生成原油组成 v2。blend 未实现 |
 | ProcessUnit | `id` (`cdu`/`hds`), `unit_type` (`CDU`/`HDS`), `inlets: [stream id]`, `outlets: [stream id]` | |
@@ -31,7 +31,7 @@
 ## 3. RDF 映射（instances 图）
 
 - PropertyValue → `a sosa:Observation`；`sosa:hasFeatureOfInterest`、`sosa:observedProperty rfd:<property>`、`sosa:hasSimpleResult`（xsd:decimal 或 xsd:double，统一 double）、`qudt:unit unit:<UNIT>`、`rfd:origin "measured"`、`sosa:usedProcedure rfd:<edition>`、`prov:wasInformedBy rfd:<run>`。
-- Composition → `a rfd:Composition`；`rfd:entry [ rfd:species rfd:<sp> ; rfd:mass_fraction w ]`（entry 用确定性 IRI `rfd:<comp>-e<n>`，不用空节点）；`rfd:of_stream`、`rfd:version`、`rfd:is_current`、`prov:wasRevisionOf`、`prov:wasGeneratedBy`。
+- Composition → `a rfd:Composition`；`rfd:entry [ rfd:species rfd:<sp> ; rfd:mass_fraction w ]`（entry 用确定性 IRI `rfd:<comp>-e<n>`，不用空节点）；`rfd:of_stream`、`rfd:version`、`rfd:is_current`、`rfd:basis_mass_kg`、`prov:wasRevisionOf`、`prov:wasGeneratedBy`。
 - Stream → `rfd:from_sample rfd:C-01`（原油）；其他物流 `prov:wasGeneratedBy rfd:<run>`、`rfd:basis_mass_kg`；`rfd:fraction_type rfd:fraction-<code>`（SKOS 概念，在 vocab 图）。
 - Species → `a rfd:DefinedMolecule` 或 `rfd:MolecularLump`；`rfd:series rfd:series-<code>`、`rfd:representation rfd:representation-<explicit|MTHS>`（SKOS 概念）；显式分子写 `rfd:smiles`，集总写 `rfd:representative_smiles`。
 - CalculationRun → `a prov:Activity, rfd:CalculationRun`；`rfd:kind`、`prov:used`、`prov:generated`、`prov:startedAtTime`、`prov:wasAssociatedWith rfd:<agent>`（`a prov:SoftwareAgent`）、`rfd:code_version`。

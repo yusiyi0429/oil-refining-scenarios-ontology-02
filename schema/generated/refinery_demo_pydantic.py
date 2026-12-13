@@ -199,7 +199,7 @@ class Stream(Thing):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
     fraction_type: Optional[str] = Field(default=None, description="""馏分类型，SKOS 概念 rfd:fraction-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Cut']} })
-    basis_mass_kg: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream']} })
+    basis_mass_kg: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition']} })
     from_sample: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream']} })
     generated_by: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition'], 'slot_uri': 'prov:wasGeneratedBy'} })
     id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
@@ -215,6 +215,7 @@ class Composition(Thing):
     of_stream: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
     version: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
     is_current: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
+    basis_mass_kg: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition']} })
     was_revision_of: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition'], 'slot_uri': 'prov:wasRevisionOf'} })
     generated_by: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition'], 'slot_uri': 'prov:wasGeneratedBy'} })
     entry: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })

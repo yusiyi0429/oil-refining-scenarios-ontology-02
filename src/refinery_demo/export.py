@@ -36,7 +36,7 @@ def _record(sc: Scenario, obj: object) -> dict:
     if isinstance(obj, Composition):
         return {
             "id": obj.id, "stream": obj.stream, "version": obj.version, "is_current": sc.is_current(obj.id),
-            "was_revision_of": obj.was_revision_of, "generated_by": obj.generated_by,
+            "basis_mass_kg": obj.basis_mass_kg, "was_revision_of": obj.was_revision_of, "generated_by": obj.generated_by,
             "entries": [asdict(e) for e in obj.entries],
         }
     if isinstance(obj, CutScheme):  # cut_start / cut_end stay explicit null at open ends

@@ -91,6 +91,12 @@
             "additionalProperties": false,
             "description": "\u67d0\u7269\u6d41\u67d0\u4e00\u7248\u7684\u7ec4\u6210\uff1b\u6309\u7248\u672c\u5b58\uff0c\u4e0d\u8986\u76d6",
             "properties": {
+                "basis_mass_kg": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
                 "entry": {
                     "items": {
                         "type": "string"

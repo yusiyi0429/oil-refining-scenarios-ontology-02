@@ -50,7 +50,7 @@ classes:
   Composition:
     is_a: Thing
     description: 某物流某一版的组成；按版本存，不覆盖
-    slots: [of_stream, version, is_current, was_revision_of, generated_by, entry]
+    slots: [of_stream, version, is_current, basis_mass_kg, was_revision_of, generated_by, entry]
   CompositionEntry:
     is_a: Thing
     slots: [species, mass_fraction]

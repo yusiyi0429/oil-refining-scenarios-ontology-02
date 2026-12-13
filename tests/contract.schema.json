@@ -49,13 +49,14 @@
     },
     "composition": {
       "type": "object",
-      "required": ["id", "stream", "version", "is_current", "entries"],
+      "required": ["id", "stream", "version", "is_current", "basis_mass_kg", "entries"],
       "additionalProperties": false,
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "stream": {"$ref": "#/$defs/id"},
         "version": {"type": "integer", "minimum": 1},
         "is_current": {"type": "boolean"},
+        "basis_mass_kg": {"type": "number", "exclusiveMinimum": 0},
         "was_revision_of": {"$ref": "#/$defs/id"},
         "generated_by": {"$ref": "#/$defs/id"},
         "entries": {

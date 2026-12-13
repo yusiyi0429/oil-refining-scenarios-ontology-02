@@ -92,6 +92,20 @@ def test_scenario_references_resolve(scenario):
     assert all(pv["procedure"] in {m["id"] for m in data["method_editions"]} for pv in measured)
 
 
+def test_export_carries_each_versions_stream_masses(scenario):
+    """The web shows any composition version; that version's stream masses must balance and the current ones match the streams."""
+    data = scenario_json(scenario)
+    streams = {s["id"]: s for s in data["streams"]}
+    for version in {c["version"] for c in data["compositions"]}:
+        mass = {c["stream"]: c["basis_mass_kg"] for c in data["compositions"] if c["version"] == version}
+        for u in data["units"]:
+            ins, outs = sum(mass[s] for s in u["inlets"]), sum(mass[s] for s in u["outlets"])
+            assert outs == pytest.approx(ins, rel=1e-9), (version, u["id"])
+    for c in data["compositions"]:
+        if c["is_current"]:
+            assert c["basis_mass_kg"] == streams[c["stream"]]["basis_mass_kg"]
+
+
 def test_same_seed_gives_identical_bytes(scenario, trig):
     again = build_scenario(load_config(), code_version="test")
     assert to_trig(all_graphs(again), again.meta.namespace) == trig

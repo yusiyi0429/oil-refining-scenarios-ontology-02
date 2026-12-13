@@ -63,7 +63,7 @@ class Composition:
     stream: str
     version: int
     entries: tuple[Entry, ...]
-    basis_mass_kg: float  # mass of the stream in this version (100 kg crude basis); not exported
+    basis_mass_kg: float  # mass of the stream in this version (100 kg crude basis)
     was_revision_of: str | None = None
     generated_by: str | None = None
 
