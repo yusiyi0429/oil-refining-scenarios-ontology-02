@@ -51,12 +51,12 @@ prov:wasRevisionOf a owl:ObjectProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:ObservableProperty a owl:Class ;
 	rdfs:label "ObservableProperty" ;
-	rdfs:subClassOf rfd:Thing , _:c14n20 , _:c14n39 , _:c14n41 ;
+	rdfs:subClassOf rfd:Thing , _:c14n20 , _:c14n38 , _:c14n40 ;
 	skos:exactMatch rfd:ObservableProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:Observation a owl:Class ;
 	rdfs:label "PropertyValue" ;
-	rdfs:subClassOf rfd:Thing , _:c14n102 , _:c14n14 , _:c14n31 , _:c14n45 , _:c14n55 , _:c14n56 , _:c14n66 , _:c14n8 , _:c14n92 , _:c14n95 ;
+	rdfs:subClassOf rfd:Thing , _:c14n103 , _:c14n14 , _:c14n31 , _:c14n44 , _:c14n54 , _:c14n55 , _:c14n65 , _:c14n8 , _:c14n92 , _:c14n95 ;
 	skos:definition "一个性质值：实测、计算、查表或估算，用 origin 区分" ;
 	skos:exactMatch rfd:PropertyValue ;
 	skos:inScheme <https://example.org/refinery-demo> .
@@ -81,32 +81,32 @@ sosa:usedProcedure a owl:ObjectProperty ;
 	pav:version "0.1.0" ;
 	a owl:Ontology ;
 	rdfs:label "refinery_demo" ;
-	skos:definition "合成原油从分子组成到常压切割、示意加氢脱硫的小流程。槽名与 docs/contract.md 的 JSON 字段同名， slot_uri 给出 RDF 谓词。所有实例数据都是合成的。" .
+	skos:definition "合成原油从分子组成到常压切割、示意加氢脱硫、按质量调和的小流程。槽名与 docs/contract.md 的 JSON 字段同名， slot_uri 给出 RDF 谓词。所有实例数据都是合成的。" .
 rfd:CalculationRun a owl:Class ;
 	rdfs:label "CalculationRun" ;
-	rdfs:subClassOf rfd:Thing , _:c14n37 , _:c14n5 , _:c14n79 , _:c14n87 ;
+	rdfs:subClassOf rfd:Thing , _:c14n36 , _:c14n5 , _:c14n78 , _:c14n86 ;
 	skos:definition "一次计算运行（prov:Activity）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:Composition a owl:Class ;
 	rdfs:label "Composition" ;
-	rdfs:subClassOf rfd:Thing , _:c14n101 , _:c14n106 , _:c14n46 , _:c14n65 , _:c14n77 , _:c14n88 ;
+	rdfs:subClassOf rfd:Thing , _:c14n102 , _:c14n107 , _:c14n45 , _:c14n64 , _:c14n76 , _:c14n87 ;
 	skos:definition "某物流某一版的组成；按版本存，不覆盖" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:CompositionEntry a owl:Class ;
 	rdfs:label "CompositionEntry" ;
-	rdfs:subClassOf rfd:Thing , _:c14n111 , _:c14n52 , _:c14n91 ;
+	rdfs:subClassOf rfd:Thing , _:c14n112 , _:c14n51 , _:c14n91 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:CrudeSample a owl:Class ;
 	rdfs:label "CrudeSample" ;
-	rdfs:subClassOf rfd:Thing , _:c14n19 , _:c14n3 , _:c14n80 ;
+	rdfs:subClassOf rfd:Thing , _:c14n19 , _:c14n3 , _:c14n79 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:Cut a owl:Class ;
 	rdfs:label "Cut" ;
-	rdfs:subClassOf rfd:Thing , _:c14n103 , _:c14n44 , _:c14n6 , _:c14n74 ;
+	rdfs:subClassOf rfd:Thing , _:c14n104 , _:c14n43 , _:c14n6 , _:c14n73 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:CutScheme a owl:Class ;
 	rdfs:label "CutScheme" ;
-	rdfs:subClassOf rfd:Thing , _:c14n100 , _:c14n108 ;
+	rdfs:subClassOf rfd:Thing , _:c14n101 , _:c14n109 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:DataSource a owl:Class ;
 	rdfs:label "DataSource" ;
@@ -115,7 +115,7 @@ rfd:DataSource a owl:Class ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:DefinedMolecule a owl:Class ;
 	rdfs:label "DefinedMolecule" ;
-	rdfs:subClassOf rfd:Species , _:c14n67 , _:c14n72 , _:c14n78 , _:c14n89 , _:c14n90 ;
+	rdfs:subClassOf rfd:Species , _:c14n66 , _:c14n71 , _:c14n77 , _:c14n88 , _:c14n90 ;
 	skos:definition "显式分子" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:EditionStatusEnum\#current a owl:Class ;
@@ -134,12 +134,12 @@ rfd:EditionStatusEnum a owl:Class ;
 	linkml:permissible_values rfd:EditionStatusEnum\#current , rfd:EditionStatusEnum\#superseded , rfd:EditionStatusEnum\#withdrawn .
 rfd:MethodEdition a owl:Class ;
 	rdfs:label "MethodEdition" ;
-	rdfs:subClassOf rfd:Procedure , _:c14n34 , _:c14n4 , _:c14n68 ;
+	rdfs:subClassOf rfd:Procedure , _:c14n34 , _:c14n4 , _:c14n67 ;
 	skos:definition "测试方法的一个版本" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:MolecularLump a owl:Class ;
 	rdfs:label "MolecularLump" ;
-	rdfs:subClassOf rfd:Species , _:c14n107 ;
+	rdfs:subClassOf rfd:Species , _:c14n108 ;
 	skos:definition "集总：同系物 × 碳数的一格；物性取自代表分子，近似" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:OriginEnum\#calculated a owl:Class ;
@@ -161,7 +161,7 @@ rfd:OriginEnum a owl:Class ;
 	linkml:permissible_values rfd:OriginEnum\#calculated , rfd:OriginEnum\#estimated , rfd:OriginEnum\#measured , rfd:OriginEnum\#reference .
 rfd:Procedure a owl:Class ;
 	rdfs:label "Procedure" ;
-	rdfs:subClassOf rfd:Thing , _:c14n58 ;
+	rdfs:subClassOf rfd:Thing , _:c14n57 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:ProcessUnit a owl:Class ;
 	rdfs:label "ProcessUnit" ;
@@ -173,7 +173,7 @@ rfd:ReactionProduct a owl:Class ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:ReactionRule a owl:Class ;
 	rdfs:label "ReactionRule" ;
-	rdfs:subClassOf rfd:Thing , _:c14n10 , _:c14n22 , _:c14n24 , _:c14n29 , _:c14n42 , _:c14n54 , _:c14n61 , _:c14n76 ;
+	rdfs:subClassOf rfd:Thing , _:c14n10 , _:c14n22 , _:c14n24 , _:c14n29 , _:c14n41 , _:c14n53 , _:c14n60 , _:c14n75 ;
 	skos:definition "示意转化规则（直接脱硫路径）；转化率是合成参数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:RunKindEnum\#blend a owl:Class ;
@@ -190,22 +190,25 @@ rfd:RunKindEnum\#hds a owl:Class ;
 	rdfs:subClassOf rfd:RunKindEnum .
 rfd:RunKindEnum a owl:Class ;
 	rdfs:label "RunKindEnum" ;
-	owl:unionOf _:c14n40 ;
+	owl:unionOf _:c14n39 ;
 	skos:inScheme <https://example.org/refinery-demo> ;
 	linkml:permissible_values rfd:RunKindEnum\#blend , rfd:RunKindEnum\#correction , rfd:RunKindEnum\#cut , rfd:RunKindEnum\#hds .
 rfd:Species a owl:Class ;
 	rdfs:label "Species" ;
-	rdfs:subClassOf rfd:Thing , _:c14n16 , _:c14n33 , _:c14n43 , _:c14n48 , _:c14n50 , _:c14n53 , _:c14n57 , _:c14n64 , _:c14n71 , _:c14n75 , _:c14n94 , _:c14n96 ;
+	rdfs:subClassOf rfd:Thing , _:c14n16 , _:c14n33 , _:c14n42 , _:c14n47 , _:c14n49 , _:c14n52 , _:c14n56 , _:c14n63 , _:c14n70 , _:c14n74 , _:c14n94 , _:c14n96 ;
 	skos:definition "组分。分子式、摩尔质量、硫质量分数由 RDKit 从 SMILES 算出；沸点走 PropertyValue。" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:Stream a owl:Class ;
 	rdfs:label "Stream" ;
-	rdfs:subClassOf rfd:Thing , _:c14n104 , _:c14n11 , _:c14n118 , _:c14n21 , _:c14n73 ;
+	rdfs:subClassOf rfd:Thing , _:c14n105 , _:c14n11 , _:c14n119 , _:c14n21 , _:c14n72 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:Thing a owl:Class ;
 	rdfs:label "Thing" ;
-	rdfs:subClassOf _:c14n105 , _:c14n13 , _:c14n28 , _:c14n38 ;
+	rdfs:subClassOf _:c14n106 , _:c14n13 , _:c14n28 , _:c14n37 ;
 	skos:inScheme <https://example.org/refinery-demo> .
+rfd:UnitTypeEnum\#BLENDER a owl:Class ;
+	rdfs:label "BLENDER" ;
+	rdfs:subClassOf rfd:UnitTypeEnum .
 rfd:UnitTypeEnum\#CDU a owl:Class ;
 	rdfs:label "CDU" ;
 	rdfs:subClassOf rfd:UnitTypeEnum .
@@ -214,9 +217,9 @@ rfd:UnitTypeEnum\#HDS a owl:Class ;
 	rdfs:subClassOf rfd:UnitTypeEnum .
 rfd:UnitTypeEnum a owl:Class ;
 	rdfs:label "UnitTypeEnum" ;
-	owl:unionOf _:c14n60 ;
+	owl:unionOf _:c14n59 ;
 	skos:inScheme <https://example.org/refinery-demo> ;
-	linkml:permissible_values rfd:UnitTypeEnum\#CDU , rfd:UnitTypeEnum\#HDS .
+	linkml:permissible_values rfd:UnitTypeEnum\#BLENDER , rfd:UnitTypeEnum\#CDU , rfd:UnitTypeEnum\#HDS .
 rfd:analyst a owl:DatatypeProperty ;
 	rdfs:label "analyst" ;
 	skos:inScheme <https://example.org/refinery-demo> .
@@ -255,7 +258,7 @@ rfd:comparison_tolerance a owl:DatatypeProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:conversion a owl:DatatypeProperty ;
 	rdfs:label "conversion" ;
-	rdfs:range _:c14n69 ;
+	rdfs:range _:c14n68 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:cut a owl:ObjectProperty ;
 	rdfs:label "cut" ;
@@ -380,7 +383,7 @@ rfd:status a owl:ObjectProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:sulfur_mass_fraction a owl:DatatypeProperty ;
 	rdfs:label "sulfur_mass_fraction" ;
-	rdfs:range _:c14n112 ;
+	rdfs:range _:c14n113 ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:supersedes a owl:ObjectProperty ;
 	rdfs:label "supersedes" ;
@@ -395,200 +398,202 @@ rfd:version a owl:DatatypeProperty ;
 	rdfs:range xsd:integer ;
 	skos:inScheme <https://example.org/refinery-demo> .
 _:c14n0 rdf:first rfd:EditionStatusEnum\#superseded ;
-	rdf:rest _:c14n59 .
+	rdf:rest _:c14n58 .
 _:c14n1 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:unit_type .
 _:c14n10 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:illustrative .
-_:c14n100 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty rfd:illustrative .
+_:c14n100 rdf:first rfd:RunKindEnum\#blend ;
+	rdf:rest _:c14n30 .
 _:c14n101 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty rfd:is_current .
+	owl:onProperty rfd:illustrative .
 _:c14n102 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty rfd:lab .
+	owl:onProperty rfd:is_current .
 _:c14n103 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty rfd:lab .
+_:c14n104 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty rfd:fraction_type .
-_:c14n104 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty rfd:basis_mass_kg .
 _:c14n105 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty rdfs:label .
+	owl:onProperty rfd:basis_mass_kg .
 _:c14n106 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty prov:wasGeneratedBy .
+	owl:onProperty rdfs:label .
 _:c14n107 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty rfd:representative_smiles .
+	owl:onProperty prov:wasGeneratedBy .
 _:c14n108 a owl:Restriction ;
 	owl:maxCardinality 1 ;
+	owl:onProperty rfd:representative_smiles .
+_:c14n109 a owl:Restriction ;
+	owl:maxCardinality 1 ;
 	owl:onProperty rfd:version .
-_:c14n109 rdf:first rfd:OriginEnum\#calculated ;
-	rdf:rest _:c14n36 .
 _:c14n11 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:fraction_type .
-_:c14n110 rdf:first rfd:MolecularLump ;
+_:c14n110 rdf:first rfd:OriginEnum\#calculated ;
+	rdf:rest _:c14n35 .
+_:c14n111 rdf:first rfd:MolecularLump ;
 	rdf:rest rdf:nil .
-_:c14n111 a owl:Restriction ;
+_:c14n112 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:mass_fraction .
-_:c14n112 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n128 .
-_:c14n113 rdf:first rfd:Composition ;
-	rdf:rest _:c14n86 .
-_:c14n114 rdf:first rfd:CrudeSample ;
-	rdf:rest _:c14n115 .
-_:c14n115 rdf:first rfd:Cut ;
-	rdf:rest _:c14n82 .
-_:c14n116 rdf:first sosa:Observation ;
+_:c14n113 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n129 .
+_:c14n114 rdf:first rfd:Composition ;
+	rdf:rest _:c14n85 .
+_:c14n115 rdf:first rfd:CrudeSample ;
+	rdf:rest _:c14n116 .
+_:c14n116 rdf:first rfd:Cut ;
+	rdf:rest _:c14n81 .
+_:c14n117 rdf:first sosa:Observation ;
 	rdf:rest rdf:nil .
-_:c14n117 rdf:first rfd:CalculationRun ;
-	rdf:rest _:c14n113 .
-_:c14n118 a owl:Restriction ;
+_:c14n118 rdf:first rfd:CalculationRun ;
+	rdf:rest _:c14n114 .
+_:c14n119 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty rfd:fraction_type .
-_:c14n119 rdf:first xsd:double ;
-	rdf:rest _:c14n120 .
 _:c14n12 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n157 .
-_:c14n120 rdf:first _:c14n125 ;
+	owl:intersectionOf _:c14n158 .
+_:c14n120 rdf:first xsd:double ;
 	rdf:rest _:c14n121 .
-_:c14n121 rdf:first _:c14n122 ;
+_:c14n121 rdf:first _:c14n126 ;
+	rdf:rest _:c14n122 .
+_:c14n122 rdf:first _:c14n123 ;
 	rdf:rest rdf:nil .
-_:c14n122 a rdfs:Datatype ;
+_:c14n123 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n123 .
-_:c14n123 rdf:first _:c14n124 ;
+	owl:withRestrictions _:c14n124 .
+_:c14n124 rdf:first _:c14n125 ;
 	rdf:rest rdf:nil .
-_:c14n124 xsd:maxInclusive 1 .
-_:c14n125 a rdfs:Datatype ;
+_:c14n125 xsd:maxInclusive 1 .
+_:c14n126 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n126 .
-_:c14n126 rdf:first _:c14n127 ;
+	owl:withRestrictions _:c14n127 .
+_:c14n127 rdf:first _:c14n128 ;
 	rdf:rest rdf:nil .
-_:c14n127 xsd:minInclusive 0 .
-_:c14n128 rdf:first xsd:double ;
-	rdf:rest _:c14n129 .
-_:c14n129 rdf:first _:c14n134 ;
+_:c14n128 xsd:minInclusive 0 .
+_:c14n129 rdf:first xsd:double ;
 	rdf:rest _:c14n130 .
-_:c14n13 owl:unionOf _:c14n85 .
-_:c14n130 rdf:first _:c14n131 ;
+_:c14n13 owl:unionOf _:c14n84 .
+_:c14n130 rdf:first _:c14n135 ;
+	rdf:rest _:c14n131 .
+_:c14n131 rdf:first _:c14n132 ;
 	rdf:rest rdf:nil .
-_:c14n131 a rdfs:Datatype ;
+_:c14n132 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n132 .
-_:c14n132 rdf:first _:c14n133 ;
+	owl:withRestrictions _:c14n133 .
+_:c14n133 rdf:first _:c14n134 ;
 	rdf:rest rdf:nil .
-_:c14n133 xsd:maxInclusive 1 .
-_:c14n134 a rdfs:Datatype ;
+_:c14n134 xsd:maxInclusive 1 .
+_:c14n135 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n135 .
-_:c14n135 rdf:first _:c14n136 ;
+	owl:withRestrictions _:c14n136 .
+_:c14n136 rdf:first _:c14n137 ;
 	rdf:rest rdf:nil .
-_:c14n136 xsd:minInclusive 0 .
-_:c14n137 rdf:first xsd:double ;
-	rdf:rest _:c14n138 .
-_:c14n138 rdf:first _:c14n143 ;
+_:c14n137 xsd:minInclusive 0 .
+_:c14n138 rdf:first xsd:double ;
 	rdf:rest _:c14n139 .
-_:c14n139 rdf:first _:c14n140 ;
-	rdf:rest rdf:nil .
+_:c14n139 rdf:first _:c14n144 ;
+	rdf:rest _:c14n140 .
 _:c14n14 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty sosa:usedProcedure .
-_:c14n140 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n141 .
-_:c14n141 rdf:first _:c14n142 ;
+_:c14n140 rdf:first _:c14n141 ;
 	rdf:rest rdf:nil .
-_:c14n142 xsd:maxInclusive 1 .
-_:c14n143 a rdfs:Datatype ;
+_:c14n141 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n144 .
-_:c14n144 rdf:first _:c14n145 ;
+	owl:withRestrictions _:c14n142 .
+_:c14n142 rdf:first _:c14n143 ;
 	rdf:rest rdf:nil .
-_:c14n145 xsd:minInclusive 0 .
-_:c14n146 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n137 .
-_:c14n147 rdf:first xsd:double ;
-	rdf:rest _:c14n148 .
-_:c14n148 rdf:first _:c14n153 ;
+_:c14n143 xsd:maxInclusive 1 .
+_:c14n144 a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
+	owl:withRestrictions _:c14n145 .
+_:c14n145 rdf:first _:c14n146 ;
+	rdf:rest rdf:nil .
+_:c14n146 xsd:minInclusive 0 .
+_:c14n147 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n138 .
+_:c14n148 rdf:first xsd:double ;
 	rdf:rest _:c14n149 .
-_:c14n149 rdf:first _:c14n150 ;
-	rdf:rest rdf:nil .
+_:c14n149 rdf:first _:c14n154 ;
+	rdf:rest _:c14n150 .
 _:c14n15 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:nu .
-_:c14n150 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n151 .
-_:c14n151 rdf:first _:c14n152 ;
+_:c14n150 rdf:first _:c14n151 ;
 	rdf:rest rdf:nil .
-_:c14n152 xsd:maxInclusive 1 .
-_:c14n153 a rdfs:Datatype ;
+_:c14n151 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n154 .
-_:c14n154 rdf:first _:c14n155 ;
+	owl:withRestrictions _:c14n152 .
+_:c14n152 rdf:first _:c14n153 ;
 	rdf:rest rdf:nil .
-_:c14n155 xsd:minInclusive 0 .
-_:c14n156 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n147 .
-_:c14n157 rdf:first xsd:double ;
-	rdf:rest _:c14n158 .
-_:c14n158 rdf:first _:c14n163 ;
+_:c14n153 xsd:maxInclusive 1 .
+_:c14n154 a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
+	owl:withRestrictions _:c14n155 .
+_:c14n155 rdf:first _:c14n156 ;
+	rdf:rest rdf:nil .
+_:c14n156 xsd:minInclusive 0 .
+_:c14n157 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n148 .
+_:c14n158 rdf:first xsd:double ;
 	rdf:rest _:c14n159 .
-_:c14n159 rdf:first _:c14n160 ;
-	rdf:rest rdf:nil .
+_:c14n159 rdf:first _:c14n164 ;
+	rdf:rest _:c14n160 .
 _:c14n16 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:formula .
-_:c14n160 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n161 .
-_:c14n161 rdf:first _:c14n162 ;
+_:c14n160 rdf:first _:c14n161 ;
 	rdf:rest rdf:nil .
-_:c14n162 xsd:maxInclusive 1 .
-_:c14n163 a rdfs:Datatype ;
+_:c14n161 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n164 .
-_:c14n164 rdf:first _:c14n165 ;
+	owl:withRestrictions _:c14n162 .
+_:c14n162 rdf:first _:c14n163 ;
 	rdf:rest rdf:nil .
-_:c14n165 xsd:minInclusive 0 .
-_:c14n166 rdf:first xsd:double ;
-	rdf:rest _:c14n167 .
-_:c14n167 rdf:first _:c14n172 ;
+_:c14n163 xsd:maxInclusive 1 .
+_:c14n164 a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
+	owl:withRestrictions _:c14n165 .
+_:c14n165 rdf:first _:c14n166 ;
+	rdf:rest rdf:nil .
+_:c14n166 xsd:minInclusive 0 .
+_:c14n167 rdf:first xsd:double ;
 	rdf:rest _:c14n168 .
-_:c14n168 rdf:first _:c14n169 ;
+_:c14n168 rdf:first _:c14n173 ;
+	rdf:rest _:c14n169 .
+_:c14n169 rdf:first _:c14n170 ;
 	rdf:rest rdf:nil .
-_:c14n169 a rdfs:Datatype ;
-	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n170 .
 _:c14n17 rdf:first rfd:Stream ;
 	rdf:rest rdf:nil .
-_:c14n170 rdf:first _:c14n171 ;
-	rdf:rest rdf:nil .
-_:c14n171 xsd:maxInclusive 1 .
-_:c14n172 a rdfs:Datatype ;
+_:c14n170 a rdfs:Datatype ;
 	owl:onDatatype xsd:integer ;
-	owl:withRestrictions _:c14n173 .
-_:c14n173 rdf:first _:c14n174 ;
+	owl:withRestrictions _:c14n171 .
+_:c14n171 rdf:first _:c14n172 ;
 	rdf:rest rdf:nil .
-_:c14n174 xsd:minInclusive 0 .
-_:c14n175 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n166 .
+_:c14n172 xsd:maxInclusive 1 .
+_:c14n173 a rdfs:Datatype ;
+	owl:onDatatype xsd:integer ;
+	owl:withRestrictions _:c14n174 .
+_:c14n174 rdf:first _:c14n175 ;
+	rdf:rest rdf:nil .
+_:c14n175 xsd:minInclusive 0 .
+_:c14n176 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n167 .
 _:c14n18 rdf:first sosa:ObservableProperty ;
-	rdf:rest _:c14n62 .
+	rdf:rest _:c14n61 .
 _:c14n19 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:analyst .
 _:c14n2 rdf:first rfd:ReactionProduct ;
-	rdf:rest _:c14n47 .
+	rdf:rest _:c14n46 .
 _:c14n20 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty qudt:unit .
@@ -625,171 +630,171 @@ _:c14n31 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty sosa:observedProperty .
 _:c14n32 rdf:first rfd:OriginEnum\#measured ;
-	rdf:rest _:c14n109 .
+	rdf:rest _:c14n110 .
 _:c14n33 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:carbon_number .
 _:c14n34 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:status .
-_:c14n35 rdf:first rfd:UnitTypeEnum\#HDS ;
-	rdf:rest rdf:nil .
-_:c14n36 rdf:first rfd:OriginEnum\#reference ;
+_:c14n35 rdf:first rfd:OriginEnum\#reference ;
 	rdf:rest _:c14n23 .
-_:c14n37 a owl:Restriction ;
+_:c14n36 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:code_version .
-_:c14n38 a owl:Restriction ;
+_:c14n37 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty rfd:id .
-_:c14n39 a owl:Restriction ;
+_:c14n38 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty qudt:unit .
+_:c14n39 rdf:first rfd:RunKindEnum\#cut ;
+	rdf:rest _:c14n48 .
 _:c14n4 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:source .
-_:c14n40 rdf:first rfd:RunKindEnum\#cut ;
-	rdf:rest _:c14n49 .
-_:c14n41 a owl:Restriction ;
+_:c14n40 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:comparison_tolerance .
-_:c14n42 a owl:Restriction ;
+_:c14n41 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:conversion .
-_:c14n43 a owl:Restriction ;
+_:c14n42 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty rfd:series .
-_:c14n44 a owl:Restriction ;
+_:c14n43 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:cut_end .
-_:c14n45 a owl:Restriction ;
+_:c14n44 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty qudt:unit .
-_:c14n46 a owl:Restriction ;
+_:c14n45 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:basis_mass_kg .
-_:c14n47 rdf:first rfd:ReactionRule ;
-	rdf:rest _:c14n63 .
-_:c14n48 a owl:Restriction ;
+_:c14n46 rdf:first rfd:ReactionRule ;
+	rdf:rest _:c14n62 .
+_:c14n47 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:representation .
-_:c14n49 rdf:first rfd:RunKindEnum\#hds ;
-	rdf:rest _:c14n99 .
+_:c14n48 rdf:first rfd:RunKindEnum\#hds ;
+	rdf:rest _:c14n100 .
+_:c14n49 a owl:Restriction ;
+	owl:allValuesFrom _:c14n147 ;
+	owl:onProperty rfd:sulfur_mass_fraction .
 _:c14n5 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty prov:startedAtTime .
-_:c14n50 a owl:Restriction ;
-	owl:allValuesFrom _:c14n146 ;
-	owl:onProperty rfd:sulfur_mass_fraction .
-_:c14n51 rdf:first _:c14n83 ;
-	rdf:rest _:c14n116 .
-_:c14n52 a owl:Restriction ;
+_:c14n50 rdf:first _:c14n82 ;
+	rdf:rest _:c14n117 .
+_:c14n51 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:species .
-_:c14n53 a owl:Restriction ;
+_:c14n52 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:boiling_point .
-_:c14n54 a owl:Restriction ;
+_:c14n53 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:applies_to .
-_:c14n55 a owl:Restriction ;
+_:c14n54 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty sosa:hasSimpleResult .
-_:c14n56 a owl:Restriction ;
+_:c14n55 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty sosa:hasFeatureOfInterest .
-_:c14n57 a owl:Restriction ;
+_:c14n56 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty rfd:representation .
-_:c14n58 owl:unionOf _:c14n97 .
-_:c14n59 rdf:first rfd:EditionStatusEnum\#withdrawn ;
+_:c14n57 owl:unionOf _:c14n97 .
+_:c14n58 rdf:first rfd:EditionStatusEnum\#withdrawn ;
 	rdf:rest rdf:nil .
+_:c14n59 rdf:first rfd:UnitTypeEnum\#CDU ;
+	rdf:rest _:c14n99 .
 _:c14n6 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:fraction_type .
-_:c14n60 rdf:first rfd:UnitTypeEnum\#CDU ;
-	rdf:rest _:c14n35 .
-_:c14n61 a owl:Restriction ;
+_:c14n60 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:reactant .
-_:c14n62 rdf:first rfd:Procedure ;
+_:c14n61 rdf:first rfd:Procedure ;
 	rdf:rest _:c14n98 .
-_:c14n63 rdf:first rfd:Species ;
+_:c14n62 rdf:first rfd:Species ;
 	rdf:rest _:c14n17 .
-_:c14n64 a owl:Restriction ;
+_:c14n63 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:series .
-_:c14n65 a owl:Restriction ;
+_:c14n64 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty prov:wasRevisionOf .
-_:c14n66 a owl:Restriction ;
+_:c14n65 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty prov:wasInformedBy .
-_:c14n67 a owl:Restriction ;
+_:c14n66 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:inchikey .
-_:c14n68 a owl:Restriction ;
+_:c14n67 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:supersedes .
-_:c14n69 a rdfs:Datatype ;
-	owl:intersectionOf _:c14n119 .
-_:c14n7 rdf:first rfd:DefinedMolecule ;
-	rdf:rest _:c14n110 .
-_:c14n70 rdf:first "measured" ;
+_:c14n68 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n120 .
+_:c14n69 rdf:first "measured" ;
 	rdf:rest rdf:nil .
-_:c14n71 a owl:Restriction ;
+_:c14n7 rdf:first rfd:DefinedMolecule ;
+	rdf:rest _:c14n111 .
+_:c14n70 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:sulfur_mass_fraction .
+_:c14n71 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty rfd:chebi_xref .
 _:c14n72 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty rfd:chebi_xref .
+	owl:onProperty prov:wasGeneratedBy .
 _:c14n73 a owl:Restriction ;
 	owl:maxCardinality 1 ;
-	owl:onProperty prov:wasGeneratedBy .
-_:c14n74 a owl:Restriction ;
-	owl:maxCardinality 1 ;
 	owl:onProperty rfd:cut_start .
-_:c14n75 owl:unionOf _:c14n7 .
-_:c14n76 a owl:Restriction ;
-	owl:allValuesFrom _:c14n175 ;
+_:c14n74 owl:unionOf _:c14n7 .
+_:c14n75 a owl:Restriction ;
+	owl:allValuesFrom _:c14n176 ;
 	owl:onProperty rfd:conversion .
-_:c14n77 a owl:Restriction ;
+_:c14n76 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:of_stream .
-_:c14n78 a owl:Restriction ;
+_:c14n77 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty rfd:chebi_xref .
-_:c14n79 a owl:Restriction ;
+_:c14n78 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:kind .
+_:c14n79 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty rfd:lab .
 _:c14n8 a owl:Restriction ;
 	owl:allValuesFrom xsd:string ;
 	owl:onProperty qudt:unit .
-_:c14n80 a owl:Restriction ;
-	owl:maxCardinality 1 ;
-	owl:onProperty rfd:lab .
-_:c14n81 rdf:first sosa:Observation ;
+_:c14n80 rdf:first sosa:Observation ;
 	rdf:rest _:c14n2 .
-_:c14n82 rdf:first rfd:CutScheme ;
+_:c14n81 rdf:first rfd:CutScheme ;
 	rdf:rest _:c14n18 .
-_:c14n83 a owl:Restriction ;
+_:c14n82 a owl:Restriction ;
 	owl:onProperty rfd:origin ;
 	owl:someValuesFrom _:c14n93 .
-_:c14n84 rdfs:subClassOf _:c14n9 ;
-	owl:intersectionOf _:c14n51 .
-_:c14n85 rdf:first prov:SoftwareAgent ;
-	rdf:rest _:c14n117 .
-_:c14n86 rdf:first rfd:CompositionEntry ;
-	rdf:rest _:c14n114 .
-_:c14n87 a owl:Restriction ;
+_:c14n83 rdfs:subClassOf _:c14n9 ;
+	owl:intersectionOf _:c14n50 .
+_:c14n84 rdf:first prov:SoftwareAgent ;
+	rdf:rest _:c14n118 .
+_:c14n85 rdf:first rfd:CompositionEntry ;
+	rdf:rest _:c14n115 .
+_:c14n86 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty prov:wasAssociatedWith .
-_:c14n88 a owl:Restriction ;
+_:c14n87 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:version .
-_:c14n89 a owl:Restriction ;
+_:c14n88 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:smiles .
+_:c14n89 rdf:first rfd:UnitTypeEnum\#BLENDER ;
+	rdf:rest rdf:nil .
 _:c14n9 a owl:Restriction ;
 	owl:onProperty rfd:procedure ;
 	owl:someValuesFrom owl:Thing .
@@ -797,13 +802,13 @@ _:c14n90 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:cas .
 _:c14n91 a owl:Restriction ;
-	owl:allValuesFrom _:c14n156 ;
+	owl:allValuesFrom _:c14n157 ;
 	owl:onProperty rfd:mass_fraction .
 _:c14n92 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:date .
 _:c14n93 a rdfs:Datatype ;
-	owl:oneOf _:c14n70 .
+	owl:oneOf _:c14n69 .
 _:c14n94 a owl:Restriction ;
 	owl:maxCardinality 1 ;
 	owl:onProperty rfd:approximate .
@@ -816,7 +821,7 @@ _:c14n96 a owl:Restriction ;
 _:c14n97 rdf:first rfd:DataSource ;
 	rdf:rest _:c14n25 .
 _:c14n98 rdf:first rfd:ProcessUnit ;
-	rdf:rest _:c14n81 .
-_:c14n99 rdf:first rfd:RunKindEnum\#blend ;
-	rdf:rest _:c14n30 .
+	rdf:rest _:c14n80 .
+_:c14n99 rdf:first rfd:UnitTypeEnum\#HDS ;
+	rdf:rest _:c14n89 .
 

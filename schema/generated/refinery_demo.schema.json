@@ -1011,7 +1011,8 @@
             "description": "",
             "enum": [
                 "CDU",
-                "HDS"
+                "HDS",
+                "BLENDER"
             ],
             "title": "UnitTypeEnum",
             "type": "string"

@@ -2,7 +2,7 @@ id: https://example.org/refinery-demo
 name: refinery_demo
 title: 炼油场景本体 demo（分子层面 · 工艺流程 · 出处）
 description: >-
-  合成原油从分子组成到常压切割、示意加氢脱硫的小流程。槽名与 docs/contract.md 的 JSON 字段同名，
+  合成原油从分子组成到常压切割、示意加氢脱硫、按质量调和的小流程。槽名与 docs/contract.md 的 JSON 字段同名，
   slot_uri 给出 RDF 谓词。所有实例数据都是合成的。
 version: 0.1.0
 license: CC-BY-4.0
@@ -273,6 +273,7 @@ enums:
     permissible_values:
       CDU: {}
       HDS: {}
+      BLENDER: {}
   RunKindEnum:
     permissible_values:
       cut: {}

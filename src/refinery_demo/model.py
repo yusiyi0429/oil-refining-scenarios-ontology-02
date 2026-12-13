@@ -99,7 +99,7 @@ class CalculationRun:
 @dataclass(frozen=True)
 class ProcessUnit:
     id: str
-    unit_type: Literal["CDU", "HDS"]
+    unit_type: Literal["CDU", "HDS", "BLENDER"]
     inlets: tuple[str, ...]
     outlets: tuple[str, ...]
 

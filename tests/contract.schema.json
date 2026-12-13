@@ -41,7 +41,7 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "label": {"type": "string"},
-        "fraction_type": {"enum": ["crude", "naphtha", "diesel", "atm_residue", "treated_diesel", "hydrogen", "h2s"]},
+        "fraction_type": {"enum": ["crude", "naphtha", "diesel", "atm_residue", "treated_diesel", "hydrogen", "h2s", "blendstock", "blended_diesel"]},
         "basis_mass_kg": {"type": "number", "minimum": 0},
         "generated_by": {"$ref": "#/$defs/id"},
         "from_sample": {"$ref": "#/$defs/id"}
@@ -110,7 +110,7 @@
       "additionalProperties": false,
       "properties": {
         "id": {"$ref": "#/$defs/id"},
-        "unit_type": {"enum": ["CDU", "HDS"]},
+        "unit_type": {"enum": ["CDU", "HDS", "BLENDER"]},
         "inlets": {"$ref": "#/$defs/ids"},
         "outlets": {"$ref": "#/$defs/ids"}
       }

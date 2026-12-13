@@ -68,8 +68,8 @@ class LinkMLMeta(RootModel):
 
 linkml_meta = LinkMLMeta({'default_prefix': 'rfd',
      'default_range': 'string',
-     'description': '合成原油从分子组成到常压切割、示意加氢脱硫的小流程。槽名与 docs/contract.md 的 JSON 字段同名， '
-                    'slot_uri 给出 RDF 谓词。所有实例数据都是合成的。',
+     'description': '合成原油从分子组成到常压切割、示意加氢脱硫、按质量调和的小流程。槽名与 docs/contract.md 的 JSON '
+                    '字段同名， slot_uri 给出 RDF 谓词。所有实例数据都是合成的。',
      'id': 'https://example.org/refinery-demo',
      'imports': ['linkml:types'],
      'license': 'CC-BY-4.0',
@@ -109,6 +109,7 @@ class EditionStatusEnum(str, Enum):
 class UnitTypeEnum(str, Enum):
     CDU = "CDU"
     HDS = "HDS"
+    BLENDER = "BLENDER"
 
 
 class RunKindEnum(str, Enum):
