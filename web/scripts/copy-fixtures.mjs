@@ -1,5 +1,5 @@
-// Copies the development fixtures into public/data/ when that folder is empty.
-// The pipeline (`make web`) owns public/data/; real exports are never overwritten.
+// Copies the fixtures (a snapshot of the pipeline's export) into public/data/ when that folder is empty.
+// The pipeline (`make web-data`) owns public/data/; its exports are never overwritten.
 import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

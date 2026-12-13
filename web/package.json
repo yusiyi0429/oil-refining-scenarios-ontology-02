@@ -12,8 +12,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "fixtures": "node scripts/copy-fixtures.mjs",
-    "fixtures:build": "node fixtures/build.mjs"
+    "fixtures": "node scripts/copy-fixtures.mjs"
   },
   "dependencies": {
     "@xyflow/react": "13.1.0",
