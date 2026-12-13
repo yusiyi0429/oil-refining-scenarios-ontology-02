@@ -4,7 +4,7 @@ import * as echarts from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
 import { useEffect, useMemo, useRef } from 'react';
 import type { Composition as Comp, Species, Stream } from '../contract';
-import { fmt, formatValue, labelOf, type Index } from '../data';
+import { fmt, formatValue, labelOf, titleOf, type Index } from '../data';
 import { useApp, type Metric } from '../state';
 import { ApproxMark, IdRow, mix, ORIGIN_LABEL, OriginMark, useTheme, type Theme } from '../ui';
 import { IssueCallouts } from './IssueCallouts';
@@ -86,7 +86,7 @@ function gridOf(ix: Index, comp: Comp): Grid {
 }
 
 const metricOf = (m: Metric) => (x: { mass: number; sulfur: number }) => (m === 'mass' ? x.mass : x.sulfur);
-const ROW_H = 30;
+const ROW_H = 32;
 
 function chartOption(grid: Grid, metric: Metric, selected: string | undefined, theme: Theme): echarts.EChartsCoreOption {
   const value = metricOf(metric);
@@ -126,7 +126,7 @@ function chartOption(grid: Grid, metric: Metric, selected: string | undefined, t
         if (v > 0 && cw > 34) {
           children.push({
             type: 'text',
-            style: { x, y, text: fmt(v * 100, 2), fill: t > 0.55 ? theme.surface100 : theme.ink, font: `500 10.5px ${theme.mono}`, align: 'center', verticalAlign: 'middle' },
+            style: { x, y, text: fmt(v * 100, 2), fill: t > 0.55 ? theme.surface100 : theme.ink, font: `500 11px ${theme.mono}`, align: 'center', verticalAlign: 'middle' },
           });
         }
         if (on) {
@@ -147,7 +147,7 @@ function chartOption(grid: Grid, metric: Metric, selected: string | undefined, t
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { show: false },
-      axisLabel: { color: theme.muted, fontFamily: theme.mono, fontSize: 10.5 },
+      axisLabel: { color: theme.muted, fontFamily: theme.mono, fontSize: 11 },
     },
     yAxis: {
       type: 'category',
@@ -257,20 +257,28 @@ function SpeciesDetail({ species, member }: { species: Species; member: Member |
         <dt>正常沸点</dt>
         <dd>
           {bp ? (
-            <button type="button" className="link" onClick={() => dispatch({ type: 'trace', id: bp.id })} title="查看出处">
+            <button
+              type="button"
+              className="link"
+              onClick={() => dispatch({ type: 'trace', id: bp.id })}
+              title={bp.origin !== 'calculated' && bp.procedure !== undefined ? titleOf(ix, bp.procedure) : undefined}
+            >
               <OriginMark origin={bp.origin} size={9} />
               <span className="num">{formatValue(bp)}</span>
               <span className="muted">
                 {ORIGIN_LABEL[bp.origin]}
-                {bp.origin !== 'calculated' ? ` · ${labelOf(ix, bp.procedure)}` : ''}
+                {bp.origin !== 'calculated' && bp.procedure !== undefined ? ` · ${labelOf(ix, bp.procedure)}` : ''}
               </span>
             </button>
           ) : (
             '—'
           )}
         </dd>
+        <dt>标识</dt>
+        <dd>
+          <IdRow id={species.id} />
+        </dd>
       </dl>
-      <IdRow id={species.id} />
     </section>
   );
 }
@@ -288,6 +296,8 @@ export function CompositionTab({ stream }: { stream: Stream }) {
   const top = Math.max(...molecules.map(value), 1e-12);
   const selected = state.comp.species ? ix.species.get(state.comp.species) : undefined;
   const pickSpecies = (id: string) => dispatch({ type: 'comp', patch: { species: id } });
+  const sum = comp.entries.reduce((a, e) => a + e.mass_fraction, 0);
+  const closed = Math.abs(sum - 1) <= 1e-6;
 
   return (
     <div className="tab-body">
@@ -313,9 +323,13 @@ export function CompositionTab({ stream }: { stream: Stream }) {
       <div className="heat-key">
         <Ramp max={Math.max(...grid.cells.map(value), 0)} />
         <span className="muted">
-          总硫 <span className="num">{fmt(grid.totalSulfur * 100)} wt%</span>
+          <span className={`num${closed ? '' : ' missing'}`} title="R2：质量分数之和为 1">
+            合计 {fmt(sum * 100, 3)}%
+          </span>
+          {' · '}总硫 <span className="num">{fmt(grid.totalSulfur * 100)}&nbsp;wt%</span>
         </span>
       </div>
+      <div className="comp-detail">
       {molecules.length > 0 ? (
         <section className="molecules">
           <h3>显式分子</h3>
@@ -335,6 +349,7 @@ export function CompositionTab({ stream }: { stream: Stream }) {
         </section>
       ) : null}
       {selected ? <SpeciesDetail species={selected} member={grid.members.find((m) => m.species.id === selected.id)} /> : null}
+      </div>
     </div>
   );
 }

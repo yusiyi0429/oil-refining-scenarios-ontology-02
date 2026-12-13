@@ -21,6 +21,7 @@ import {
   type Stream,
   type Validation,
 } from './contract';
+import { applyDiff, type Problem } from './overlay';
 
 export interface Data {
   scenario: Scenario;
@@ -50,6 +51,23 @@ export async function loadData(): Promise<Data> {
     fetchJson('queries.json').then(parseQueries),
   ]);
   return { scenario, validation, queries };
+}
+
+/** One dataset as the workspace shows it: good data with that dataset's diff applied. */
+export interface DatasetView {
+  ix: Index;
+  /** diff triples the overlay could not apply; the workspace says so */
+  problems: Problem[];
+}
+
+export function datasetViews(data: Data): Map<string, DatasetView> {
+  return new Map(
+    data.validation.datasets.map((d) => {
+      const { scenario, problems } = applyDiff(data.scenario, d.diff);
+      if (problems.length > 0) console.error(`${d.id}: ${problems.length} 处数据变更无法显示`, problems);
+      return [d.id, { ix: buildIndex(scenario), problems }];
+    }),
+  );
 }
 
 // ---------------------------------------------------------------- index
@@ -148,11 +166,12 @@ export function currentComposition(ix: Index, stream: string): Composition | und
 }
 
 /** The composition a run read as input (the version a calculated value was computed from). */
-export function usedComposition(ix: Index, runId: string): Composition | undefined {
+export function usedComposition(ix: Index, runId: string | undefined): Composition | undefined {
+  if (runId === undefined) return undefined;
   return ix.runs.get(runId)?.used.map((id) => ix.compositions.get(id)).find((c) => c !== undefined);
 }
 
-/** A calculated value is current when the composition version its run read is current. */
+/** A calculated value is current when the composition version its run read is current; without a run, nothing says it is not. */
 export function isCurrentValue(ix: Index, v: PropertyValue): boolean {
   if (v.origin !== 'calculated') return true;
   return usedComposition(ix, v.run)?.is_current ?? true;
@@ -163,16 +182,18 @@ export function valuesOf(ix: Index, subject: string, property: PropertyKind): Pr
 }
 
 export function editionOf(ix: Index, v: PropertyValue): MethodEdition | undefined {
-  if (v.origin !== 'measured') return undefined;
+  if (v.origin !== 'measured' || v.procedure === undefined) return undefined;
   const e = ix.entities.get(v.procedure);
   return e?.kind === 'edition' ? e.edition : undefined;
 }
 
 export interface Reading {
   value: PropertyValue;
-  /** calculated − measured, in the property's unit; only for calculated values with a measurement to compare */
+  /** calculated − measured, in the property's unit; only for calculated values with a measurement in the same unit */
   deviation?: number;
   over: boolean;
+  /** the measurement it would be compared with is in another unit */
+  unitMismatch?: true;
 }
 
 /** Calculated vs measured for one property of one stream (R6 / CQ4 semantics). */
@@ -193,6 +214,7 @@ export function compare(ix: Index, stream: string, property: PropertyKind): Comp
   const calculated = all.find((v) => v.origin === 'calculated' && isCurrentValue(ix, v));
   const reading = (value: PropertyValue): Reading => {
     if (!measured || value.origin !== 'calculated') return { value, over: false };
+    if (value.unit !== measured.unit) return { value, over: false, unitMismatch: true };
     const deviation = value.value - measured.value;
     return { value, deviation, over: tolerance !== undefined && Math.abs(deviation) > tolerance };
   };
@@ -240,10 +262,34 @@ export function labelOf(ix: Index, id: string): string {
     case 'sample':
       return `样品 ${e.sample.id}`;
     case 'source':
-      return e.source.label;
+      return SOURCE_SHORT[e.source.id] ?? clip(e.source.label);
     case undefined:
       return id;
   }
+}
+
+/** The full name behind a short label, for a tooltip; undefined when the label already says it all. */
+export function titleOf(ix: Index, id: string): string | undefined {
+  const e = ix.entities.get(id);
+  const full = e?.kind === 'source' ? e.source.label : e?.kind === 'edition' ? e.edition.label : undefined;
+  return full !== labelOf(ix, id) ? full : undefined;
+}
+
+// the boiling-point data sources by the names people know them by (chemicals library source codes)
+const SOURCE_SHORT: Record<string, string> = {
+  JOBACK: 'Joback',
+  'chemicals-COMMON_CHEMISTRY': 'CAS Common Chemistry',
+  'chemicals-CRC_ORG': 'CRC 手册',
+  'chemicals-HEOS': 'CoolProp HEOS',
+  'chemicals-WEBBOOK': 'NIST WebBook',
+  'chemicals-YAWS': 'Yaws 手册',
+  hds_feed_carryover: '沿用原料',
+  series_interpolation: '系列插值',
+};
+
+/** "全国标准信息公共服务平台（经 LinkML 练习核对…）" → "全国标准信息公共服务平台": a note's lead, before its first aside */
+export function clip(text: string): string {
+  return text.split(/[（(；;]/)[0]?.trim() || text;
 }
 
 /** "GB/T 17280-2017 原油蒸馏…" → "GB/T 17280-2017"; labels without a standard code stay whole */
@@ -298,8 +344,9 @@ export function fmt(x: number, digits = 4): string {
   return x.toPrecision(digits);
 }
 
+/** number and unit joined by a no-break space, so the pair never wraps */
 export function formatValue(v: PropertyValue): string {
-  return `${fmt(v.value)} ${UNIT_SYMBOL[v.unit]}`;
+  return `${fmt(v.value)}\u00a0${UNIT_SYMBOL[v.unit]}`;
 }
 
 /** signed difference with a real minus sign */

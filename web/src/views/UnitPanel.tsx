@@ -1,9 +1,30 @@
-import type { ProcessUnit } from '../contract';
+import type { Cut, ProcessUnit } from '../contract';
 import { fmt, labelOf } from '../data';
 import { useApp } from '../state';
 import { IssueCallouts } from './IssueCallouts';
 
 const CLOSURE_LIMIT = 0.001; // R3: |in − out| / in ≤ 0.1 %
+
+/** °C each cut shares with its neighbours (R4: cuts of one scheme must not overlap); open ends never overlap */
+function overlaps(cuts: Cut[]): Map<Cut, number> {
+  const low = (c: Cut) => c.cut_start ?? -Infinity;
+  const sorted = [...cuts].sort((a, b) => low(a) - low(b));
+  const out = new Map<Cut, number>();
+  sorted.forEach((c, i) => {
+    const prev = sorted[i - 1];
+    if (!prev || prev.cut_end === null || c.cut_start === null || c.cut_start >= prev.cut_end) return;
+    const shared = prev.cut_end - c.cut_start;
+    out.set(prev, Math.max(out.get(prev) ?? 0, shared));
+    out.set(c, Math.max(out.get(c) ?? 0, shared));
+  });
+  return out;
+}
+
+function range(c: Cut): string {
+  if (c.cut_start === null) return `< ${c.cut_end}\u00a0°C`;
+  if (c.cut_end === null) return `≥ ${c.cut_start}\u00a0°C`;
+  return `${c.cut_start}–${c.cut_end}\u00a0°C`;
+}
 
 function StreamRows({ ids }: { ids: string[] }) {
   const { ix, dispatch } = useApp();
@@ -13,7 +34,7 @@ function StreamRows({ ids }: { ids: string[] }) {
         <li key={id}>
           <button type="button" onClick={() => dispatch({ type: 'open', id })}>
             <span>{labelOf(ix, id)}</span>
-            <span className="num">{fmt(ix.streams.get(id)?.basis_mass_kg ?? 0, 4)} kg</span>
+            <span className="num">{fmt(ix.streams.get(id)?.basis_mass_kg ?? 0, 4)}&nbsp;kg</span>
           </button>
         </li>
       ))}
@@ -44,20 +65,20 @@ export function UnitPanel({ unit }: { unit: ProcessUnit }) {
       <section className="prop">
         <header>
           <h3>物料平衡</h3>
-          <span className="muted num" title="R3：进出相对误差 ≤ 0.1%">
-            闭合差 {closure < 1e-6 ? '< 0.0001' : fmt(closure * 100, 2)}%{closure <= CLOSURE_LIMIT ? '' : ' 超限'}
+          <span className={`num ${closure <= CLOSURE_LIMIT ? 'muted' : 'missing'}`} title="R3：进出相对误差 ≤ 0.1%">
+            闭合差 {closure < 1e-6 ? '< 0.0001' : fmt(closure * 100, 3)}%{closure <= CLOSURE_LIMIT ? '' : ' 超限'}
           </span>
         </header>
         <div className="balance">
           <div>
             <h4>
-              进料 <span className="num muted">{fmt(inKg, 4)} kg</span>
+              进料 <span className="num">{fmt(inKg, 4)}&nbsp;kg</span>
             </h4>
             <StreamRows ids={unit.inlets} />
           </div>
           <div>
             <h4>
-              出料 <span className="num muted">{fmt(outKg, 4)} kg</span>
+              出料 <span className="num">{fmt(outKg, 4)}&nbsp;kg</span>
             </h4>
             <StreamRows ids={unit.outlets} />
           </div>
@@ -68,7 +89,9 @@ export function UnitPanel({ unit }: { unit: ProcessUnit }) {
           </p>
         ) : null}
       </section>
-      {schemes.map((s) => (
+      {schemes.map((s) => {
+        const shared = overlaps(s.cuts);
+        return (
         <section className="prop" key={s.id}>
           <header>
             <h3>切割方案 v{s.version}</h3>
@@ -81,18 +104,19 @@ export function UnitPanel({ unit }: { unit: ProcessUnit }) {
           <ul className="rows static">
             {s.cuts.map((c) => {
               const stream = ix.scenario.streams.find((x) => x.fraction_type === c.fraction_type);
+              const over = shared.get(c);
               return (
                 <li key={c.fraction_type}>
                   <span>{stream?.label ?? c.fraction_type}</span>
-                  <span className="num">
-                    {c.cut_start === null ? `< ${c.cut_end} °C` : c.cut_end === null ? `≥ ${c.cut_start} °C` : `${c.cut_start}–${c.cut_end} °C`}
-                  </span>
+                  {over !== undefined ? <span className="missing num">重叠&nbsp;{over}&nbsp;°C</span> : null}
+                  <span className="num">{range(c)}</span>
                 </li>
               );
             })}
           </ul>
         </section>
-      ))}
+        );
+      })}
       {rules.length > 0 ? (
         <section className="prop">
           <header>

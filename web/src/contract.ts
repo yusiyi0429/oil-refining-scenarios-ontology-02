@@ -79,12 +79,13 @@ interface ValueBase {
   value: number;
   unit: Unit;
 }
-// measured needs its method edition, calculated its run, reference/estimated their data source
+// scenario.json always carries the method edition (measured), the run (calculated) or the data
+// source (reference/estimated); a bad dataset's diff can remove them (R7, R8), so the type cannot promise them
 export type PropertyValue = ValueBase &
   (
-    | { origin: 'measured'; procedure: string; lab?: string; date?: string }
-    | { origin: 'calculated'; run: string }
-    | { origin: 'reference' | 'estimated'; procedure: string }
+    | { origin: 'measured'; procedure?: string; lab?: string; date?: string }
+    | { origin: 'calculated'; run?: string }
+    | { origin: 'reference' | 'estimated'; procedure?: string }
   );
 
 export interface CalculationRun {
@@ -203,10 +204,21 @@ export interface ValidationResult {
   message: string;
 }
 
+/** An RDF object as the diff writes it: a short id, a CURIE outside rfd:, or a literal. The predicate says which. */
+export type Term = string | number | boolean;
+export type Triple = readonly [subject: string, predicate: string, object: Term];
+
+/** The dataset's instance graph against good data's (contract §4); empty for good data. */
+export interface Diff {
+  removed: Triple[];
+  added: Triple[];
+}
+
 export interface ValidationDataset {
   id: string;
   label: string;
   results: ValidationResult[];
+  diff: Diff;
 }
 
 // matrix is not read: the issues panel diffs each dataset against good by (rule, focus),
@@ -494,6 +506,20 @@ function severity(o: Raw, key: string, path: string): Severity {
   return oneOf(o, key, path, SEVERITY_NAMES).toLowerCase() as Severity;
 }
 
+function triple(v: unknown, p: string): Triple {
+  if (!Array.isArray(v) || v.length !== 3) fail(p, 'a [subject, predicate, object] triple', v);
+  const [s, pred, o] = v as unknown[];
+  if (typeof s !== 'string') fail(`${p}[0]`, 'a short id', s);
+  if (typeof pred !== 'string' || !/^[a-z]+:\S+$/.test(pred)) fail(`${p}[1]`, 'a CURIE', pred);
+  if (typeof o !== 'string' && typeof o !== 'number' && typeof o !== 'boolean') fail(`${p}[2]`, 'an id, CURIE or literal', o);
+  return [s, pred, o];
+}
+
+function diff(v: unknown, p: string): Diff {
+  const o = record(v, p);
+  return { removed: list(o['removed'], `${p}.removed`, triple), added: list(o['added'], `${p}.added`, triple) };
+}
+
 export function parseValidation(v: unknown): Validation {
   const p = 'validation.json';
   const o = record(v, p);
@@ -511,6 +537,7 @@ export function parseValidation(v: unknown): Validation {
           const r = record(y, yp);
           return { rule: str(r, 'rule', yp), severity: severity(r, 'severity', yp), focus: str(r, 'focus', yp), message: str(r, 'message', yp) };
         }),
+        diff: diff(d['diff'], `${xp}.diff`),
       };
     }),
   };

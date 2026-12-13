@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react';
 import type { PropertyKind, PropertyValue, Stream } from '../contract';
 import {
   compare,
@@ -9,6 +10,7 @@ import {
   sampleOf,
   shortDate,
   signed,
+  titleOf,
   UNIT_SYMBOL,
   usedComposition,
   type Comparison,
@@ -22,18 +24,41 @@ import { IssueCallouts } from './IssueCallouts';
 
 const SHOWN: PropertyKind[] = ['sulfur_content', 'yield'];
 
-/** Where a value came from, in a few words: the method and date, or the run and the composition it read. */
-function sourceOf(ix: Index, v: PropertyValue): string {
+/** Where a value came from, in a few words: the method, its status and the date, or the run and the composition it read. */
+function sourceOf(ix: Index, v: PropertyValue): ReactNode[] {
+  const missing = (what: string) => <span className="missing">未记录{what}</span>;
   switch (v.origin) {
-    case 'measured':
-      return [labelOf(ix, v.procedure), v.date && shortDate(v.date)].filter(Boolean).join(' · ');
+    case 'measured': {
+      const edition = editionOf(ix, v);
+      return [
+        v.procedure !== undefined ? labelOf(ix, v.procedure) : missing('方法'),
+        edition && edition.status !== 'current' ? <span className="stale">{EDITION_STATUS[edition.status]}</span> : null,
+        v.date ? shortDate(v.date) : null,
+      ];
+    }
     case 'calculated': {
       const comp = usedComposition(ix, v.run);
-      return [labelOf(ix, v.run), comp ? labelOf(ix, comp.id) : undefined].filter(Boolean).join(' · ');
+      return [v.run !== undefined ? labelOf(ix, v.run) : missing('运行'), comp ? labelOf(ix, comp.id) : null];
     }
     default:
-      return labelOf(ix, v.procedure);
+      return [v.procedure !== undefined ? labelOf(ix, v.procedure) : missing('数据源')];
   }
+}
+
+function Source({ v }: { v: PropertyValue }) {
+  const { ix } = useApp();
+  const parts = sourceOf(ix, v).filter((x) => x !== null);
+  const procedure = v.origin !== 'calculated' ? v.procedure : undefined;
+  return (
+    <span title={procedure !== undefined ? titleOf(ix, procedure) : undefined}>
+      {parts.map((x, i) => (
+        <Fragment key={i}>
+          {i > 0 ? ' · ' : null}
+          {x}
+        </Fragment>
+      ))}
+    </span>
+  );
 }
 
 /** The one over-tolerance deviation that may carry the accent: the largest relative to its tolerance. */
@@ -49,7 +74,7 @@ function accentDeviation(blocks: Comparison[]): string | undefined {
 }
 
 function ReadingCard({ reading, marked }: { reading: Reading; marked: boolean }) {
-  const { ix, dispatch, issues } = useApp();
+  const { dispatch, issues } = useApp();
   const v = reading.value;
   const sev = worst(issues.byObject.get(v.id));
   return (
@@ -60,8 +85,8 @@ function ReadingCard({ reading, marked }: { reading: Reading; marked: boolean })
         {sev ? <SeverityMark severity={sev} /> : null}
       </span>
       <span className="big num">{formatValue(v)}</span>
-      <button type="button" className="link src" onClick={() => dispatch({ type: 'trace', id: v.id })} title="查看出处">
-        {sourceOf(ix, v)}
+      <button type="button" className="link src" onClick={() => dispatch({ type: 'trace', id: v.id })}>
+        <Source v={v} />
         <span aria-hidden="true"> ›</span>
       </button>
     </div>
@@ -69,22 +94,20 @@ function ReadingCard({ reading, marked }: { reading: Reading; marked: boolean })
 }
 
 function HistoryRow({ reading, marked }: { reading: Reading; marked: boolean }) {
-  const { ix, dispatch, issues } = useApp();
+  const { dispatch, issues } = useApp();
   const v = reading.value;
-  const edition = editionOf(ix, v);
   const sev = worst(issues.byObject.get(v.id));
   return (
     <li>
-      <button type="button" className={marked ? 'mark-ring' : undefined} onClick={() => dispatch({ type: 'trace', id: v.id })} title="查看出处">
+      <button type="button" className={marked ? 'mark-ring' : undefined} onClick={() => dispatch({ type: 'trace', id: v.id })}>
         <OriginMark origin={v.origin} />
         <span className="what">
-          {sourceOf(ix, v)}
-          {edition && edition.status !== 'current' ? <span className="muted"> · {EDITION_STATUS[edition.status]}</span> : null}
+          <Source v={v} />
         </span>
         {sev ? <SeverityMark severity={sev} /> : null}
         <span className="num">{formatValue(v)}</span>
-        <span className="num dev" title={reading.over ? '超出容差' : undefined}>
-          {reading.deviation !== undefined ? `${signed(reading.deviation)}${reading.over ? ' 超差' : ''}` : ''}
+        <span className={`num dev${reading.over ? ' over' : ''}`} title={reading.over ? '超出容差' : undefined}>
+          {reading.deviation !== undefined ? signed(reading.deviation) : ''}
         </span>
       </button>
     </li>
@@ -102,7 +125,7 @@ function PropertyBlock({ block, accentId }: { block: Comparison; accentId: strin
         <h3>{PROPERTY_LABEL[block.property]}</h3>
         {block.tolerance !== undefined ? (
           <span className="muted num" title="计算值与实测值之差的容许范围">
-            容差 ±{block.tolerance} {unit}
+            容差 ±{block.tolerance}&nbsp;{unit}
           </span>
         ) : null}
       </header>
@@ -113,9 +136,13 @@ function PropertyBlock({ block, accentId }: { block: Comparison; accentId: strin
       {calc?.deviation !== undefined ? (
         <p className="deviation">
           <span className={calc.value.id === accentId ? 'accent' : undefined}>
-            偏差 <span className="num">{signed(calc.deviation)} {unit}</span>
+            偏差 <span className="num">{signed(calc.deviation)}&nbsp;{unit}</span>
           </span>
-          <span className="muted">{calc.over ? '超出容差' : '在容差内'}</span>
+          <span className={calc.over ? 'over' : 'muted'}>{calc.over ? '超出容差' : '在容差内'}</span>
+        </p>
+      ) : calc?.unitMismatch ? (
+        <p className="deviation">
+          <span className="missing">单位不一致，无法比较</span>
         </p>
       ) : null}
       <IssueCallouts ids={ids} />

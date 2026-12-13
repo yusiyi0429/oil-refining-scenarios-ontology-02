@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { labelOf } from '../data';
 import { useApp } from '../state';
 import { CloseButton, SEVERITY_LABEL, SeverityMark } from '../ui';
+import { IssueDetail } from './IssueCallouts';
 
 export function IssuesPanel({ onPicked }: { onPicked: () => void }) {
   const { ix, validation, state, dispatch, issues } = useApp();
@@ -46,7 +47,7 @@ export function IssuesPanel({ onPicked }: { onPicked: () => void }) {
                     </span>
                   ) : null}
                 </span>
-                <span className="msg">{i.message}</span>
+                <IssueDetail issue={i} />
                 <span className="where">
                   {i.object ? labelOf(ix, i.object) : <code title="场景数据里没有这个对象">{i.result.focus}</code>}
                   <code className="rule-id">{i.result.rule}</code>

@@ -1,7 +1,8 @@
 import cytoscape from 'cytoscape';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import type { Origin, Stream } from '../contract';
+import type { LineageEdge, Origin, Stream } from '../contract';
 import {
+  clip,
   compare,
   EDITION_STATUS,
   fmt,
@@ -10,6 +11,7 @@ import {
   lineageFrom,
   PROPERTY_LABEL,
   shortDate,
+  titleOf,
   type Index,
 } from '../data';
 import { placeOf, useApp } from '../state';
@@ -41,11 +43,11 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
     case 'stream':
       return { label: `${e.stream.label}\n物流`, activity: false };
     case 'edition':
-      return { label: `${e.edition.label}\n${EDITION_STATUS[e.edition.status]}`, activity: false };
+      return { label: `${labelOf(ix, id)}\n${EDITION_STATUS[e.edition.status]}`, activity: false };
     case 'sample':
       return { label: `${labelOf(ix, id)}\n${e.sample.lab}`, activity: false };
     case 'source':
-      return { label: `${e.source.label}\n数据源`, activity: false };
+      return { label: `${labelOf(ix, id)}\n数据源`, activity: false };
     case undefined:
       return { label: id, activity: false };
     default:
@@ -53,33 +55,77 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
   }
 }
 
-const NODE_W = 124;
+const NODE_W = 136;
+const GAP_X = 16;
+const ROW_H = 84;
+const FONT = 13.5;
+/** the graph never zooms its labels below this; a chain too wide for the panel scrolls sideways instead */
+const MIN_LABEL_PX = 12;
 
-/** Node height for a label: two lines fit 40 px; a line too wide for the node wraps. */
+/** Text width inside a node; an origin marker takes the left edge. */
+const textWidth = (marked: boolean) => NODE_W - 16 - (marked ? 14 : 0);
+
+/** Node height for a label: each line is one row of text, and a line too wide for the node wraps. */
 function nodeHeight(label: string, marked: boolean): number {
-  const room = NODE_W - 12 - (marked ? 16 : 0);
+  const room = textWidth(marked);
   const lines = label.split('\n').reduce((n, line) => {
-    const width = [...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e80 ? 11 : 6.5), 0);
+    const width = [...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e80 ? FONT : FONT * 0.6), 0);
     return n + Math.max(1, Math.ceil(width / room));
   }, 0);
-  return 12 + lines * 15;
+  return 14 + lines * Math.round(FONT * 1.35);
 }
 
-/** BFS depth of the chain below the root and its widest level. */
-function shape(edges: { from: string; to: string }[], root: string): { levels: number; breadth: number } {
+/**
+ * Layered layout: a node's row is its BFS depth below the root; within a row, nodes sit at the mean
+ * position of their neighbours in the rows above and below (a few sweeps), which untangles most crossings.
+ */
+function layered(nodes: string[], edges: LineageEdge[], root: string): { position: Map<string, { x: number; y: number }>; depth: Map<string, number>; rows: number; breadth: number } {
   const depth = new Map([[root, 0]]);
-  const queue = [root];
-  for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
-    for (const e of edges) {
-      if (e.from === id && !depth.has(e.to)) {
-        depth.set(e.to, (depth.get(id) ?? 0) + 1);
-        queue.push(e.to);
+  const rows: string[][] = [[root]];
+  for (let i = 0; i < rows.length; i++) {
+    for (const id of rows[i] ?? []) {
+      for (const e of edges) {
+        if (e.from !== id || depth.has(e.to)) continue;
+        depth.set(e.to, i + 1);
+        (rows[i + 1] ??= []).push(e.to);
       }
     }
   }
-  const counts = new Map<number, number>();
-  for (const d of depth.values()) counts.set(d, (counts.get(d) ?? 0) + 1);
-  return { levels: counts.size, breadth: Math.max(1, ...counts.values()) };
+  for (const id of nodes) if (!depth.has(id)) (rows[rows.length] ??= []).push(id);
+  const at = (id: string) => {
+    const row = rows[depth.get(id) ?? 0] ?? [];
+    return row.indexOf(id) - (row.length - 1) / 2;
+  };
+  const neighbours = (id: string, step: 1 | -1) =>
+    edges.flatMap((e) => {
+      const other = e.from === id ? e.to : e.to === id ? e.from : undefined;
+      return other !== undefined && depth.get(other) === (depth.get(id) ?? 0) + step ? [at(other)] : [];
+    });
+  const sweep = (row: string[], step: 1 | -1) => {
+    const key = new Map(row.map((id) => {
+      const xs = neighbours(id, step);
+      return [id, xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : at(id)] as const;
+    }));
+    row.sort((a, b) => (key.get(a) ?? 0) - (key.get(b) ?? 0));
+  };
+  for (let pass = 0; pass < 4; pass++) {
+    for (let i = 1; i < rows.length; i++) sweep(rows[i] ?? [], -1);
+    for (let i = rows.length - 2; i >= 0; i--) sweep(rows[i] ?? [], 1);
+  }
+  const position = new Map<string, { x: number; y: number }>();
+  rows.forEach((row, i) => row.forEach((id) => position.set(id, { x: at(id) * (NODE_W + GAP_X), y: i * ROW_H })));
+  return { position, depth, rows: rows.length, breadth: Math.max(...rows.map((r) => r.length)) };
+}
+
+/** Rows spread sideways into the room the panel has (up to 1.8×), then the whole chain is fitted, never above 1:1. */
+function arrange(core: cytoscape.Core, layout: ReturnType<typeof layered>): void {
+  const room = core.width() - 32;
+  const spread = Math.min(1.8, Math.max(1, room / (layout.breadth * (NODE_W + GAP_X))));
+  core.nodes().positions((n) => {
+    const p = layout.position.get(n.id()) ?? { x: 0, y: 0 };
+    return { x: p.x * spread, y: p.y };
+  });
+  core.fit(undefined, 16);
 }
 
 function markerUri(origin: Origin, color: string): string {
@@ -101,11 +147,11 @@ function styleFor(theme: Theme): cytoscape.StylesheetJson {
         'border-color': theme.line,
         label: 'data(label)',
         'text-wrap': 'wrap',
-        'text-max-width': `${NODE_W - 12}px`,
+        'text-max-width': 'data(tw)',
         'text-valign': 'center',
         'text-halign': 'center',
         'font-family': theme.text,
-        'font-size': 11,
+        'font-size': FONT,
         'line-height': 1.35,
         color: theme.ink,
       },
@@ -121,7 +167,7 @@ function styleFor(theme: Theme): cytoscape.StylesheetJson {
         'background-position-y': '50%',
         'background-fit': 'none',
         'background-clip': 'none',
-        'text-margin-x': 6,
+        'text-margin-x': 7,
       },
     },
     { selector: 'node.root', style: { 'border-width': 2, 'border-color': theme.ink } },
@@ -136,13 +182,15 @@ function styleFor(theme: Theme): cytoscape.StylesheetJson {
         'arrow-scale': 0.7,
         'curve-style': 'straight',
         'font-family': theme.text,
-        'font-size': 10,
+        'font-size': 12,
         color: theme.muted,
         'text-background-color': theme.surface100,
         'text-background-opacity': 1,
         'text-background-padding': '2px',
       },
     },
+    // a cycle closing back up the chain (the correction run read a measurement made downstream)
+    { selector: 'edge.back', style: { 'line-style': 'dashed', 'line-dash-pattern': [3, 3], 'curve-style': 'unbundled-bezier', 'control-point-distances': [48], 'control-point-weights': [0.5] } },
     { selector: 'edge.hover', style: { label: 'data(label)', 'line-color': theme.muted, width: 1.5 } },
   ];
 }
@@ -153,6 +201,9 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
   const box = useRef<HTMLDivElement>(null);
   const cy = useRef<cytoscape.Core | null>(null);
   const chain = useMemo(() => lineageFrom(ix, root), [ix, root]);
+  const layout = useMemo(() => layered(chain.nodes, chain.edges, root), [chain, root]);
+  const placed = useRef(layout);
+  placed.current = layout;
   const pick = useRef(onPick);
   pick.current = onPick;
 
@@ -175,7 +226,7 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
     core.on('mouseout', 'edge', (evt) => evt.target.removeClass('hover'));
     const ro = new ResizeObserver(() => {
       core.resize();
-      core.fit(undefined, 12);
+      arrange(core, placed.current);
     });
     ro.observe(box.current);
     cy.current = core;
@@ -196,27 +247,24 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
         const d = describe(ix, id);
         return {
           group: 'nodes' as const,
-          data: { id, label: d.label, h: nodeHeight(d.label, d.origin !== undefined), ...(d.origin ? { marker: markerUri(d.origin, theme.ink) } : {}) },
+          data: {
+            id,
+            label: d.label,
+            h: nodeHeight(d.label, d.origin !== undefined),
+            tw: `${textWidth(d.origin !== undefined)}px`,
+            ...(d.origin ? { marker: markerUri(d.origin, theme.ink) } : {}),
+          },
           classes: [d.activity ? 'activity' : '', id === root ? 'root' : ''].filter(Boolean).join(' '),
         };
       }),
-      ...chain.edges.map((e, i) => ({ group: 'edges' as const, data: { id: `e${i}`, source: e.from, target: e.to, label: PREDICATE_LABEL[e.predicate] ?? e.predicate } })),
+      ...chain.edges.map((e, i) => ({
+        group: 'edges' as const,
+        data: { id: `e${i}`, source: e.from, target: e.to, label: PREDICATE_LABEL[e.predicate] ?? e.predicate },
+        classes: (layout.depth.get(e.to) ?? 0) <= (layout.depth.get(e.from) ?? 0) ? 'back' : '',
+      })),
     ]);
-    const { levels, breadth } = shape(chain.edges, root);
-    core
-      .layout({
-        name: 'breadthfirst',
-        directed: true,
-        roots: [root],
-        direction: 'downward',
-        boundingBox: { x1: 0, y1: 0, w: (breadth + 0.5) * (NODE_W + 14), h: levels * 78 },
-        spacingFactor: 1,
-        avoidOverlap: false,
-        animate: false,
-      } as cytoscape.LayoutOptions)
-      .run();
-    core.fit(undefined, 12);
-  }, [ix, chain, root, theme]);
+    arrange(core, layout);
+  }, [ix, chain, layout, root, theme]);
 
   useEffect(() => {
     const core = cy.current;
@@ -225,26 +273,28 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
     if (picked && picked !== root) core.getElementById(picked).addClass('picked');
   }, [picked, root, chain, theme]);
 
-  const levels = shape(chain.edges, root).levels;
   return (
-    <div
-      className="prov-graph"
-      ref={box}
-      style={{ height: Math.min(560, Math.max(240, levels * 74 + 24)) }}
-      role="img"
-      aria-label={`出处：${chain.nodes.map((n) => labelOf(ix, n)).join('，')}`}
-    />
+    <div className="prov-scroll">
+      <div
+        className="prov-graph"
+        ref={box}
+        style={{ height: layout.rows * ROW_H + 24, minWidth: (layout.breadth * (NODE_W + GAP_X) * MIN_LABEL_PX) / FONT + 32 }}
+        role="img"
+        aria-label={`出处：${chain.nodes.map((n) => labelOf(ix, n)).join('，')}`}
+      />
+    </div>
   );
 }
 
 function facts(ix: Index, id: string): [string, ReactNode][] {
+  const missing = <span className="missing">未记录</span>;
   const e = ix.entities.get(id);
   switch (e?.kind) {
     case 'value': {
       const v = e.value;
       const out: [string, ReactNode][] = [['值', <span className="num">{formatValue(v)}</span>], ['来源', ORIGIN_LABEL[v.origin]]];
-      if (v.origin === 'calculated') out.push(['运行', labelOf(ix, v.run)]);
-      else out.push([v.origin === 'measured' ? '方法' : '数据源', labelOf(ix, v.procedure)]);
+      if (v.origin === 'calculated') out.push(['运行', v.run !== undefined ? labelOf(ix, v.run) : missing]);
+      else out.push([v.origin === 'measured' ? '方法' : '数据源', v.procedure !== undefined ? labelOf(ix, v.procedure) : missing]);
       if (v.origin === 'measured') {
         if (v.lab) out.push(['实验室', v.lab]);
         if (v.date) out.push(['日期', <span className="num">{v.date}</span>]);
@@ -267,7 +317,7 @@ function facts(ix: Index, id: string): [string, ReactNode][] {
       return [
         ['状态', EDITION_STATUS[e.edition.status]],
         ...(e.edition.supersedes ? ([['代替', labelOf(ix, e.edition.supersedes)]] as [string, ReactNode][]) : []),
-        ['查证', e.edition.source],
+        ['查证', <span title={e.edition.source}>{clip(e.edition.source)}</span>],
       ];
     case 'sample':
       return [
@@ -277,11 +327,11 @@ function facts(ix: Index, id: string): [string, ReactNode][] {
         ['收样', <span className="num">{shortDate(e.sample.received_on)}</span>],
       ];
     case 'cut_scheme':
-      return [['切割点', e.scheme.cuts.map((c) => `${c.cut_start ?? ''}–${c.cut_end ?? ''}`).join(' / ') + ' °C']];
+      return [['切割点', <span className="num">{e.scheme.cuts.map((c) => `${c.cut_start ?? ''}–${c.cut_end ?? ''}`).join(' / ')}&nbsp;°C</span>]];
     case 'rule':
       return [['转化率', `${Math.round(e.rule.conversion * 100)}%`], ['耗氢', `${e.rule.h2_nu} H₂`]];
     case 'stream':
-      return [['质量', <span className="num">{fmt(e.stream.basis_mass_kg)} kg</span>]];
+      return [['质量', <span className="num">{fmt(e.stream.basis_mass_kg)}&nbsp;kg</span>]];
     default:
       return [];
   }
@@ -294,24 +344,25 @@ function NodeFacts({ id }: { id: string }) {
   return (
     <section className="node-facts">
       <header>
-        <h3>{labelOf(ix, id)}</h3>
+        <h3 title={titleOf(ix, id)}>{labelOf(ix, id)}</h3>
         {place && place.target.kind !== 'none' ? (
           <button type="button" className="link" onClick={() => dispatch({ type: 'open', id })}>
             转到{labelOf(ix, place.target.id)}
           </button>
         ) : null}
       </header>
-      {rows.length > 0 ? (
-        <dl className="kv">
-          {rows.map(([k, v]) => (
-            <div key={k} className="kv-row">
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
-      <IdRow id={id} />
+      <dl className="kv">
+        {rows.map(([k, v]) => (
+          <div key={k} className="kv-row">
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+        <dt>标识</dt>
+        <dd>
+          <IdRow id={id} />
+        </dd>
+      </dl>
     </section>
   );
 }
