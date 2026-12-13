@@ -1,0 +1,108 @@
+{
+ "curie_map": {
+  "rfd": "https://example.org/refinery-demo/",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "semapv": "https://w3id.org/semapv/vocab/",
+  "emmo": "https://w3id.org/emmo#",
+  "chameo": "https://w3id.org/emmo/domain/characterisation-methodology/chameo#",
+  "ontocape_cps": "file:/C:/OntoCAPE/OntoCAPE/chemical_process_system/chemical_process_system.owl#",
+  "CHEBI": "http://purl.obolibrary.org/obo/CHEBI_"
+ },
+ "mappings": [
+  {
+   "subject_id": "rfd:Species",
+   "subject_label": "组分",
+   "predicate_id": "skos:broadMatch",
+   "object_id": "emmo:EMMO_df96cbb6_b5ee_4222_8eab_b3675df24bea",
+   "object_label": "ChemicalSubstance",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://raw.githubusercontent.com/emmo-repo/EMMO/1.0.1/disciplines/chemistry.ttl",
+   "object_source_version": "EMMO 1.0.1 (6b6e908)",
+   "mapping_date": "2026-12-14",
+   "comment": "核于 disciplines/chemistry.ttl 第 373 行：owl:Class，skos:prefLabel \"ChemicalSubstance\"@en。同名候选 Substance（EMMO_bc37743c…）定义为费米子构成的物体，过宽，不用"
+  },
+  {
+   "subject_id": "rfd:ObservableProperty",
+   "subject_label": "可观测性质",
+   "predicate_id": "skos:broadMatch",
+   "object_id": "emmo:EMMO_b7bcff25_ffc3_474e_9ab5_01b1664bd4ba",
+   "object_label": "Property",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://raw.githubusercontent.com/emmo-repo/EMMO/1.0.1/perspectives/semiotics.ttl",
+   "object_source_version": "EMMO 1.0.1 (6b6e908)",
+   "mapping_date": "2026-12-14",
+   "comment": "核于 perspectives/semiotics.ttl 第 990–995 行，skos:prefLabel \"Property\"@en。EMMO 的 Property 是约定符号（Coded 的子类），比可观测性质宽，由 closeMatch 改为 broadMatch"
+  },
+  {
+   "subject_id": "rfd:CalculationRun",
+   "subject_label": "计算运行",
+   "predicate_id": "skos:broadMatch",
+   "object_id": "emmo:EMMO_43e9a05d_98af_41b4_92f6_00f79a09bfce",
+   "object_label": "Process",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://raw.githubusercontent.com/emmo-repo/EMMO/1.0.1/perspectives/persistence.ttl",
+   "object_source_version": "EMMO 1.0.1 (6b6e908)",
+   "mapping_date": "2026-12-14",
+   "comment": "核于 perspectives/persistence.ttl 第 526–532 行，skos:prefLabel \"Process\"@en"
+  },
+  {
+   "subject_id": "rfd:CrudeSample",
+   "subject_label": "原油样品",
+   "predicate_id": "skos:closeMatch",
+   "object_id": "chameo:Sample",
+   "object_label": "Sample",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://raw.githubusercontent.com/emmo-repo/domain-characterisation-methodology/1.0.1/chameo.ttl",
+   "object_source_version": "CHAMEO 1.0.1 (e26a59e)",
+   "mapping_date": "2026-12-14",
+   "comment": "核于 chameo.ttl 第 2406–2411 行，skos:prefLabel \"Sample\"@en，altLabel \"Specimen\""
+  },
+  {
+   "subject_id": "rfd:MethodEdition",
+   "subject_label": "方法版本",
+   "predicate_id": "skos:relatedMatch",
+   "object_id": "chameo:CharacterisationProtocol",
+   "object_label": "CharacterisationProtocol",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://raw.githubusercontent.com/emmo-repo/domain-characterisation-methodology/1.0.1/chameo.ttl",
+   "object_source_version": "CHAMEO 1.0.1 (e26a59e)",
+   "mapping_date": "2026-12-14",
+   "comment": "核于 chameo.ttl 第 1052–1057 行，skos:prefLabel \"CharacterisationProtocol\"@en，是 CharacterisationProcedure 的子类。CHAMEO 的流程是过程，方法版本是规定流程的标准文本，所以只用 relatedMatch。CHAMEO 1.0.0–1.0.3 里没有 CharacterisationMethod 这个类"
+  },
+  {
+   "subject_id": "rfd:Stream",
+   "subject_label": "物流",
+   "predicate_id": "skos:closeMatch",
+   "object_id": "TODO-verify:OntoCAPE MaterialStream",
+   "object_label": "MaterialStream",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://www.avt.rwth-aachen.de/OntoCAPE/",
+   "object_source_version": "OntoCAPE 2.0",
+   "comment": "官方发布包（OntoCAPE_domain+ontology.zip）里 MaterialStream 只以 behavior.owl#MaterialStream 被引用（chemical_process_system.owl 第 49 行等），没有任何文件声明这个类，所以不填 IRI"
+  },
+  {
+   "subject_id": "rfd:ProcessUnit",
+   "subject_label": "装置",
+   "predicate_id": "skos:closeMatch",
+   "object_id": "ontocape_cps:ProcessUnit",
+   "object_label": "ProcessUnit",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://www.avt.rwth-aachen.de/OntoCAPE/",
+   "object_source_version": "OntoCAPE 2.0",
+   "mapping_date": "2026-12-14",
+   "comment": "核于官方发布包 OntoCAPE_domain+ontology.zip（sha256 6e0a1f8e…）里 chemical_process_system.owl 第 100 行：owl:Class rdf:ID=\"ProcessUnit\"，没有 rdfs:label，标签取类名"
+  },
+  {
+   "subject_id": "rfd:DefinedMolecule",
+   "subject_label": "显式分子",
+   "predicate_id": "skos:broadMatch",
+   "object_id": "CHEBI:23367",
+   "object_label": "molecular entity",
+   "mapping_justification": "semapv:ManualMappingCuration",
+   "object_source": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_23367",
+   "object_source_version": "ChEBI release 258",
+   "mapping_date": "2026-12-14",
+   "comment": "OLS 与 ChEBI 公共 API（ebi.ac.uk/chebi）名称一致：molecular entity，未废弃"
+  }
+ ]
+}

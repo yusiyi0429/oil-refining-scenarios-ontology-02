@@ -2,7 +2,7 @@
  "meta": {
   "synthetic": true,
   "seed": 20261213,
-  "code_version": "287145b",
+  "code_version": "d0d66d7",
   "generated_at": "2026-12-02T12:00:00+08:00",
   "namespace": "https://example.org/refinery-demo/",
   "disclaimers": [
@@ -1169,6 +1169,7 @@
    "stream": "atm_residue",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 39.55861382,
    "generated_by": "run-cut-v1",
    "entries": [
     {
@@ -1290,6 +1291,7 @@
    "stream": "atm_residue",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 39.90592921,
    "was_revision_of": "comp-atm_residue-v1",
    "generated_by": "run-cut-v2",
    "entries": [
@@ -1412,6 +1414,7 @@
    "stream": "crude",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 100.0,
    "entries": [
     {
      "species": "benzothiophene",
@@ -1640,6 +1643,7 @@
    "stream": "crude",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 100.0,
    "was_revision_of": "comp-crude-v1",
    "generated_by": "run-correct-v2",
    "entries": [
@@ -1870,6 +1874,7 @@
    "stream": "diesel",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 44.91816238,
    "generated_by": "run-cut-v1",
    "entries": [
     {
@@ -1955,6 +1960,7 @@
    "stream": "diesel",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 44.43455671,
    "was_revision_of": "comp-diesel-v1",
    "generated_by": "run-cut-v2",
    "entries": [
@@ -2041,6 +2047,7 @@
    "stream": "h2s",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 0.8239656741,
    "generated_by": "run-hds-v1",
    "entries": [
     {
@@ -2054,6 +2061,7 @@
    "stream": "h2s",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 0.6923730188,
    "was_revision_of": "comp-h2s-v1",
    "generated_by": "run-hds-v2",
    "entries": [
@@ -2068,6 +2076,7 @@
    "stream": "hydrogen",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 0.1396684175,
    "generated_by": "run-hds-v1",
    "entries": [
     {
@@ -2081,6 +2090,7 @@
    "stream": "hydrogen",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 0.1173624665,
    "was_revision_of": "comp-hydrogen-v1",
    "generated_by": "run-hds-v2",
    "entries": [
@@ -2095,6 +2105,7 @@
    "stream": "naphtha",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 15.5232238,
    "generated_by": "run-cut-v1",
    "entries": [
     {
@@ -2136,6 +2147,7 @@
    "stream": "naphtha",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 15.65951408,
    "was_revision_of": "comp-naphtha-v1",
    "generated_by": "run-cut-v2",
    "entries": [
@@ -2178,6 +2190,7 @@
    "stream": "treated_diesel",
    "version": 1,
    "is_current": false,
+   "basis_mass_kg": 44.23386513,
    "generated_by": "run-hds-v1",
    "entries": [
     {
@@ -2287,6 +2300,7 @@
    "stream": "treated_diesel",
    "version": 2,
    "is_current": true,
+   "basis_mass_kg": 43.85954616,
    "was_revision_of": "comp-treated_diesel-v1",
    "generated_by": "run-hds-v2",
    "entries": [
@@ -3452,7 +3466,7 @@
    ],
    "started_at": "2026-12-02T10:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "287145b"
+   "code_version": "d0d66d7"
   },
   {
    "id": "run-cut-v1",
@@ -3474,7 +3488,7 @@
    ],
    "started_at": "2026-12-01T09:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "287145b"
+   "code_version": "d0d66d7"
   },
   {
    "id": "run-cut-v2",
@@ -3496,7 +3510,7 @@
    ],
    "started_at": "2026-12-02T10:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "287145b"
+   "code_version": "d0d66d7"
   },
   {
    "id": "run-hds-v1",
@@ -3523,7 +3537,7 @@
    ],
    "started_at": "2026-12-01T09:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "287145b"
+   "code_version": "d0d66d7"
   },
   {
    "id": "run-hds-v2",
@@ -3550,7 +3564,7 @@
    ],
    "started_at": "2026-12-02T10:10:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "287145b"
+   "code_version": "d0d66d7"
   }
  ],
  "units": [

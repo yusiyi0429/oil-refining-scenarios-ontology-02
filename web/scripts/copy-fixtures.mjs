@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const target = join(root, 'public', 'data');
-const files = ['scenario.json', 'validation.json', 'queries.json', 'store.trig'];
+const files = ['scenario.json', 'validation.json', 'queries.json', 'store.trig', 'mappings.json'];
 
 mkdirSync(target, { recursive: true });
 const present = readdirSync(target).filter((f) => !f.startsWith('.'));

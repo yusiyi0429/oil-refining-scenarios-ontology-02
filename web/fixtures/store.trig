@@ -162,7 +162,7 @@
   rfd:Composition
       a owl:Class ;
       rdfs:label "Composition" ;
-      rdfs:subClassOf [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty prov:wasGeneratedBy ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty prov:wasRevisionOf ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:is_current ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:of_stream ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:version ] , rfd:Thing ;
+      rdfs:subClassOf [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty prov:wasGeneratedBy ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty prov:wasRevisionOf ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:basis_mass_kg ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:is_current ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:of_stream ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:version ] , rfd:Thing ;
       skos:definition "某物流某一版的组成；按版本存，不覆盖" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
@@ -623,7 +623,7 @@
       rdfs:comment "某物流某一版的组成；按版本存，不覆盖" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:CalculationRun ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path prov:wasGeneratedBy ] , [ sh:class rfd:Composition ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path prov:wasRevisionOf ] , [ sh:class rfd:CompositionEntry ; sh:nodeKind sh:IRI ; sh:order 5 ; sh:path rfd:entry ] , [ sh:class rfd:Stream ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:of_stream ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:is_current ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 7 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:CalculationRun ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 5 ; sh:path prov:wasGeneratedBy ] , [ sh:class rfd:Composition ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path prov:wasRevisionOf ] , [ sh:class rfd:CompositionEntry ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:entry ] , [ sh:class rfd:Stream ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:of_stream ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:is_current ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rfd:basis_mass_kg ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:id ] ;
       sh:targetClass rfd:Composition .
 
   rfd:CompositionEntry
@@ -1005,73 +1005,73 @@ WHERE {
 <https://example.org/refinery-demo/graph/mappings> {
   rfd:mapping-1
       a sssom:Mapping ;
-      rdfs:comment "EMMO 顶层：物质"@zh ;
+      rdfs:comment "核于 disciplines/chemistry.ttl 第 373 行：owl:Class，skos:prefLabel \"ChemicalSubstance\"@en。同名候选 Substance（EMMO_bc37743c…）定义为费米子构成的物体，过宽，不用"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:EMMO 1.0.1 物质类（按 prefLabel 查 IRI）" ;
-      sssom:object_label "Substance (EMMO, 待核对)" ;
+      sssom:object_id <https://w3id.org/emmo#EMMO_df96cbb6_b5ee_4222_8eab_b3675df24bea> ;
+      sssom:object_label "ChemicalSubstance" ;
       sssom:predicate_id skos:broadMatch ;
       sssom:subject_id rfd:Species .
 
   rfd:mapping-2
       a sssom:Mapping ;
-      rdfs:comment "EMMO 顶层：性质"@zh ;
+      rdfs:comment "核于 perspectives/semiotics.ttl 第 990–995 行，skos:prefLabel \"Property\"@en。EMMO 的 Property 是约定符号（Coded 的子类），比可观测性质宽，由 closeMatch 改为 broadMatch"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:EMMO 1.0.1 性质类（按 prefLabel 查 IRI）" ;
-      sssom:object_label "Property (EMMO, 待核对)" ;
-      sssom:predicate_id skos:closeMatch ;
+      sssom:object_id <https://w3id.org/emmo#EMMO_b7bcff25_ffc3_474e_9ab5_01b1664bd4ba> ;
+      sssom:object_label "Property" ;
+      sssom:predicate_id skos:broadMatch ;
       sssom:subject_id rfd:ObservableProperty .
 
   rfd:mapping-3
       a sssom:Mapping ;
-      rdfs:comment "EMMO 顶层：过程"@zh ;
+      rdfs:comment "核于 perspectives/persistence.ttl 第 526–532 行，skos:prefLabel \"Process\"@en"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:EMMO 1.0.1 过程类（按 prefLabel 查 IRI）" ;
-      sssom:object_label "Process (EMMO, 待核对)" ;
+      sssom:object_id <https://w3id.org/emmo#EMMO_43e9a05d_98af_41b4_92f6_00f79a09bfce> ;
+      sssom:object_label "Process" ;
       sssom:predicate_id skos:broadMatch ;
       sssom:subject_id rfd:CalculationRun .
 
   rfd:mapping-4
       a sssom:Mapping ;
-      rdfs:comment "CHAMEO：样品"@zh ;
+      rdfs:comment "核于 chameo.ttl 第 2406–2411 行，skos:prefLabel \"Sample\"@en，altLabel \"Specimen\""@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:CHAMEO 样品类" ;
-      sssom:object_label "Sample (CHAMEO, 待核对)" ;
+      sssom:object_id <https://w3id.org/emmo/domain/characterisation-methodology/chameo#Sample> ;
+      sssom:object_label "Sample" ;
       sssom:predicate_id skos:closeMatch ;
       sssom:subject_id rfd:CrudeSample .
 
   rfd:mapping-5
       a sssom:Mapping ;
-      rdfs:comment "CHAMEO：表征流程"@zh ;
+      rdfs:comment "核于 chameo.ttl 第 1052–1057 行，skos:prefLabel \"CharacterisationProtocol\"@en，是 CharacterisationProcedure 的子类。CHAMEO 的流程是过程，方法版本是规定流程的标准文本，所以只用 relatedMatch。CHAMEO 1.0.0–1.0.3 里没有 CharacterisationMethod 这个类"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:CHAMEO 表征流程类" ;
-      sssom:object_label "characterisation procedure (CHAMEO, 待核对)" ;
-      sssom:predicate_id skos:broadMatch ;
+      sssom:object_id <https://w3id.org/emmo/domain/characterisation-methodology/chameo#CharacterisationProtocol> ;
+      sssom:object_label "CharacterisationProtocol" ;
+      sssom:predicate_id skos:relatedMatch ;
       sssom:subject_id rfd:MethodEdition .
 
   rfd:mapping-6
       a sssom:Mapping ;
-      rdfs:comment "OntoCAPE：物流"@zh ;
+      rdfs:comment "官方发布包（OntoCAPE_domain+ontology.zip）里 MaterialStream 只以 behavior.owl#MaterialStream 被引用（chemical_process_system.owl 第 49 行等），没有任何文件声明这个类，所以不填 IRI"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:OntoCAPE 物流类（类名动手前在源文件里核对）" ;
-      sssom:object_label "material stream (OntoCAPE, 待核对)" ;
+      sssom:object_id "TODO-verify:OntoCAPE MaterialStream" ;
+      sssom:object_label "MaterialStream" ;
       sssom:predicate_id skos:closeMatch ;
       sssom:subject_id rfd:Stream .
 
   rfd:mapping-7
       a sssom:Mapping ;
-      rdfs:comment "OntoCAPE：装置"@zh ;
+      rdfs:comment "核于官方发布包 OntoCAPE_domain+ontology.zip（sha256 6e0a1f8e…）里 chemical_process_system.owl 第 100 行：owl:Class rdf:ID=\"ProcessUnit\"，没有 rdfs:label，标签取类名"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:OntoCAPE 装置类（类名动手前在源文件里核对）" ;
-      sssom:object_label "process unit (OntoCAPE, 待核对)" ;
+      sssom:object_id <file:/C:/OntoCAPE/OntoCAPE/chemical_process_system/chemical_process_system.owl#ProcessUnit> ;
+      sssom:object_label "ProcessUnit" ;
       sssom:predicate_id skos:closeMatch ;
       sssom:subject_id rfd:ProcessUnit .
 
   rfd:mapping-8
       a sssom:Mapping ;
-      rdfs:comment "ChEBI：只记 ID，不导入"@zh ;
+      rdfs:comment "OLS 与 ChEBI 公共 API（ebi.ac.uk/chebi）名称一致：molecular entity，未废弃"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id "TODO-verify:ChEBI 分子实体（编号从 ChEBI 或 OLS 查到再填）" ;
-      sssom:object_label "molecular entity (ChEBI, 待核对)" ;
+      sssom:object_id <http://purl.obolibrary.org/obo/CHEBI_23367> ;
+      sssom:object_label "molecular entity" ;
       sssom:predicate_id skos:broadMatch ;
       sssom:subject_id rfd:DefinedMolecule .
 
@@ -1161,6 +1161,7 @@ WHERE {
   rfd:comp-atm_residue-v1
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-cut-v1 ;
+      rfd:basis_mass_kg "39.55861382"^^xsd:double ;
       rfd:entry rfd:comp-atm_residue-v1-e1 , rfd:comp-atm_residue-v1-e10 , rfd:comp-atm_residue-v1-e11 , rfd:comp-atm_residue-v1-e12 , rfd:comp-atm_residue-v1-e13 , rfd:comp-atm_residue-v1-e14 , rfd:comp-atm_residue-v1-e15 , rfd:comp-atm_residue-v1-e16 , rfd:comp-atm_residue-v1-e17 , rfd:comp-atm_residue-v1-e18 , rfd:comp-atm_residue-v1-e19 , rfd:comp-atm_residue-v1-e2 , rfd:comp-atm_residue-v1-e20 , rfd:comp-atm_residue-v1-e21 , rfd:comp-atm_residue-v1-e22 , rfd:comp-atm_residue-v1-e23 , rfd:comp-atm_residue-v1-e24 , rfd:comp-atm_residue-v1-e25 , rfd:comp-atm_residue-v1-e26 , rfd:comp-atm_residue-v1-e27 , rfd:comp-atm_residue-v1-e28 , rfd:comp-atm_residue-v1-e3 , rfd:comp-atm_residue-v1-e4 , rfd:comp-atm_residue-v1-e5 , rfd:comp-atm_residue-v1-e6 , rfd:comp-atm_residue-v1-e7 , rfd:comp-atm_residue-v1-e8 , rfd:comp-atm_residue-v1-e9 ;
       rfd:is_current false ;
       rfd:of_stream rfd:atm_residue ;
@@ -1310,6 +1311,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-cut-v2 ;
       prov:wasRevisionOf rfd:comp-atm_residue-v1 ;
+      rfd:basis_mass_kg "39.90592921"^^xsd:double ;
       rfd:entry rfd:comp-atm_residue-v2-e1 , rfd:comp-atm_residue-v2-e10 , rfd:comp-atm_residue-v2-e11 , rfd:comp-atm_residue-v2-e12 , rfd:comp-atm_residue-v2-e13 , rfd:comp-atm_residue-v2-e14 , rfd:comp-atm_residue-v2-e15 , rfd:comp-atm_residue-v2-e16 , rfd:comp-atm_residue-v2-e17 , rfd:comp-atm_residue-v2-e18 , rfd:comp-atm_residue-v2-e19 , rfd:comp-atm_residue-v2-e2 , rfd:comp-atm_residue-v2-e20 , rfd:comp-atm_residue-v2-e21 , rfd:comp-atm_residue-v2-e22 , rfd:comp-atm_residue-v2-e23 , rfd:comp-atm_residue-v2-e24 , rfd:comp-atm_residue-v2-e25 , rfd:comp-atm_residue-v2-e26 , rfd:comp-atm_residue-v2-e27 , rfd:comp-atm_residue-v2-e28 , rfd:comp-atm_residue-v2-e3 , rfd:comp-atm_residue-v2-e4 , rfd:comp-atm_residue-v2-e5 , rfd:comp-atm_residue-v2-e6 , rfd:comp-atm_residue-v2-e7 , rfd:comp-atm_residue-v2-e8 , rfd:comp-atm_residue-v2-e9 ;
       rfd:is_current true ;
       rfd:of_stream rfd:atm_residue ;
@@ -1457,6 +1459,7 @@ WHERE {
 
   rfd:comp-crude-v1
       a rfd:Composition ;
+      rfd:basis_mass_kg "100.0"^^xsd:double ;
       rfd:entry rfd:comp-crude-v1-e1 , rfd:comp-crude-v1-e10 , rfd:comp-crude-v1-e11 , rfd:comp-crude-v1-e12 , rfd:comp-crude-v1-e13 , rfd:comp-crude-v1-e14 , rfd:comp-crude-v1-e15 , rfd:comp-crude-v1-e16 , rfd:comp-crude-v1-e17 , rfd:comp-crude-v1-e18 , rfd:comp-crude-v1-e19 , rfd:comp-crude-v1-e2 , rfd:comp-crude-v1-e20 , rfd:comp-crude-v1-e21 , rfd:comp-crude-v1-e22 , rfd:comp-crude-v1-e23 , rfd:comp-crude-v1-e24 , rfd:comp-crude-v1-e25 , rfd:comp-crude-v1-e26 , rfd:comp-crude-v1-e27 , rfd:comp-crude-v1-e28 , rfd:comp-crude-v1-e29 , rfd:comp-crude-v1-e3 , rfd:comp-crude-v1-e30 , rfd:comp-crude-v1-e31 , rfd:comp-crude-v1-e32 , rfd:comp-crude-v1-e33 , rfd:comp-crude-v1-e34 , rfd:comp-crude-v1-e35 , rfd:comp-crude-v1-e36 , rfd:comp-crude-v1-e37 , rfd:comp-crude-v1-e38 , rfd:comp-crude-v1-e39 , rfd:comp-crude-v1-e4 , rfd:comp-crude-v1-e40 , rfd:comp-crude-v1-e41 , rfd:comp-crude-v1-e42 , rfd:comp-crude-v1-e43 , rfd:comp-crude-v1-e44 , rfd:comp-crude-v1-e45 , rfd:comp-crude-v1-e46 , rfd:comp-crude-v1-e47 , rfd:comp-crude-v1-e48 , rfd:comp-crude-v1-e49 , rfd:comp-crude-v1-e5 , rfd:comp-crude-v1-e50 , rfd:comp-crude-v1-e51 , rfd:comp-crude-v1-e52 , rfd:comp-crude-v1-e53 , rfd:comp-crude-v1-e54 , rfd:comp-crude-v1-e55 , rfd:comp-crude-v1-e6 , rfd:comp-crude-v1-e7 , rfd:comp-crude-v1-e8 , rfd:comp-crude-v1-e9 ;
       rfd:is_current false ;
       rfd:of_stream rfd:crude ;
@@ -1741,6 +1744,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-correct-v2 ;
       prov:wasRevisionOf rfd:comp-crude-v1 ;
+      rfd:basis_mass_kg "100.0"^^xsd:double ;
       rfd:entry rfd:comp-crude-v2-e1 , rfd:comp-crude-v2-e10 , rfd:comp-crude-v2-e11 , rfd:comp-crude-v2-e12 , rfd:comp-crude-v2-e13 , rfd:comp-crude-v2-e14 , rfd:comp-crude-v2-e15 , rfd:comp-crude-v2-e16 , rfd:comp-crude-v2-e17 , rfd:comp-crude-v2-e18 , rfd:comp-crude-v2-e19 , rfd:comp-crude-v2-e2 , rfd:comp-crude-v2-e20 , rfd:comp-crude-v2-e21 , rfd:comp-crude-v2-e22 , rfd:comp-crude-v2-e23 , rfd:comp-crude-v2-e24 , rfd:comp-crude-v2-e25 , rfd:comp-crude-v2-e26 , rfd:comp-crude-v2-e27 , rfd:comp-crude-v2-e28 , rfd:comp-crude-v2-e29 , rfd:comp-crude-v2-e3 , rfd:comp-crude-v2-e30 , rfd:comp-crude-v2-e31 , rfd:comp-crude-v2-e32 , rfd:comp-crude-v2-e33 , rfd:comp-crude-v2-e34 , rfd:comp-crude-v2-e35 , rfd:comp-crude-v2-e36 , rfd:comp-crude-v2-e37 , rfd:comp-crude-v2-e38 , rfd:comp-crude-v2-e39 , rfd:comp-crude-v2-e4 , rfd:comp-crude-v2-e40 , rfd:comp-crude-v2-e41 , rfd:comp-crude-v2-e42 , rfd:comp-crude-v2-e43 , rfd:comp-crude-v2-e44 , rfd:comp-crude-v2-e45 , rfd:comp-crude-v2-e46 , rfd:comp-crude-v2-e47 , rfd:comp-crude-v2-e48 , rfd:comp-crude-v2-e49 , rfd:comp-crude-v2-e5 , rfd:comp-crude-v2-e50 , rfd:comp-crude-v2-e51 , rfd:comp-crude-v2-e52 , rfd:comp-crude-v2-e53 , rfd:comp-crude-v2-e54 , rfd:comp-crude-v2-e55 , rfd:comp-crude-v2-e6 , rfd:comp-crude-v2-e7 , rfd:comp-crude-v2-e8 , rfd:comp-crude-v2-e9 ;
       rfd:is_current true ;
       rfd:of_stream rfd:crude ;
@@ -2024,6 +2028,7 @@ WHERE {
   rfd:comp-diesel-v1
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-cut-v1 ;
+      rfd:basis_mass_kg "44.91816238"^^xsd:double ;
       rfd:entry rfd:comp-diesel-v1-e1 , rfd:comp-diesel-v1-e10 , rfd:comp-diesel-v1-e11 , rfd:comp-diesel-v1-e12 , rfd:comp-diesel-v1-e13 , rfd:comp-diesel-v1-e14 , rfd:comp-diesel-v1-e15 , rfd:comp-diesel-v1-e16 , rfd:comp-diesel-v1-e17 , rfd:comp-diesel-v1-e18 , rfd:comp-diesel-v1-e19 , rfd:comp-diesel-v1-e2 , rfd:comp-diesel-v1-e3 , rfd:comp-diesel-v1-e4 , rfd:comp-diesel-v1-e5 , rfd:comp-diesel-v1-e6 , rfd:comp-diesel-v1-e7 , rfd:comp-diesel-v1-e8 , rfd:comp-diesel-v1-e9 ;
       rfd:is_current false ;
       rfd:of_stream rfd:diesel ;
@@ -2128,6 +2133,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-cut-v2 ;
       prov:wasRevisionOf rfd:comp-diesel-v1 ;
+      rfd:basis_mass_kg "44.43455671"^^xsd:double ;
       rfd:entry rfd:comp-diesel-v2-e1 , rfd:comp-diesel-v2-e10 , rfd:comp-diesel-v2-e11 , rfd:comp-diesel-v2-e12 , rfd:comp-diesel-v2-e13 , rfd:comp-diesel-v2-e14 , rfd:comp-diesel-v2-e15 , rfd:comp-diesel-v2-e16 , rfd:comp-diesel-v2-e17 , rfd:comp-diesel-v2-e18 , rfd:comp-diesel-v2-e19 , rfd:comp-diesel-v2-e2 , rfd:comp-diesel-v2-e3 , rfd:comp-diesel-v2-e4 , rfd:comp-diesel-v2-e5 , rfd:comp-diesel-v2-e6 , rfd:comp-diesel-v2-e7 , rfd:comp-diesel-v2-e8 , rfd:comp-diesel-v2-e9 ;
       rfd:is_current true ;
       rfd:of_stream rfd:diesel ;
@@ -2231,6 +2237,7 @@ WHERE {
   rfd:comp-h2s-v1
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-hds-v1 ;
+      rfd:basis_mass_kg "0.8239656741"^^xsd:double ;
       rfd:entry rfd:comp-h2s-v1-e1 ;
       rfd:is_current false ;
       rfd:of_stream rfd:h2s ;
@@ -2245,6 +2252,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-hds-v2 ;
       prov:wasRevisionOf rfd:comp-h2s-v1 ;
+      rfd:basis_mass_kg "0.6923730188"^^xsd:double ;
       rfd:entry rfd:comp-h2s-v2-e1 ;
       rfd:is_current true ;
       rfd:of_stream rfd:h2s ;
@@ -2258,6 +2266,7 @@ WHERE {
   rfd:comp-hydrogen-v1
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-hds-v1 ;
+      rfd:basis_mass_kg "0.1396684175"^^xsd:double ;
       rfd:entry rfd:comp-hydrogen-v1-e1 ;
       rfd:is_current false ;
       rfd:of_stream rfd:hydrogen ;
@@ -2272,6 +2281,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-hds-v2 ;
       prov:wasRevisionOf rfd:comp-hydrogen-v1 ;
+      rfd:basis_mass_kg "0.1173624665"^^xsd:double ;
       rfd:entry rfd:comp-hydrogen-v2-e1 ;
       rfd:is_current true ;
       rfd:of_stream rfd:hydrogen ;
@@ -2285,6 +2295,7 @@ WHERE {
   rfd:comp-naphtha-v1
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-cut-v1 ;
+      rfd:basis_mass_kg "15.5232238"^^xsd:double ;
       rfd:entry rfd:comp-naphtha-v1-e1 , rfd:comp-naphtha-v1-e2 , rfd:comp-naphtha-v1-e3 , rfd:comp-naphtha-v1-e4 , rfd:comp-naphtha-v1-e5 , rfd:comp-naphtha-v1-e6 , rfd:comp-naphtha-v1-e7 , rfd:comp-naphtha-v1-e8 ;
       rfd:is_current false ;
       rfd:of_stream rfd:naphtha ;
@@ -2334,6 +2345,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-cut-v2 ;
       prov:wasRevisionOf rfd:comp-naphtha-v1 ;
+      rfd:basis_mass_kg "15.65951408"^^xsd:double ;
       rfd:entry rfd:comp-naphtha-v2-e1 , rfd:comp-naphtha-v2-e2 , rfd:comp-naphtha-v2-e3 , rfd:comp-naphtha-v2-e4 , rfd:comp-naphtha-v2-e5 , rfd:comp-naphtha-v2-e6 , rfd:comp-naphtha-v2-e7 , rfd:comp-naphtha-v2-e8 ;
       rfd:is_current true ;
       rfd:of_stream rfd:naphtha ;
@@ -2382,6 +2394,7 @@ WHERE {
   rfd:comp-treated_diesel-v1
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-hds-v1 ;
+      rfd:basis_mass_kg "44.23386513"^^xsd:double ;
       rfd:entry rfd:comp-treated_diesel-v1-e1 , rfd:comp-treated_diesel-v1-e10 , rfd:comp-treated_diesel-v1-e11 , rfd:comp-treated_diesel-v1-e12 , rfd:comp-treated_diesel-v1-e13 , rfd:comp-treated_diesel-v1-e14 , rfd:comp-treated_diesel-v1-e15 , rfd:comp-treated_diesel-v1-e16 , rfd:comp-treated_diesel-v1-e17 , rfd:comp-treated_diesel-v1-e18 , rfd:comp-treated_diesel-v1-e19 , rfd:comp-treated_diesel-v1-e2 , rfd:comp-treated_diesel-v1-e20 , rfd:comp-treated_diesel-v1-e21 , rfd:comp-treated_diesel-v1-e22 , rfd:comp-treated_diesel-v1-e23 , rfd:comp-treated_diesel-v1-e24 , rfd:comp-treated_diesel-v1-e25 , rfd:comp-treated_diesel-v1-e3 , rfd:comp-treated_diesel-v1-e4 , rfd:comp-treated_diesel-v1-e5 , rfd:comp-treated_diesel-v1-e6 , rfd:comp-treated_diesel-v1-e7 , rfd:comp-treated_diesel-v1-e8 , rfd:comp-treated_diesel-v1-e9 ;
       rfd:is_current false ;
       rfd:of_stream rfd:treated_diesel ;
@@ -2516,6 +2529,7 @@ WHERE {
       a rfd:Composition ;
       prov:wasGeneratedBy rfd:run-hds-v2 ;
       prov:wasRevisionOf rfd:comp-treated_diesel-v1 ;
+      rfd:basis_mass_kg "43.85954616"^^xsd:double ;
       rfd:entry rfd:comp-treated_diesel-v2-e1 , rfd:comp-treated_diesel-v2-e10 , rfd:comp-treated_diesel-v2-e11 , rfd:comp-treated_diesel-v2-e12 , rfd:comp-treated_diesel-v2-e13 , rfd:comp-treated_diesel-v2-e14 , rfd:comp-treated_diesel-v2-e15 , rfd:comp-treated_diesel-v2-e16 , rfd:comp-treated_diesel-v2-e17 , rfd:comp-treated_diesel-v2-e18 , rfd:comp-treated_diesel-v2-e19 , rfd:comp-treated_diesel-v2-e2 , rfd:comp-treated_diesel-v2-e20 , rfd:comp-treated_diesel-v2-e21 , rfd:comp-treated_diesel-v2-e22 , rfd:comp-treated_diesel-v2-e23 , rfd:comp-treated_diesel-v2-e24 , rfd:comp-treated_diesel-v2-e25 , rfd:comp-treated_diesel-v2-e3 , rfd:comp-treated_diesel-v2-e4 , rfd:comp-treated_diesel-v2-e5 , rfd:comp-treated_diesel-v2-e6 , rfd:comp-treated_diesel-v2-e7 , rfd:comp-treated_diesel-v2-e8 , rfd:comp-treated_diesel-v2-e9 ;
       rfd:is_current true ;
       rfd:of_stream rfd:treated_diesel ;
@@ -4868,7 +4882,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 , rfd:obs-diesel-S-calc-v1 , rfd:obs-diesel-S-meas ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "287145b" ;
+      rfd:code_version "d0d66d7" ;
       rfd:kind "correction" .
 
   rfd:run-cut-v1
@@ -4877,7 +4891,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "287145b" ;
+      rfd:code_version "d0d66d7" ;
       rfd:kind "cut" .
 
   rfd:run-cut-v2
@@ -4886,7 +4900,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v2 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "287145b" ;
+      rfd:code_version "d0d66d7" ;
       rfd:kind "cut" .
 
   rfd:run-hds-v1
@@ -4895,7 +4909,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v1 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "287145b" ;
+      rfd:code_version "d0d66d7" ;
       rfd:kind "hds" .
 
   rfd:run-hds-v2
@@ -4904,7 +4918,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:10:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v2 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "287145b" ;
+      rfd:code_version "d0d66d7" ;
       rfd:kind "hds" .
 
   rfd:series_interpolation
@@ -4962,7 +4976,7 @@ WHERE {
       dct:issued "2026-12-02"^^xsd:date ;
       dct:license <https://creativecommons.org/licenses/by/4.0/> ;
       dct:title "合成原油 C-01 炼油场景 demo 数据（合成数据）"@zh ;
-      rfd:code_version "287145b" ;
+      rfd:code_version "d0d66d7" ;
       rfd:seed 20261213 ;
       rfd:synthetic true .
 
