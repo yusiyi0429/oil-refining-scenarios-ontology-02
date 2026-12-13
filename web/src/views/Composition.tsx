@@ -453,6 +453,15 @@ function hdsFates(ix: Index): HdsFates | undefined {
 /** kg of sulfur per 100 kg crude, shown in grams */
 const grams = (kg: number) => `${fmt(kg * 1000, 3)}\u00a0g`;
 
+/** A share as a whole percent, as the HDS rules state their conversions. */
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+/** Share of a species' feed sulfur the unit took out. */
+const conversion = (f: Fate) => (f.removed + f.left > 0 ? f.removed / (f.removed + f.left) : 0);
+
+/** Below this conversion more than half a species' sulfur rides through into the product: refractory. */
+const REFRACTORY = 0.5;
+
 function HdsView() {
   const { ix, views, versions, state, dispatch } = useApp();
   const now = useMemo(() => hdsFates(ix), [ix]);
@@ -483,29 +492,42 @@ function HdsView() {
           <span />
           <span>残留</span>
           <span>脱除</span>
+          <span>转化率</span>
         </div>
         <ol aria-label="含硫组分的去向">
-          {now.fates.map((f) => (
-            <li key={f.species.id}>
-              <button
-                type="button"
-                aria-current={state.comp.species === f.species.id}
-                aria-label={`${f.species.label}：残留 ${grams(f.left)}，脱除 ${grams(f.removed)}`}
-                onClick={() => {
-                  dispatch({ type: 'comp', patch: { species: f.species.id } });
-                  if (f.value !== undefined) dispatch({ type: 'trace', id: f.value });
-                }}
-              >
-                <span className="name">{f.species.label}</span>
-                <span className="num">{grams(f.left)}</span>
-                <span className="num muted">{grams(f.removed)}</span>
-                <span className="bar" aria-hidden="true">
-                  <i className="left" style={{ width: `${(f.left / top) * 100}%` }} />
-                  <i className="removed" style={{ width: `${(f.removed / top) * 100}%` }} />
-                </span>
-              </button>
-            </li>
-          ))}
+          {now.fates.map((f) => {
+            const x = conversion(f);
+            const refractory = x < REFRACTORY;
+            return (
+              <li key={f.species.id}>
+                <button
+                  type="button"
+                  aria-current={state.comp.species === f.species.id}
+                  aria-label={`${f.species.label}${refractory ? '，难脱硫' : ''}：残留 ${grams(f.left)}，脱除 ${grams(f.removed)}，转化率 ${pct(x)}`}
+                  onClick={() => {
+                    dispatch({ type: 'comp', patch: { species: f.species.id } });
+                    if (f.value !== undefined) dispatch({ type: 'trace', id: f.value });
+                  }}
+                >
+                  <span className="name">
+                    {f.species.label}
+                    {refractory ? (
+                      <span className="tag" title={`转化率低于 ${pct(REFRACTORY)}：过半的硫留在产品里`}>
+                        难脱硫
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="num">{grams(f.left)}</span>
+                  <span className="num muted">{grams(f.removed)}</span>
+                  <span className={refractory ? 'num' : 'num muted'}>{pct(x)}</span>
+                  <span className="bar" aria-hidden="true">
+                    <i className="left" style={{ width: `${(f.left / top) * 100}%` }} />
+                    <i className="removed" style={{ width: `${(f.removed / top) * 100}%` }} />
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </>

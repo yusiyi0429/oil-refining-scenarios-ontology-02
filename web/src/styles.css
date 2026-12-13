@@ -303,11 +303,11 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .hds-sum .unit { margin-left: auto; font-size: var(--t-xs); }
 .fates { display: grid; gap: 4px; }
 .fates ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.fates-head, .fates button { display: grid; grid-template-columns: minmax(0, 1fr) 9ch 9ch; gap: 0 12px; align-items: baseline; }
+.fates-head, .fates button { display: grid; grid-template-columns: minmax(0, 1fr) 9ch 9ch 6ch; gap: 0 12px; align-items: baseline; }
 .fates-head { padding: 0 8px; color: var(--y-muted); font-size: var(--t-xs); }
 .fates-head span, .fates button .num { text-align: right; }
 .fates button { padding: 8px; font-size: var(--t-sm); }
-.fates .name { min-width: 0; }
+.fates .name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .fates .bar { grid-column: 1 / -1; display: flex; height: 8px; margin-top: 6px; border-radius: 2px; overflow: hidden; }
 .fates .bar .left { background: var(--y-ink); }
 .fates .bar .removed { background: color-mix(in srgb, var(--y-ink) 22%, var(--y-surface-100)); }
