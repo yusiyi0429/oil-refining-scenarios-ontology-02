@@ -334,6 +334,64 @@ export function deviations(ix: Index): Deviation[] {
     .sort((a, b) => b.score - a.score);
 }
 
+// ---------------------------------------------------------------- 脱硫归因 (CQ3)
+
+/** Below this conversion more than half a species' sulfur rides through into the product: refractory. */
+export const REFRACTORY = 0.5;
+
+/** Where one sulfur species of the HDS feed went, in kg of sulfur per 100 kg of crude. */
+export interface Fate {
+  species: Species;
+  /** the exported sulfur_removed share (CQ3's answer) of the feed's sulfur */
+  removed: number;
+  /** its entry in the product's composition */
+  left: number;
+  /** share of its feed sulfur the unit took out */
+  conversion: number;
+  /** under REFRACTORY: most of its sulfur rides through into the product */
+  refractory: boolean;
+  /** the sulfur_removed value behind `removed` */
+  value: string | undefined;
+}
+
+export interface HdsFates {
+  unit: string;
+  run: CalculationRun;
+  feed: Composition;
+  product: Composition;
+  /** sulfur in the feed, kg per 100 kg crude */
+  fed: number;
+  /** most sulfur left in the product first */
+  fates: Fate[];
+}
+
+/** The HDS run behind the shown version's treated diesel: each feed sulfur species, split into removed and left. */
+export function hdsFates(ix: Index): HdsFates | undefined {
+  const unit = ix.scenario.units.find((u) => u.unit_type === 'HDS');
+  const stream = unit?.outlets.map((id) => ix.streams.get(id)).find((s) => s?.fraction_type === 'treated_diesel');
+  const run = stream?.generated_by === undefined ? undefined : ix.runs.get(stream.generated_by);
+  const feed = usedComposition(ix, run?.id);
+  const product = stream ? currentComposition(ix, stream.id) : undefined;
+  if (!unit || !run || !feed || !product) return undefined;
+  const sulfurKg = (c: Composition) =>
+    new Map(c.entries.map((e) => [e.species, e.mass_fraction * (ix.species.get(e.species)?.sulfur_mass_fraction ?? 0) * c.basis_mass_kg]));
+  const inFeed = sulfurKg(feed);
+  const inProduct = sulfurKg(product);
+  const fed = [...inFeed.values()].reduce((a, b) => a + b, 0);
+  const removed = new Map(ix.scenario.properties.filter((v) => v.property === 'sulfur_removed' && v.origin === 'calculated' && v.run === run.id).map((v) => [v.subject, v]));
+  const fates = [...inFeed].flatMap(([id, kg]): Fate[] => {
+    const species = ix.species.get(id);
+    if (!species || kg <= 0) return [];
+    const r = removed.get(id);
+    const out = ((r?.value ?? 0) / 100) * fed;
+    const left = inProduct.get(id) ?? 0;
+    const conversion = out + left > 0 ? out / (out + left) : 0;
+    return [{ species, removed: out, left, conversion, refractory: conversion < REFRACTORY, value: r?.id }];
+  });
+  fates.sort((a, b) => b.left - a.left || b.removed - a.removed);
+  return { unit: unit.id, run, feed, product, fed, fates };
+}
+
 /** The cut a stream was drawn with: the fraction's cut in the scheme its run used. */
 export function cutOf(ix: Index, stream: Stream): Cut | undefined {
   const run = stream.generated_by === undefined ? undefined : ix.runs.get(stream.generated_by);

@@ -3,8 +3,8 @@ import { GridComponent, TooltipComponent } from 'echarts/components';
 import * as echarts from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
 import { useEffect, useMemo, useRef } from 'react';
-import { FRACTION_TYPES, type CalculationRun, type Composition as Comp, type Species, type Stream } from '../contract';
-import { currentComposition, fmt, formatValue, labelOf, titleOf, usedComposition, type Index, type Views } from '../data';
+import { FRACTION_TYPES, type Composition as Comp, type Species, type Stream } from '../contract';
+import { currentComposition, fmt, formatValue, hdsFates, labelOf, REFRACTORY, titleOf, type Index, type Views } from '../data';
 import { useApp, type CompView, type Target } from '../state';
 import { ApproxMark, IdRow, mix, ORIGIN_LABEL, OriginMark, reveal, useTheme, type Theme } from '../ui';
 import { IssueCallouts } from './IssueCallouts';
@@ -404,63 +404,11 @@ function Matrix({ metric }: { metric: Metric }) {
 
 // ---------------------------------------------------------------- 脱硫归因 (CQ3)
 
-/** Where one sulfur species of the HDS feed went, in kg of sulfur per 100 kg of crude. */
-interface Fate {
-  species: Species;
-  /** the exported sulfur_removed share (CQ3's answer) of the feed's sulfur */
-  removed: number;
-  /** its entry in the product's composition */
-  left: number;
-  /** the sulfur_removed value behind `removed` */
-  value: string | undefined;
-}
-
-interface HdsFates {
-  unit: string;
-  run: CalculationRun;
-  feed: Comp;
-  product: Comp;
-  /** sulfur in the feed, kg per 100 kg crude */
-  fed: number;
-  /** most sulfur left in the product first */
-  fates: Fate[];
-}
-
-/** The HDS run behind the shown version's treated diesel: each feed sulfur species, split into removed and left. */
-function hdsFates(ix: Index): HdsFates | undefined {
-  const unit = ix.scenario.units.find((u) => u.unit_type === 'HDS');
-  const stream = unit?.outlets.map((id) => ix.streams.get(id)).find((s) => s?.fraction_type === 'treated_diesel');
-  const run = stream?.generated_by === undefined ? undefined : ix.runs.get(stream.generated_by);
-  const feed = usedComposition(ix, run?.id);
-  const product = stream ? currentComposition(ix, stream.id) : undefined;
-  if (!unit || !run || !feed || !product) return undefined;
-  const sulfurKg = (c: Comp) =>
-    new Map(c.entries.map((e) => [e.species, e.mass_fraction * (ix.species.get(e.species)?.sulfur_mass_fraction ?? 0) * c.basis_mass_kg]));
-  const inFeed = sulfurKg(feed);
-  const inProduct = sulfurKg(product);
-  const fed = [...inFeed.values()].reduce((a, b) => a + b, 0);
-  const removed = new Map(ix.scenario.properties.filter((v) => v.property === 'sulfur_removed' && v.origin === 'calculated' && v.run === run.id).map((v) => [v.subject, v]));
-  const fates = [...inFeed].flatMap(([id, kg]): Fate[] => {
-    const species = ix.species.get(id);
-    if (!species || kg <= 0) return [];
-    const r = removed.get(id);
-    return [{ species, removed: ((r?.value ?? 0) / 100) * fed, left: inProduct.get(id) ?? 0, value: r?.id }];
-  });
-  fates.sort((a, b) => b.left - a.left || b.removed - a.removed);
-  return { unit: unit.id, run, feed, product, fed, fates };
-}
-
 /** kg of sulfur per 100 kg crude, shown in grams */
 const grams = (kg: number) => `${fmt(kg * 1000, 3)}\u00a0g`;
 
 /** A share as a whole percent, as the HDS rules state their conversions. */
 const pct = (x: number) => `${Math.round(x * 100)}%`;
-
-/** Share of a species' feed sulfur the unit took out. */
-const conversion = (f: Fate) => (f.removed + f.left > 0 ? f.removed / (f.removed + f.left) : 0);
-
-/** Below this conversion more than half a species' sulfur rides through into the product: refractory. */
-const REFRACTORY = 0.5;
 
 function HdsView() {
   const { ix, views, versions, state, dispatch } = useApp();
@@ -496,8 +444,7 @@ function HdsView() {
         </div>
         <ol aria-label="含硫组分的去向">
           {now.fates.map((f) => {
-            const x = conversion(f);
-            const refractory = x < REFRACTORY;
+            const { conversion: x, refractory } = f;
             return (
               <li key={f.species.id}>
                 <button
