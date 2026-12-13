@@ -221,10 +221,6 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 /* the calibration story in the flow's header */
 .story { display: inline-flex; align-items: center; gap: 8px; color: var(--y-muted); font-size: var(--t-sm); }
 .story.over { color: var(--c-warning); }
-.btn.story-go { border-color: var(--y-accent-text); background: var(--y-accent-text); color: var(--y-surface-100); }
-@media (hover: hover) and (pointer: fine) {
-  .btn.story-go:hover:not(:disabled) { background: color-mix(in srgb, var(--y-accent-text) 86%, var(--y-ink)); }
-}
 
 /* the inspector scrolls inside the top band */
 .inspector-head { display: grid; gap: 2px; padding: 16px 16px 8px; }
@@ -236,7 +232,12 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 
 /* a section of the inspector: a noun heading, its meta on the right */
 .prop { display: grid; gap: 8px; }
-.prop > header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: var(--t-xs); }
+.prop > header { display: flex; align-items: baseline; gap: 8px; font-size: var(--t-xs); }
+.prop > header > :last-child:not(:first-child) { margin-left: auto; }
+/* the screen's one accent: the calculation that misses its measurement the most, framed with its badge */
+.prop.accent { margin: 0 -12px; padding: 12px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1.5px var(--y-accent); }
+.prop.accent .dev-badge { color: var(--y-accent-text); }
+.prop .dev-badge { align-self: center; }
 .prop h3, .molecules h3, .species h3, .node-facts h3 { font: 600 var(--t-md)/20px var(--font-text); }
 
 /* calculated vs measured: two tiles */
@@ -253,7 +254,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .token { white-space: nowrap; }
 .mark-ring { box-shadow: inset 0 0 0 1.5px var(--y-ink); }
 .deviation { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: var(--t-sm); }
-.deviation .accent { color: var(--y-accent-text); font-weight: 600; }
+.deviation.over { color: var(--y-ink); font-weight: 600; }
 .history { display: grid; margin: 0; padding: 0; list-style: none; }
 .history button {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px;

@@ -126,10 +126,16 @@ function PropertyBlock({ block, accentId }: { block: Comparison; accentId: strin
   const unit = UNIT_SYMBOL[(block.calculated ?? block.measured ?? block.history[0])?.value.unit ?? 'PERCENT'];
   const calc = block.calculated;
   const ids = [calc, block.measured, ...block.history].flatMap((r) => (r ? [r.value.id] : []));
+  const accent = calc !== undefined && calc.value.id === accentId;
   return (
-    <section className="prop">
+    <section className={`prop${accent ? ' accent' : ''}`}>
       <header>
         <h3>{PROPERTY_LABEL[block.property]}</h3>
+        {calc?.over ? (
+          <span className="dev-badge" title="计算值与实测值之差超出容差">
+            超容差
+          </span>
+        ) : null}
         {block.tolerance !== undefined ? (
           <span className="muted num" title="计算值与实测值之差的容许范围">
             容差 ±{block.tolerance}&nbsp;{unit}
@@ -141,11 +147,11 @@ function PropertyBlock({ block, accentId }: { block: Comparison; accentId: strin
         {block.measured ? <ReadingCard reading={block.measured} marked={state.mark === block.measured.value.id} /> : null}
       </div>
       {calc?.deviation !== undefined ? (
-        <p className="deviation">
-          <span className={calc.value.id === accentId ? 'accent' : undefined}>
+        <p className={`deviation${calc.over ? ' over' : ''}`}>
+          <span>
             偏差 <span className="num">{signed(calc.deviation)}&nbsp;{unit}</span>
           </span>
-          <span className={calc.over ? 'over' : 'muted'}>{calc.over ? '超出容差' : '在容差内'}</span>
+          {calc.over ? null : <span className="muted">在容差内</span>}
         </p>
       ) : calc?.unitMismatch ? (
         <p className="deviation">

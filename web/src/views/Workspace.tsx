@@ -33,7 +33,7 @@ function Story() {
     return (
       <button
         type="button"
-        className="btn story-go"
+        className="btn"
         onClick={() => {
           dispatch({ type: 'open', id: worst.stream.id });
           dispatch({ type: 'version', version: latest });
