@@ -110,12 +110,12 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 }
 
 /* rows: list items that act; they highlight on hover and ring when current */
-:is(.history, .molecules, .bars, .rows, .qlist) button {
+:is(.history, .molecules, .bars, .rows, .qlist, .fates) button {
   width: 100%; border: 0; border-radius: var(--r-sm); background: none; text-align: left;
   transition: background-color var(--m-out) var(--ease), box-shadow var(--m-in) var(--ease);
 }
-:is(.history, .molecules, .bars, .rows, .qlist) button:hover:not(:disabled) { background: var(--y-surface-200); transition-duration: var(--m-in); }
-:is(.molecules, .qlist) button[aria-current="true"] { background: var(--y-surface-200); box-shadow: inset 2px 0 0 var(--y-ink); }
+:is(.history, .molecules, .bars, .rows, .qlist, .fates) button:hover:not(:disabled) { background: var(--y-surface-200); transition-duration: var(--m-in); }
+:is(.molecules, .qlist, .fates) button[aria-current="true"] { background: var(--y-surface-200); box-shadow: inset 2px 0 0 var(--y-ink); }
 
 .origin-mark { flex: none; }
 .sev-mark { display: inline-block; width: 8px; height: 8px; flex: none; }
@@ -280,7 +280,9 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .change .arrow { color: var(--y-muted); font-weight: 400; }
 .rule-id { color: var(--y-muted); font-size: var(--t-xs); }
 
-/* composition */
+/* composition: which stream, then its matrix or where the HDS feed's sulfur went */
+.comp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.seg.streams { flex-wrap: wrap; }
 .heatmap { width: 100%; min-width: 0; }
 .heat-key { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-top: -16px; font-size: var(--t-xs); }
 .comp-detail { display: grid; gap: 24px; align-items: start; }
@@ -295,6 +297,19 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .molecules .bar, .bars .bar { grid-column: 1 / -1; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--y-surface-200); overflow: hidden; }
 .molecules button:hover .bar, .bars button:hover .bar { background: var(--y-surface-100); }
 .molecules .bar i, .bars .bar i { display: block; height: 100%; background: var(--y-ink); }
+.hds-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: var(--t-sm); }
+.hds-sum b { font-weight: 600; }
+.hds-sum .unit { margin-left: auto; font-size: var(--t-xs); }
+.fates { display: grid; gap: 4px; }
+.fates ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.fates-head, .fates button { display: grid; grid-template-columns: minmax(0, 1fr) 9ch 9ch; gap: 0 12px; align-items: baseline; }
+.fates-head { padding: 0 8px; color: var(--y-muted); font-size: var(--t-xs); }
+.fates-head span, .fates button .num { text-align: right; }
+.fates button { padding: 8px; font-size: var(--t-sm); }
+.fates .name { min-width: 0; }
+.fates .bar { grid-column: 1 / -1; display: flex; height: 8px; margin-top: 6px; border-radius: 2px; overflow: hidden; }
+.fates .bar .left { background: var(--y-ink); }
+.fates .bar .removed { background: color-mix(in srgb, var(--y-ink) 22%, var(--y-surface-100)); }
 .species { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-md); background: var(--y-surface-200); }
 .species header { display: flex; align-items: center; gap: 8px; }
 
@@ -487,7 +502,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   .nav a { min-width: 44px; justify-content: center; }
   .seg button { height: 44px; min-width: 44px; }
   .icon-btn.sm { width: 44px; height: 44px; }
-  :is(.history, .rows, .molecules, .bars, .qlist) button { min-height: 44px; }
+  :is(.history, .rows, .molecules, .bars, .qlist, .fates) button { min-height: 44px; }
   .link, .id-link { position: relative; }
   .link::after, .id-link::after { content: ""; position: absolute; inset: -12px -4px; }
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 640px auto auto auto; grid-template-areas: "flow" "insp" "comp" "prov"; }

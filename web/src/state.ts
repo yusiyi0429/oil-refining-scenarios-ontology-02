@@ -16,7 +16,8 @@ import {
 } from './data';
 import type { Issue } from './issues';
 
-export type Metric = 'mass' | 'sulfur';
+/** the composition panel's view: the matrix coloured by sulfur or by mass, or where the HDS feed's sulfur went */
+export type CompView = 'sulfur' | 'mass' | 'hds';
 
 export type Target = { kind: 'none' } | { kind: 'stream'; id: string } | { kind: 'unit'; id: string };
 
@@ -29,7 +30,7 @@ export interface State {
   /** node picked inside the provenance graph */
   traceNode: string | undefined;
   /** species picked in the composition; unset or absent from the shown composition, its top contributor shows */
-  comp: { metric: Metric; species: string | undefined };
+  comp: { view: CompView; species: string | undefined };
   /** the object an issue or a query result pointed at; the inspector rings it */
   mark: string | undefined;
   dataset: string;
@@ -202,7 +203,7 @@ export function initialState(views: Views, validation: Validation, versions: num
     version,
     trace: undefined,
     traceNode: undefined,
-    comp: { metric: 'sulfur', species: undefined },
+    comp: { view: 'sulfur', species: undefined },
     mark: undefined,
     dataset,
     activeIssue: undefined,
