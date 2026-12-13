@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cq1",
+    "title": "CQ1 柴油硫含量的出处",
+    "question": "柴油馏分硫含量是多少？是实测还是计算？计算用了哪版组成、哪版规则？",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX qudt: <http://qudt.org/schema/qudt/>\nSELECT ?origin ?value ?unit ?procedure ?run ?composition WHERE {\n  ?obs sosa:hasFeatureOfInterest rfd:diesel ;\n       sosa:observedProperty rfd:sulfur_content ;\n       rfd:origin ?origin ;\n       sosa:hasSimpleResult ?value ;\n       qudt:unit ?unit .\n  OPTIONAL { ?obs sosa:usedProcedure ?procedure }\n  OPTIONAL { ?obs prov:wasInformedBy ?run .\n             ?run prov:used ?composition .\n             ?composition a rfd:Composition }\n}\nORDER BY ?origin ?run"
+  },
+  {
+    "id": "cq2",
+    "title": "CQ2 柴油里的硫来自哪些组分",
+    "question": "柴油馏分里哪几个组分贡献了大部分硫？",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nSELECT ?species ?share WHERE {\n  { SELECT (SUM(?w0 * ?s0) AS ?total) WHERE {\n      rfd:comp-diesel-v2 rfd:entry ?e0 .\n      ?e0 rfd:species ?sp0 ; rfd:mass_fraction ?w0 .\n      ?sp0 rfd:sulfur_mass_fraction ?s0 } }\n  rfd:comp-diesel-v2 rfd:entry ?e .\n  ?e rfd:species ?species ; rfd:mass_fraction ?w .\n  ?species rfd:sulfur_mass_fraction ?s .\n  FILTER (?s > 0)\n  BIND (?w * ?s / ?total AS ?share)\n} ORDER BY DESC(?share)"
+  },
+  {
+    "id": "cq3",
+    "title": "CQ3 加氢脱掉的硫来自哪些组分",
+    "question": "加氢后硫降了多少，降低来自哪些组分的转化？",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nSELECT ?species ?s_before_kg ?s_after_kg ?removed_kg WHERE {\n  rfd:diesel rfd:basis_mass_kg ?md .\n  rfd:treated-diesel rfd:basis_mass_kg ?mt .\n  rfd:comp-diesel-v2 rfd:entry ?e .\n  ?e rfd:species ?species ; rfd:mass_fraction ?w .\n  ?species rfd:sulfur_mass_fraction ?s .\n  FILTER (?s > 0)\n  OPTIONAL { rfd:comp-treated-diesel-v2 rfd:entry ?e2 .\n             ?e2 rfd:species ?species ; rfd:mass_fraction ?w2 }\n  BIND (?w * ?md * ?s AS ?s_before_kg)\n  BIND (COALESCE(?w2, 0) * ?mt * ?s AS ?s_after_kg)\n  BIND (?s_before_kg - ?s_after_kg AS ?removed_kg)\n} ORDER BY DESC(?removed_kg)"
+  },
+  {
+    "id": "cq4",
+    "title": "CQ4 计算与实测偏差超阈值",
+    "question": "哪些馏分的计算值和实测值偏差超过阈值？（含已被新版组成校正的）",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nSELECT ?calc ?stream ?property ?calculated ?measured ?rel_dev ?tolerance ?run WHERE {\n  ?calc rfd:origin \"calculated\" ;\n        sosa:hasFeatureOfInterest ?stream ;\n        sosa:observedProperty ?property ;\n        sosa:hasSimpleResult ?calculated ;\n        prov:wasInformedBy ?run .\n  ?meas rfd:origin \"measured\" ;\n        sosa:hasFeatureOfInterest ?stream ;\n        sosa:observedProperty ?property ;\n        sosa:hasSimpleResult ?measured .\n  ?property rfd:comparison_tolerance ?tolerance .\n  FILTER NOT EXISTS { ?meas sosa:usedProcedure ?old . ?newer rfd:supersedes ?old }\n  BIND (ABS(?calculated - ?measured) / ?measured AS ?rel_dev)\n  FILTER (?rel_dev > ?tolerance)\n} ORDER BY DESC(?rel_dev)"
+  },
+  {
+    "id": "cq5",
+    "title": "CQ5 装置物料平衡",
+    "question": "哪个装置的物料不平衡？",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nSELECT ?unit ?in_kg ?out_kg ?rel_imbalance WHERE {\n  { SELECT ?unit (SUM(?mi) AS ?in_kg) WHERE {\n      ?unit rfd:inlet ?si . ?si rfd:basis_mass_kg ?mi } GROUP BY ?unit }\n  { SELECT ?unit (SUM(?mo) AS ?out_kg) WHERE {\n      ?unit rfd:outlet ?so . ?so rfd:basis_mass_kg ?mo } GROUP BY ?unit }\n  BIND (ABS(?in_kg - ?out_kg) / ?in_kg AS ?rel_imbalance)\n} ORDER BY DESC(?rel_imbalance)"
+  },
+  {
+    "id": "cq6",
+    "title": "CQ6 用了已被代替的方法版本",
+    "question": "哪些实测值用了已被代替的方法版本？现行的是哪一版？",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX sosa: <http://www.w3.org/ns/sosa/>\nSELECT ?obs ?edition ?current WHERE {\n  ?obs sosa:usedProcedure ?edition .\n  ?current rfd:supersedes+ ?edition .\n  FILTER NOT EXISTS { ?newer rfd:supersedes ?current }\n}"
+  },
+  {
+    "id": "cq7",
+    "title": "CQ7 精制柴油硫含量追到样品",
+    "question": "某个产品性质值能追到哪个样品、哪个实验室、哪次计算？",
+    "sparql": "PREFIX rfd:  <https://example.org/refinery-demo/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nSELECT DISTINCT ?node WHERE {\n  rfd:obs-treated-diesel-S-calc-v2\n    (prov:wasInformedBy|prov:used|prov:wasGeneratedBy|prov:wasRevisionOf|rfd:of_stream|rfd:from_sample)+ ?node .\n}"
+  }
+]

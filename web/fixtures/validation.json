@@ -1,0 +1,238 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "title": "性质和单位对得上",
+      "severity": "Violation"
+    },
+    {
+      "id": "R2",
+      "title": "组成的质量分数之和为 1",
+      "severity": "Violation"
+    },
+    {
+      "id": "R3",
+      "title": "装置进出质量平衡",
+      "severity": "Violation"
+    },
+    {
+      "id": "R4",
+      "title": "切割方案的区间不重叠",
+      "severity": "Violation"
+    },
+    {
+      "id": "R5",
+      "title": "实测用的方法版本已被代替",
+      "severity": "Warning"
+    },
+    {
+      "id": "R6",
+      "title": "计算值与实测值偏差超过阈值",
+      "severity": "Warning"
+    },
+    {
+      "id": "R7",
+      "title": "计算值必须指向计算运行",
+      "severity": "Violation"
+    },
+    {
+      "id": "R8",
+      "title": "实测值必须写方法版本",
+      "severity": "Violation"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "good",
+      "label": "好数据",
+      "results": [
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R1",
+      "label": "坏数据 R1",
+      "results": [
+        {
+          "rule": "R1",
+          "severity": "Violation",
+          "focus": "obs-diesel-S-meas",
+          "message": "sulfur_content 的单位是 unit:DEG_C，应为 unit:PERCENT"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R2",
+      "label": "坏数据 R2",
+      "results": [
+        {
+          "rule": "R2",
+          "severity": "Violation",
+          "focus": "comp-diesel-v2",
+          "message": "质量分数之和为 1.03，应为 1"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R3",
+      "label": "坏数据 R3",
+      "results": [
+        {
+          "rule": "R3",
+          "severity": "Violation",
+          "focus": "hds",
+          "message": "进 41.121 kg，出 40.508 kg，相对误差超过 0.1%"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R4",
+      "label": "坏数据 R4",
+      "results": [
+        {
+          "rule": "R4",
+          "severity": "Violation",
+          "focus": "cut-scheme-v1",
+          "message": "柴油段 [170, 370) 与石脑油段 [-, 180) 重叠"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R5",
+      "label": "坏数据 R5",
+      "results": [
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-naphtha-Y-meas-2009",
+          "message": "方法版本 gbt-17280-2009 已被 gbt-17280-2017 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R6",
+      "label": "坏数据 R6",
+      "results": [
+        {
+          "rule": "R6",
+          "severity": "Warning",
+          "focus": "obs-diesel-S-calc-v2",
+          "message": "计算值 1.58 与实测值 1.89 偏差 16.7%，超过阈值 10%"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R7",
+      "label": "坏数据 R7",
+      "results": [
+        {
+          "rule": "R7",
+          "severity": "Violation",
+          "focus": "obs-treated-diesel-S-calc-v2",
+          "message": "计算值没有 prov:wasInformedBy 指向计算运行"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    },
+    {
+      "id": "bad-R8",
+      "label": "坏数据 R8",
+      "results": [
+        {
+          "rule": "R8",
+          "severity": "Violation",
+          "focus": "obs-diesel-S-meas",
+          "message": "实测值缺少 sosa:usedProcedure"
+        },
+        {
+          "rule": "R5",
+          "severity": "Warning",
+          "focus": "obs-crude-S-meas-2008",
+          "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
+        }
+      ]
+    }
+  ],
+  "matrix": {
+    "good": [
+      "R5"
+    ],
+    "bad-R1": [
+      "R1",
+      "R5"
+    ],
+    "bad-R2": [
+      "R2",
+      "R5"
+    ],
+    "bad-R3": [
+      "R3",
+      "R5"
+    ],
+    "bad-R4": [
+      "R4",
+      "R5"
+    ],
+    "bad-R5": [
+      "R5"
+    ],
+    "bad-R6": [
+      "R5",
+      "R6"
+    ],
+    "bad-R7": [
+      "R5",
+      "R7"
+    ],
+    "bad-R8": [
+      "R5",
+      "R8"
+    ]
+  }
+}

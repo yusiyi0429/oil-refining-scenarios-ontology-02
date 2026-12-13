@@ -1,0 +1,33 @@
+{
+  "name": "refinery-demo-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "fixtures": "node scripts/copy-fixtures.mjs",
+    "fixtures:build": "node fixtures/build.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.1.0",
+    "cytoscape": "3.35.1",
+    "echarts": "6.1.0",
+    "oxigraph": "0.5.14",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

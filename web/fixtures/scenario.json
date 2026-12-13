@@ -1,0 +1,3369 @@
+{
+  "meta": {
+    "synthetic": true,
+    "seed": 20261213,
+    "code_version": "fixture-035b607",
+    "generated_at": "2026-12-13T00:00:00Z",
+    "disclaimers": [
+      "合成数据，不代表任何真实原油",
+      "切割点、转化率都是示意参数",
+      "不含反应动力学和严格分离模拟",
+      "理想切割：按正常沸点整份分配"
+    ]
+  },
+  "species": [
+    {
+      "id": "thiophene",
+      "kind": "molecule",
+      "label": "噻吩",
+      "formula": "C4H4S",
+      "smiles": "c1ccsc1",
+      "series": "T",
+      "carbon_number": 4,
+      "approximate": false,
+      "molar_mass": 84.136,
+      "sulfur_mass_fraction": 0.38105,
+      "boiling_point": "bp-thiophene"
+    },
+    {
+      "id": "benzothiophene",
+      "kind": "molecule",
+      "label": "苯并噻吩",
+      "formula": "C8H6S",
+      "smiles": "c1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 8,
+      "approximate": false,
+      "molar_mass": 134.196,
+      "sulfur_mass_fraction": 0.2389,
+      "boiling_point": "bp-benzothiophene"
+    },
+    {
+      "id": "dbt",
+      "kind": "molecule",
+      "label": "二苯并噻吩",
+      "formula": "C12H8S",
+      "smiles": "c1ccc2c(c1)sc1ccccc12",
+      "series": "DBT",
+      "carbon_number": 12,
+      "approximate": false,
+      "molar_mass": 184.256,
+      "sulfur_mass_fraction": 0.174,
+      "boiling_point": "bp-dbt"
+    },
+    {
+      "id": "dmdbt46",
+      "kind": "molecule",
+      "label": "4,6-二甲基二苯并噻吩",
+      "formula": "C14H12S",
+      "smiles": "Cc1cccc2c1sc1c(C)cccc12",
+      "series": "DBT",
+      "carbon_number": 14,
+      "approximate": false,
+      "molar_mass": 212.31,
+      "sulfur_mass_fraction": 0.15101,
+      "boiling_point": "bp-dmdbt46"
+    },
+    {
+      "id": "butane",
+      "kind": "molecule",
+      "label": "正丁烷",
+      "formula": "C4H10",
+      "smiles": "CCCC",
+      "approximate": false,
+      "molar_mass": 58.124,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-butane"
+    },
+    {
+      "id": "ethylbenzene",
+      "kind": "molecule",
+      "label": "乙苯",
+      "formula": "C8H10",
+      "smiles": "CCc1ccccc1",
+      "approximate": false,
+      "molar_mass": 106.168,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-ethylbenzene"
+    },
+    {
+      "id": "biphenyl",
+      "kind": "molecule",
+      "label": "联苯",
+      "formula": "C12H10",
+      "smiles": "c1ccc(-c2ccccc2)cc1",
+      "approximate": false,
+      "molar_mass": 154.212,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-biphenyl"
+    },
+    {
+      "id": "dmbp33",
+      "kind": "molecule",
+      "label": "3,3'-二甲基联苯",
+      "formula": "C14H14",
+      "smiles": "Cc1cccc(-c2cccc(C)c2)c1",
+      "approximate": false,
+      "molar_mass": 182.266,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-dmbp33"
+    },
+    {
+      "id": "h2",
+      "kind": "molecule",
+      "label": "氢气",
+      "formula": "H2",
+      "smiles": "[H][H]",
+      "approximate": false,
+      "molar_mass": 2.016,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-h2"
+    },
+    {
+      "id": "h2s",
+      "kind": "molecule",
+      "label": "硫化氢",
+      "formula": "H2S",
+      "smiles": "S",
+      "approximate": false,
+      "molar_mass": 34.076,
+      "sulfur_mass_fraction": 0.94084,
+      "boiling_point": "bp-h2s"
+    },
+    {
+      "id": "lump-P-C6",
+      "kind": "lump",
+      "label": "正构烷烃 C6",
+      "formula": "C6H14",
+      "smiles": "CCCCCC",
+      "series": "P",
+      "carbon_number": 6,
+      "representative_smiles": "CCCCCC",
+      "approximate": true,
+      "molar_mass": 86.178,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C6"
+    },
+    {
+      "id": "lump-P-C10",
+      "kind": "lump",
+      "label": "正构烷烃 C10",
+      "formula": "C10H22",
+      "smiles": "CCCCCCCCCC",
+      "series": "P",
+      "carbon_number": 10,
+      "representative_smiles": "CCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 142.286,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C10"
+    },
+    {
+      "id": "lump-P-C14",
+      "kind": "lump",
+      "label": "正构烷烃 C14",
+      "formula": "C14H30",
+      "smiles": "CCCCCCCCCCCCCC",
+      "series": "P",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 198.394,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C14"
+    },
+    {
+      "id": "lump-P-C18",
+      "kind": "lump",
+      "label": "正构烷烃 C18",
+      "formula": "C18H38",
+      "smiles": "CCCCCCCCCCCCCCCCCC",
+      "series": "P",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 254.502,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C18"
+    },
+    {
+      "id": "lump-P-C22",
+      "kind": "lump",
+      "label": "正构烷烃 C22",
+      "formula": "C22H46",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCC",
+      "series": "P",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 310.61,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C22"
+    },
+    {
+      "id": "lump-P-C26",
+      "kind": "lump",
+      "label": "正构烷烃 C26",
+      "formula": "C26H54",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "series": "P",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 366.718,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C26"
+    },
+    {
+      "id": "lump-P-C30",
+      "kind": "lump",
+      "label": "正构烷烃 C30",
+      "formula": "C30H62",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "series": "P",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 422.826,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-P-C30"
+    },
+    {
+      "id": "lump-I-C6",
+      "kind": "lump",
+      "label": "异构烷烃 C6",
+      "formula": "C6H14",
+      "smiles": "CC(C)CCC",
+      "series": "I",
+      "carbon_number": 6,
+      "representative_smiles": "CC(C)CCC",
+      "approximate": true,
+      "molar_mass": 86.178,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C6"
+    },
+    {
+      "id": "lump-I-C10",
+      "kind": "lump",
+      "label": "异构烷烃 C10",
+      "formula": "C10H22",
+      "smiles": "CC(C)CCCCCCC",
+      "series": "I",
+      "carbon_number": 10,
+      "representative_smiles": "CC(C)CCCCCCC",
+      "approximate": true,
+      "molar_mass": 142.286,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C10"
+    },
+    {
+      "id": "lump-I-C14",
+      "kind": "lump",
+      "label": "异构烷烃 C14",
+      "formula": "C14H30",
+      "smiles": "CC(C)CCCCCCCCCCC",
+      "series": "I",
+      "carbon_number": 14,
+      "representative_smiles": "CC(C)CCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 198.394,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C14"
+    },
+    {
+      "id": "lump-I-C18",
+      "kind": "lump",
+      "label": "异构烷烃 C18",
+      "formula": "C18H38",
+      "smiles": "CC(C)CCCCCCCCCCCCCCC",
+      "series": "I",
+      "carbon_number": 18,
+      "representative_smiles": "CC(C)CCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 254.502,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C18"
+    },
+    {
+      "id": "lump-I-C22",
+      "kind": "lump",
+      "label": "异构烷烃 C22",
+      "formula": "C22H46",
+      "smiles": "CC(C)CCCCCCCCCCCCCCCCCCC",
+      "series": "I",
+      "carbon_number": 22,
+      "representative_smiles": "CC(C)CCCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 310.61,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C22"
+    },
+    {
+      "id": "lump-I-C26",
+      "kind": "lump",
+      "label": "异构烷烃 C26",
+      "formula": "C26H54",
+      "smiles": "CC(C)CCCCCCCCCCCCCCCCCCCCCCC",
+      "series": "I",
+      "carbon_number": 26,
+      "representative_smiles": "CC(C)CCCCCCCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 366.718,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C26"
+    },
+    {
+      "id": "lump-I-C30",
+      "kind": "lump",
+      "label": "异构烷烃 C30",
+      "formula": "C30H62",
+      "smiles": "CC(C)CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "series": "I",
+      "carbon_number": 30,
+      "representative_smiles": "CC(C)CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "approximate": true,
+      "molar_mass": 422.826,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-I-C30"
+    },
+    {
+      "id": "lump-N-C6",
+      "kind": "lump",
+      "label": "环烷 C6",
+      "formula": "C6H12",
+      "smiles": "C1CCCCC1",
+      "series": "N",
+      "carbon_number": 6,
+      "representative_smiles": "C1CCCCC1",
+      "approximate": true,
+      "molar_mass": 84.162,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C6"
+    },
+    {
+      "id": "lump-N-C10",
+      "kind": "lump",
+      "label": "环烷 C10",
+      "formula": "C10H20",
+      "smiles": "CCCCC1CCCCC1",
+      "series": "N",
+      "carbon_number": 10,
+      "representative_smiles": "CCCCC1CCCCC1",
+      "approximate": true,
+      "molar_mass": 140.27,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C10"
+    },
+    {
+      "id": "lump-N-C14",
+      "kind": "lump",
+      "label": "环烷 C14",
+      "formula": "C14H28",
+      "smiles": "CCCCCCCCC1CCCCC1",
+      "series": "N",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCCCC1CCCCC1",
+      "approximate": true,
+      "molar_mass": 196.378,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C14"
+    },
+    {
+      "id": "lump-N-C18",
+      "kind": "lump",
+      "label": "环烷 C18",
+      "formula": "C18H36",
+      "smiles": "CCCCCCCCCCCCC1CCCCC1",
+      "series": "N",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCCCC1CCCCC1",
+      "approximate": true,
+      "molar_mass": 252.486,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C18"
+    },
+    {
+      "id": "lump-N-C22",
+      "kind": "lump",
+      "label": "环烷 C22",
+      "formula": "C22H44",
+      "smiles": "CCCCCCCCCCCCCCCCC1CCCCC1",
+      "series": "N",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCCCCCCCC1CCCCC1",
+      "approximate": true,
+      "molar_mass": 308.594,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C22"
+    },
+    {
+      "id": "lump-N-C26",
+      "kind": "lump",
+      "label": "环烷 C26",
+      "formula": "C26H52",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCC1CCCCC1",
+      "series": "N",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCC1CCCCC1",
+      "approximate": true,
+      "molar_mass": 364.702,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C26"
+    },
+    {
+      "id": "lump-N-C30",
+      "kind": "lump",
+      "label": "环烷 C30",
+      "formula": "C30H60",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCCCC1CCCCC1",
+      "series": "N",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCCCC1CCCCC1",
+      "approximate": true,
+      "molar_mass": 420.81,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-N-C30"
+    },
+    {
+      "id": "lump-A1-C6",
+      "kind": "lump",
+      "label": "单环芳烃 C6",
+      "formula": "C6H6",
+      "smiles": "c1ccccc1",
+      "series": "A1",
+      "carbon_number": 6,
+      "representative_smiles": "c1ccccc1",
+      "approximate": true,
+      "molar_mass": 78.114,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C6"
+    },
+    {
+      "id": "lump-A1-C10",
+      "kind": "lump",
+      "label": "单环芳烃 C10",
+      "formula": "C10H14",
+      "smiles": "CCCCc1ccccc1",
+      "series": "A1",
+      "carbon_number": 10,
+      "representative_smiles": "CCCCc1ccccc1",
+      "approximate": true,
+      "molar_mass": 134.222,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C10"
+    },
+    {
+      "id": "lump-A1-C14",
+      "kind": "lump",
+      "label": "单环芳烃 C14",
+      "formula": "C14H22",
+      "smiles": "CCCCCCCCc1ccccc1",
+      "series": "A1",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCCCc1ccccc1",
+      "approximate": true,
+      "molar_mass": 190.33,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C14"
+    },
+    {
+      "id": "lump-A1-C18",
+      "kind": "lump",
+      "label": "单环芳烃 C18",
+      "formula": "C18H30",
+      "smiles": "CCCCCCCCCCCCc1ccccc1",
+      "series": "A1",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCCCc1ccccc1",
+      "approximate": true,
+      "molar_mass": 246.438,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C18"
+    },
+    {
+      "id": "lump-A1-C22",
+      "kind": "lump",
+      "label": "单环芳烃 C22",
+      "formula": "C22H38",
+      "smiles": "CCCCCCCCCCCCCCCCc1ccccc1",
+      "series": "A1",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCCCCCCCc1ccccc1",
+      "approximate": true,
+      "molar_mass": 302.546,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C22"
+    },
+    {
+      "id": "lump-A1-C26",
+      "kind": "lump",
+      "label": "单环芳烃 C26",
+      "formula": "C26H46",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCc1ccccc1",
+      "series": "A1",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCc1ccccc1",
+      "approximate": true,
+      "molar_mass": 358.654,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C26"
+    },
+    {
+      "id": "lump-A1-C30",
+      "kind": "lump",
+      "label": "单环芳烃 C30",
+      "formula": "C30H54",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCCCc1ccccc1",
+      "series": "A1",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCCCc1ccccc1",
+      "approximate": true,
+      "molar_mass": 414.762,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A1-C30"
+    },
+    {
+      "id": "lump-A2-C10",
+      "kind": "lump",
+      "label": "双环芳烃 C10",
+      "formula": "C10H8",
+      "smiles": "c1ccc2ccccc2c1",
+      "series": "A2",
+      "carbon_number": 10,
+      "representative_smiles": "c1ccc2ccccc2c1",
+      "approximate": true,
+      "molar_mass": 128.174,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A2-C10"
+    },
+    {
+      "id": "lump-A2-C14",
+      "kind": "lump",
+      "label": "双环芳烃 C14",
+      "formula": "C14H16",
+      "smiles": "CCCCc1ccc2ccccc2c1",
+      "series": "A2",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCc1ccc2ccccc2c1",
+      "approximate": true,
+      "molar_mass": 184.282,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A2-C14"
+    },
+    {
+      "id": "lump-A2-C18",
+      "kind": "lump",
+      "label": "双环芳烃 C18",
+      "formula": "C18H24",
+      "smiles": "CCCCCCCCc1ccc2ccccc2c1",
+      "series": "A2",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCc1ccc2ccccc2c1",
+      "approximate": true,
+      "molar_mass": 240.39,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A2-C18"
+    },
+    {
+      "id": "lump-A2-C22",
+      "kind": "lump",
+      "label": "双环芳烃 C22",
+      "formula": "C22H32",
+      "smiles": "CCCCCCCCCCCCc1ccc2ccccc2c1",
+      "series": "A2",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCCCc1ccc2ccccc2c1",
+      "approximate": true,
+      "molar_mass": 296.498,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A2-C22"
+    },
+    {
+      "id": "lump-A2-C26",
+      "kind": "lump",
+      "label": "双环芳烃 C26",
+      "formula": "C26H40",
+      "smiles": "CCCCCCCCCCCCCCCCc1ccc2ccccc2c1",
+      "series": "A2",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCCCc1ccc2ccccc2c1",
+      "approximate": true,
+      "molar_mass": 352.606,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A2-C26"
+    },
+    {
+      "id": "lump-A2-C30",
+      "kind": "lump",
+      "label": "双环芳烃 C30",
+      "formula": "C30H48",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCc1ccc2ccccc2c1",
+      "series": "A2",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCc1ccc2ccccc2c1",
+      "approximate": true,
+      "molar_mass": 408.714,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-A2-C30"
+    },
+    {
+      "id": "lump-T-C6",
+      "kind": "lump",
+      "label": "噻吩类 C6",
+      "formula": "C6H8S",
+      "smiles": "CCc1cccs1",
+      "series": "T",
+      "carbon_number": 6,
+      "representative_smiles": "CCc1cccs1",
+      "approximate": true,
+      "molar_mass": 112.19,
+      "sulfur_mass_fraction": 0.28577,
+      "boiling_point": "bp-lump-T-C6"
+    },
+    {
+      "id": "lump-T-C10",
+      "kind": "lump",
+      "label": "噻吩类 C10",
+      "formula": "C10H16S",
+      "smiles": "CCCCCCc1cccs1",
+      "series": "T",
+      "carbon_number": 10,
+      "representative_smiles": "CCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 168.298,
+      "sulfur_mass_fraction": 0.1905,
+      "boiling_point": "bp-lump-T-C10"
+    },
+    {
+      "id": "lump-T-C14",
+      "kind": "lump",
+      "label": "噻吩类 C14",
+      "formula": "C14H24S",
+      "smiles": "CCCCCCCCCCc1cccs1",
+      "series": "T",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 224.406,
+      "sulfur_mass_fraction": 0.14287,
+      "boiling_point": "bp-lump-T-C14"
+    },
+    {
+      "id": "lump-T-C18",
+      "kind": "lump",
+      "label": "噻吩类 C18",
+      "formula": "C18H32S",
+      "smiles": "CCCCCCCCCCCCCCc1cccs1",
+      "series": "T",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 280.514,
+      "sulfur_mass_fraction": 0.11429,
+      "boiling_point": "bp-lump-T-C18"
+    },
+    {
+      "id": "lump-T-C22",
+      "kind": "lump",
+      "label": "噻吩类 C22",
+      "formula": "C22H40S",
+      "smiles": "CCCCCCCCCCCCCCCCCCc1cccs1",
+      "series": "T",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 336.622,
+      "sulfur_mass_fraction": 0.09524,
+      "boiling_point": "bp-lump-T-C22"
+    },
+    {
+      "id": "lump-T-C26",
+      "kind": "lump",
+      "label": "噻吩类 C26",
+      "formula": "C26H48S",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCc1cccs1",
+      "series": "T",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 392.73,
+      "sulfur_mass_fraction": 0.08163,
+      "boiling_point": "bp-lump-T-C26"
+    },
+    {
+      "id": "lump-T-C30",
+      "kind": "lump",
+      "label": "噻吩类 C30",
+      "formula": "C30H56S",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCc1cccs1",
+      "series": "T",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 448.838,
+      "sulfur_mass_fraction": 0.07143,
+      "boiling_point": "bp-lump-T-C30"
+    },
+    {
+      "id": "lump-BT-C10",
+      "kind": "lump",
+      "label": "苯并噻吩类 C10",
+      "formula": "C10H10S",
+      "smiles": "CCc1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 10,
+      "representative_smiles": "CCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 162.25,
+      "sulfur_mass_fraction": 0.1976,
+      "boiling_point": "bp-lump-BT-C10"
+    },
+    {
+      "id": "lump-BT-C14",
+      "kind": "lump",
+      "label": "苯并噻吩类 C14",
+      "formula": "C14H18S",
+      "smiles": "CCCCCCc1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 218.358,
+      "sulfur_mass_fraction": 0.14682,
+      "boiling_point": "bp-lump-BT-C14"
+    },
+    {
+      "id": "lump-BT-C18",
+      "kind": "lump",
+      "label": "苯并噻吩类 C18",
+      "formula": "C18H26S",
+      "smiles": "CCCCCCCCCCc1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 274.466,
+      "sulfur_mass_fraction": 0.11681,
+      "boiling_point": "bp-lump-BT-C18"
+    },
+    {
+      "id": "lump-BT-C22",
+      "kind": "lump",
+      "label": "苯并噻吩类 C22",
+      "formula": "C22H34S",
+      "smiles": "CCCCCCCCCCCCCCc1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 330.574,
+      "sulfur_mass_fraction": 0.09698,
+      "boiling_point": "bp-lump-BT-C22"
+    },
+    {
+      "id": "lump-BT-C26",
+      "kind": "lump",
+      "label": "苯并噻吩类 C26",
+      "formula": "C26H42S",
+      "smiles": "CCCCCCCCCCCCCCCCCCc1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 386.682,
+      "sulfur_mass_fraction": 0.08291,
+      "boiling_point": "bp-lump-BT-C26"
+    },
+    {
+      "id": "lump-BT-C30",
+      "kind": "lump",
+      "label": "苯并噻吩类 C30",
+      "formula": "C30H50S",
+      "smiles": "CCCCCCCCCCCCCCCCCCCCCCc1ccc2sccc2c1",
+      "series": "BT",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 442.79,
+      "sulfur_mass_fraction": 0.0724,
+      "boiling_point": "bp-lump-BT-C30"
+    },
+    {
+      "id": "lump-DBT-C18",
+      "kind": "lump",
+      "label": "二苯并噻吩类 C18",
+      "formula": "C18H20S",
+      "smiles": "CCCCCCc1ccc2c(c1)sc1ccccc12",
+      "series": "DBT",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCc1ccc2c(c1)sc1ccccc12",
+      "approximate": true,
+      "molar_mass": 268.418,
+      "sulfur_mass_fraction": 0.11944,
+      "boiling_point": "bp-lump-DBT-C18"
+    },
+    {
+      "id": "lump-DBT-C22",
+      "kind": "lump",
+      "label": "二苯并噻吩类 C22",
+      "formula": "C22H28S",
+      "smiles": "CCCCCCCCCCc1ccc2c(c1)sc1ccccc12",
+      "series": "DBT",
+      "carbon_number": 22,
+      "representative_smiles": "CCCCCCCCCCc1ccc2c(c1)sc1ccccc12",
+      "approximate": true,
+      "molar_mass": 324.526,
+      "sulfur_mass_fraction": 0.09879,
+      "boiling_point": "bp-lump-DBT-C22"
+    },
+    {
+      "id": "lump-DBT-C26",
+      "kind": "lump",
+      "label": "二苯并噻吩类 C26",
+      "formula": "C26H36S",
+      "smiles": "CCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12",
+      "series": "DBT",
+      "carbon_number": 26,
+      "representative_smiles": "CCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12",
+      "approximate": true,
+      "molar_mass": 380.634,
+      "sulfur_mass_fraction": 0.08423,
+      "boiling_point": "bp-lump-DBT-C26"
+    },
+    {
+      "id": "lump-DBT-C30",
+      "kind": "lump",
+      "label": "二苯并噻吩类 C30",
+      "formula": "C30H44S",
+      "smiles": "CCCCCCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12",
+      "series": "DBT",
+      "carbon_number": 30,
+      "representative_smiles": "CCCCCCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12",
+      "approximate": true,
+      "molar_mass": 436.742,
+      "sulfur_mass_fraction": 0.07341,
+      "boiling_point": "bp-lump-DBT-C30"
+    },
+    {
+      "id": "lump-T-C10-hds",
+      "kind": "lump",
+      "label": "噻吩类 C10 脱硫产物",
+      "formula": "C10H22",
+      "smiles": "CCCCCCc1cccs1",
+      "series": "T-HDS",
+      "carbon_number": 10,
+      "representative_smiles": "CCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 142.286,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-T-C10-hds"
+    },
+    {
+      "id": "lump-T-C14-hds",
+      "kind": "lump",
+      "label": "噻吩类 C14 脱硫产物",
+      "formula": "C14H30",
+      "smiles": "CCCCCCCCCCc1cccs1",
+      "series": "T-HDS",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 198.394,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-T-C14-hds"
+    },
+    {
+      "id": "lump-T-C18-hds",
+      "kind": "lump",
+      "label": "噻吩类 C18 脱硫产物",
+      "formula": "C18H38",
+      "smiles": "CCCCCCCCCCCCCCc1cccs1",
+      "series": "T-HDS",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCCCCCc1cccs1",
+      "approximate": true,
+      "molar_mass": 254.502,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-T-C18-hds"
+    },
+    {
+      "id": "lump-BT-C10-hds",
+      "kind": "lump",
+      "label": "苯并噻吩类 C10 脱硫产物",
+      "formula": "C10H14",
+      "smiles": "CCc1ccc2sccc2c1",
+      "series": "BT-HDS",
+      "carbon_number": 10,
+      "representative_smiles": "CCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 134.222,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-BT-C10-hds"
+    },
+    {
+      "id": "lump-BT-C14-hds",
+      "kind": "lump",
+      "label": "苯并噻吩类 C14 脱硫产物",
+      "formula": "C14H22",
+      "smiles": "CCCCCCc1ccc2sccc2c1",
+      "series": "BT-HDS",
+      "carbon_number": 14,
+      "representative_smiles": "CCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 190.33,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-BT-C14-hds"
+    },
+    {
+      "id": "lump-BT-C18-hds",
+      "kind": "lump",
+      "label": "苯并噻吩类 C18 脱硫产物",
+      "formula": "C18H30",
+      "smiles": "CCCCCCCCCCc1ccc2sccc2c1",
+      "series": "BT-HDS",
+      "carbon_number": 18,
+      "representative_smiles": "CCCCCCCCCCc1ccc2sccc2c1",
+      "approximate": true,
+      "molar_mass": 246.438,
+      "sulfur_mass_fraction": 0,
+      "boiling_point": "bp-lump-BT-C18-hds"
+    }
+  ],
+  "streams": [
+    {
+      "id": "crude",
+      "label": "原油 C-01",
+      "fraction_type": "crude",
+      "basis_mass_kg": 100
+    },
+    {
+      "id": "naphtha",
+      "label": "石脑油",
+      "fraction_type": "naphtha",
+      "basis_mass_kg": 16.003,
+      "generated_by": "run-cut-v2"
+    },
+    {
+      "id": "diesel",
+      "label": "直馏柴油",
+      "fraction_type": "diesel",
+      "basis_mass_kg": 41.01,
+      "generated_by": "run-cut-v2"
+    },
+    {
+      "id": "atm-residue",
+      "label": "常压渣油",
+      "fraction_type": "atm_residue",
+      "basis_mass_kg": 42.987,
+      "generated_by": "run-cut-v2"
+    },
+    {
+      "id": "hydrogen",
+      "label": "氢气",
+      "fraction_type": "hydrogen",
+      "basis_mass_kg": 0.1105
+    },
+    {
+      "id": "treated-diesel",
+      "label": "精制柴油",
+      "fraction_type": "treated_diesel",
+      "basis_mass_kg": 40.5078,
+      "generated_by": "run-hds-v2"
+    },
+    {
+      "id": "h2s",
+      "label": "硫化氢",
+      "fraction_type": "h2s",
+      "basis_mass_kg": 0.6127,
+      "generated_by": "run-hds-v2"
+    }
+  ],
+  "compositions": [
+    {
+      "id": "comp-crude-v1",
+      "stream": "crude",
+      "version": 1,
+      "is_current": false,
+      "entries": [
+        {
+          "species": "lump-N-C22",
+          "mass_fraction": 0.04399003
+        },
+        {
+          "species": "lump-N-C26",
+          "mass_fraction": 0.04399004
+        },
+        {
+          "species": "lump-P-C22",
+          "mass_fraction": 0.04223044
+        },
+        {
+          "species": "lump-P-C26",
+          "mass_fraction": 0.04223044
+        },
+        {
+          "species": "lump-N-C18",
+          "mass_fraction": 0.03729084
+        },
+        {
+          "species": "lump-N-C30",
+          "mass_fraction": 0.03729084
+        },
+        {
+          "species": "lump-N-C10",
+          "mass_fraction": 0.03651568
+        },
+        {
+          "species": "lump-P-C18",
+          "mass_fraction": 0.03579921
+        },
+        {
+          "species": "lump-P-C30",
+          "mass_fraction": 0.03579921
+        },
+        {
+          "species": "lump-P-C10",
+          "mass_fraction": 0.03505505
+        },
+        {
+          "species": "lump-N-C6",
+          "mass_fraction": 0.03129688
+        },
+        {
+          "species": "lump-P-C6",
+          "mass_fraction": 0.030045
+        },
+        {
+          "species": "lump-N-C14",
+          "mass_fraction": 0.02763114
+        },
+        {
+          "species": "lump-P-C14",
+          "mass_fraction": 0.0265259
+        },
+        {
+          "species": "lump-I-C22",
+          "mass_fraction": 0.02639402
+        },
+        {
+          "species": "lump-I-C26",
+          "mass_fraction": 0.02639402
+        },
+        {
+          "species": "lump-A1-C22",
+          "mass_fraction": 0.02639402
+        },
+        {
+          "species": "lump-A1-C26",
+          "mass_fraction": 0.02639402
+        },
+        {
+          "species": "lump-I-C18",
+          "mass_fraction": 0.0223745
+        },
+        {
+          "species": "lump-I-C30",
+          "mass_fraction": 0.0223745
+        },
+        {
+          "species": "lump-A1-C18",
+          "mass_fraction": 0.0223745
+        },
+        {
+          "species": "lump-A1-C30",
+          "mass_fraction": 0.0223745
+        },
+        {
+          "species": "lump-I-C10",
+          "mass_fraction": 0.02190941
+        },
+        {
+          "species": "lump-A1-C10",
+          "mass_fraction": 0.02190941
+        },
+        {
+          "species": "lump-I-C6",
+          "mass_fraction": 0.01877813
+        },
+        {
+          "species": "lump-A1-C6",
+          "mass_fraction": 0.01877813
+        },
+        {
+          "species": "lump-A2-C22",
+          "mass_fraction": 0.01802262
+        },
+        {
+          "species": "lump-A2-C26",
+          "mass_fraction": 0.01802262
+        },
+        {
+          "species": "lump-I-C14",
+          "mass_fraction": 0.01657869
+        },
+        {
+          "species": "lump-A1-C14",
+          "mass_fraction": 0.01657869
+        },
+        {
+          "species": "lump-A2-C18",
+          "mass_fraction": 0.01527797
+        },
+        {
+          "species": "lump-A2-C30",
+          "mass_fraction": 0.01527797
+        },
+        {
+          "species": "lump-A2-C10",
+          "mass_fraction": 0.01496039
+        },
+        {
+          "species": "lump-A2-C14",
+          "mass_fraction": 0.01132041
+        },
+        {
+          "species": "lump-DBT-C22",
+          "mass_fraction": 0.00788111
+        },
+        {
+          "species": "lump-DBT-C26",
+          "mass_fraction": 0.00788111
+        },
+        {
+          "species": "lump-DBT-C18",
+          "mass_fraction": 0.0066809
+        },
+        {
+          "species": "lump-DBT-C30",
+          "mass_fraction": 0.0066809
+        },
+        {
+          "species": "dbt",
+          "mass_fraction": 0.00545189
+        },
+        {
+          "species": "lump-BT-C22",
+          "mass_fraction": 0.00528937
+        },
+        {
+          "species": "lump-BT-C26",
+          "mass_fraction": 0.00528937
+        },
+        {
+          "species": "lump-BT-C18",
+          "mass_fraction": 0.00448385
+        },
+        {
+          "species": "lump-BT-C30",
+          "mass_fraction": 0.00448385
+        },
+        {
+          "species": "lump-BT-C10",
+          "mass_fraction": 0.00439065
+        },
+        {
+          "species": "benzothiophene",
+          "mass_fraction": 0.00408892
+        },
+        {
+          "species": "lump-T-C22",
+          "mass_fraction": 0.00348581
+        },
+        {
+          "species": "lump-T-C26",
+          "mass_fraction": 0.00348581
+        },
+        {
+          "species": "lump-BT-C14",
+          "mass_fraction": 0.00332237
+        },
+        {
+          "species": "lump-T-C18",
+          "mass_fraction": 0.00295496
+        },
+        {
+          "species": "lump-T-C30",
+          "mass_fraction": 0.00295496
+        },
+        {
+          "species": "lump-T-C10",
+          "mass_fraction": 0.00289354
+        },
+        {
+          "species": "thiophene",
+          "mass_fraction": 0.00272595
+        },
+        {
+          "species": "dmdbt46",
+          "mass_fraction": 0.00272595
+        },
+        {
+          "species": "lump-T-C6",
+          "mass_fraction": 0.00247999
+        },
+        {
+          "species": "lump-T-C14",
+          "mass_fraction": 0.00218952
+        }
+      ]
+    },
+    {
+      "id": "comp-crude-v2",
+      "stream": "crude",
+      "version": 2,
+      "is_current": true,
+      "was_revision_of": "comp-crude-v1",
+      "entries": [
+        {
+          "species": "lump-N-C22",
+          "mass_fraction": 0.04370597
+        },
+        {
+          "species": "lump-N-C26",
+          "mass_fraction": 0.04370594
+        },
+        {
+          "species": "lump-P-C22",
+          "mass_fraction": 0.0419577
+        },
+        {
+          "species": "lump-P-C26",
+          "mass_fraction": 0.0419577
+        },
+        {
+          "species": "lump-N-C18",
+          "mass_fraction": 0.03705
+        },
+        {
+          "species": "lump-N-C30",
+          "mass_fraction": 0.03705
+        },
+        {
+          "species": "lump-N-C10",
+          "mass_fraction": 0.03627985
+        },
+        {
+          "species": "lump-P-C18",
+          "mass_fraction": 0.035568
+        },
+        {
+          "species": "lump-P-C30",
+          "mass_fraction": 0.035568
+        },
+        {
+          "species": "lump-P-C10",
+          "mass_fraction": 0.03482865
+        },
+        {
+          "species": "lump-N-C6",
+          "mass_fraction": 0.03109475
+        },
+        {
+          "species": "lump-P-C6",
+          "mass_fraction": 0.02985096
+        },
+        {
+          "species": "lump-N-C14",
+          "mass_fraction": 0.02745269
+        },
+        {
+          "species": "lump-P-C14",
+          "mass_fraction": 0.02635459
+        },
+        {
+          "species": "lump-I-C22",
+          "mass_fraction": 0.02622356
+        },
+        {
+          "species": "lump-I-C26",
+          "mass_fraction": 0.02622356
+        },
+        {
+          "species": "lump-A1-C22",
+          "mass_fraction": 0.02622356
+        },
+        {
+          "species": "lump-A1-C26",
+          "mass_fraction": 0.02622356
+        },
+        {
+          "species": "lump-I-C18",
+          "mass_fraction": 0.02223
+        },
+        {
+          "species": "lump-I-C30",
+          "mass_fraction": 0.02223
+        },
+        {
+          "species": "lump-A1-C18",
+          "mass_fraction": 0.02223
+        },
+        {
+          "species": "lump-A1-C30",
+          "mass_fraction": 0.02223
+        },
+        {
+          "species": "lump-I-C10",
+          "mass_fraction": 0.02176791
+        },
+        {
+          "species": "lump-A1-C10",
+          "mass_fraction": 0.02176791
+        },
+        {
+          "species": "lump-I-C6",
+          "mass_fraction": 0.01865685
+        },
+        {
+          "species": "lump-A1-C6",
+          "mass_fraction": 0.01865685
+        },
+        {
+          "species": "lump-A2-C22",
+          "mass_fraction": 0.01790622
+        },
+        {
+          "species": "lump-A2-C26",
+          "mass_fraction": 0.01790622
+        },
+        {
+          "species": "lump-I-C14",
+          "mass_fraction": 0.01647162
+        },
+        {
+          "species": "lump-A1-C14",
+          "mass_fraction": 0.01647162
+        },
+        {
+          "species": "lump-A2-C18",
+          "mass_fraction": 0.0151793
+        },
+        {
+          "species": "lump-A2-C30",
+          "mass_fraction": 0.0151793
+        },
+        {
+          "species": "lump-A2-C10",
+          "mass_fraction": 0.01486377
+        },
+        {
+          "species": "lump-A2-C14",
+          "mass_fraction": 0.0112473
+        },
+        {
+          "species": "lump-DBT-C22",
+          "mass_fraction": 0.00783021
+        },
+        {
+          "species": "lump-DBT-C26",
+          "mass_fraction": 0.00783021
+        },
+        {
+          "species": "lump-DBT-C18",
+          "mass_fraction": 0.00663775
+        },
+        {
+          "species": "lump-DBT-C30",
+          "mass_fraction": 0.00663775
+        },
+        {
+          "species": "dbt",
+          "mass_fraction": 0.00650002
+        },
+        {
+          "species": "lump-BT-C18",
+          "mass_fraction": 0.00534587
+        },
+        {
+          "species": "lump-BT-C22",
+          "mass_fraction": 0.0052552
+        },
+        {
+          "species": "lump-BT-C26",
+          "mass_fraction": 0.0052552
+        },
+        {
+          "species": "lump-BT-C10",
+          "mass_fraction": 0.00523475
+        },
+        {
+          "species": "benzothiophene",
+          "mass_fraction": 0.00487501
+        },
+        {
+          "species": "lump-BT-C30",
+          "mass_fraction": 0.00445489
+        },
+        {
+          "species": "lump-BT-C14",
+          "mass_fraction": 0.0039611
+        },
+        {
+          "species": "lump-T-C18",
+          "mass_fraction": 0.00352305
+        },
+        {
+          "species": "lump-T-C22",
+          "mass_fraction": 0.0034633
+        },
+        {
+          "species": "lump-T-C26",
+          "mass_fraction": 0.0034633
+        },
+        {
+          "species": "lump-T-C10",
+          "mass_fraction": 0.00344982
+        },
+        {
+          "species": "dmdbt46",
+          "mass_fraction": 0.00325001
+        },
+        {
+          "species": "lump-T-C30",
+          "mass_fraction": 0.00293588
+        },
+        {
+          "species": "thiophene",
+          "mass_fraction": 0.00270834
+        },
+        {
+          "species": "lump-T-C14",
+          "mass_fraction": 0.00261045
+        },
+        {
+          "species": "lump-T-C6",
+          "mass_fraction": 0.00246398
+        }
+      ]
+    },
+    {
+      "id": "comp-diesel-v1",
+      "stream": "diesel",
+      "version": 1,
+      "is_current": false,
+      "generated_by": "run-cut-v1",
+      "entries": [
+        {
+          "species": "lump-P-C22",
+          "mass_fraction": 0.10394843
+        },
+        {
+          "species": "lump-N-C18",
+          "mass_fraction": 0.0917898
+        },
+        {
+          "species": "lump-N-C10",
+          "mass_fraction": 0.08988177
+        },
+        {
+          "species": "lump-P-C18",
+          "mass_fraction": 0.08811821
+        },
+        {
+          "species": "lump-N-C14",
+          "mass_fraction": 0.06801288
+        },
+        {
+          "species": "lump-P-C14",
+          "mass_fraction": 0.06529236
+        },
+        {
+          "species": "lump-I-C22",
+          "mass_fraction": 0.06496776
+        },
+        {
+          "species": "lump-I-C18",
+          "mass_fraction": 0.05507388
+        },
+        {
+          "species": "lump-A1-C18",
+          "mass_fraction": 0.05507388
+        },
+        {
+          "species": "lump-A1-C10",
+          "mass_fraction": 0.05392906
+        },
+        {
+          "species": "lump-I-C14",
+          "mass_fraction": 0.04080773
+        },
+        {
+          "species": "lump-A1-C14",
+          "mass_fraction": 0.04080773
+        },
+        {
+          "species": "lump-A2-C18",
+          "mass_fraction": 0.03760606
+        },
+        {
+          "species": "lump-A2-C10",
+          "mass_fraction": 0.03682435
+        },
+        {
+          "species": "lump-A2-C14",
+          "mass_fraction": 0.02786471
+        },
+        {
+          "species": "dbt",
+          "mass_fraction": 0.0134196
+        },
+        {
+          "species": "lump-BT-C18",
+          "mass_fraction": 0.01103681
+        },
+        {
+          "species": "lump-BT-C10",
+          "mass_fraction": 0.01080739
+        },
+        {
+          "species": "benzothiophene",
+          "mass_fraction": 0.0100647
+        },
+        {
+          "species": "lump-BT-C14",
+          "mass_fraction": 0.00817787
+        },
+        {
+          "species": "lump-T-C18",
+          "mass_fraction": 0.00727351
+        },
+        {
+          "species": "lump-T-C10",
+          "mass_fraction": 0.00712231
+        },
+        {
+          "species": "dmdbt46",
+          "mass_fraction": 0.0067098
+        },
+        {
+          "species": "lump-T-C14",
+          "mass_fraction": 0.0053894
+        }
+      ]
+    },
+    {
+      "id": "comp-diesel-v2",
+      "stream": "diesel",
+      "version": 2,
+      "is_current": true,
+      "generated_by": "run-cut-v2",
+      "entries": [
+        {
+          "species": "lump-P-C22",
+          "mass_fraction": 0.10231141
+        },
+        {
+          "species": "lump-N-C18",
+          "mass_fraction": 0.09034427
+        },
+        {
+          "species": "lump-N-C10",
+          "mass_fraction": 0.08846629
+        },
+        {
+          "species": "lump-P-C18",
+          "mass_fraction": 0.0867305
+        },
+        {
+          "species": "lump-N-C14",
+          "mass_fraction": 0.06694179
+        },
+        {
+          "species": "lump-P-C14",
+          "mass_fraction": 0.06426412
+        },
+        {
+          "species": "lump-I-C22",
+          "mass_fraction": 0.06394463
+        },
+        {
+          "species": "lump-I-C18",
+          "mass_fraction": 0.05420656
+        },
+        {
+          "species": "lump-A1-C18",
+          "mass_fraction": 0.05420656
+        },
+        {
+          "species": "lump-A1-C10",
+          "mass_fraction": 0.05307977
+        },
+        {
+          "species": "lump-I-C14",
+          "mass_fraction": 0.04016507
+        },
+        {
+          "species": "lump-A1-C14",
+          "mass_fraction": 0.04016507
+        },
+        {
+          "species": "lump-A2-C18",
+          "mass_fraction": 0.03701383
+        },
+        {
+          "species": "lump-A2-C10",
+          "mass_fraction": 0.03624443
+        },
+        {
+          "species": "lump-A2-C14",
+          "mass_fraction": 0.02742589
+        },
+        {
+          "species": "dbt",
+          "mass_fraction": 0.01584991
+        },
+        {
+          "species": "lump-BT-C18",
+          "mass_fraction": 0.0130356
+        },
+        {
+          "species": "lump-BT-C10",
+          "mass_fraction": 0.01276463
+        },
+        {
+          "species": "benzothiophene",
+          "mass_fraction": 0.01188743
+        },
+        {
+          "species": "lump-BT-C14",
+          "mass_fraction": 0.0096589
+        },
+        {
+          "species": "lump-T-C18",
+          "mass_fraction": 0.00859076
+        },
+        {
+          "species": "lump-T-C10",
+          "mass_fraction": 0.00841218
+        },
+        {
+          "species": "dmdbt46",
+          "mass_fraction": 0.00792496
+        },
+        {
+          "species": "lump-T-C14",
+          "mass_fraction": 0.00636544
+        }
+      ]
+    },
+    {
+      "id": "comp-treated-diesel-v1",
+      "stream": "treated-diesel",
+      "version": 1,
+      "is_current": false,
+      "generated_by": "run-hds-v1",
+      "entries": [
+        {
+          "species": "lump-P-C22",
+          "mass_fraction": 0.10503747
+        },
+        {
+          "species": "lump-N-C18",
+          "mass_fraction": 0.09275148
+        },
+        {
+          "species": "lump-N-C10",
+          "mass_fraction": 0.09082345
+        },
+        {
+          "species": "lump-P-C18",
+          "mass_fraction": 0.08904142
+        },
+        {
+          "species": "lump-N-C14",
+          "mass_fraction": 0.06872544
+        },
+        {
+          "species": "lump-P-C14",
+          "mass_fraction": 0.06597642
+        },
+        {
+          "species": "lump-I-C22",
+          "mass_fraction": 0.06564842
+        },
+        {
+          "species": "lump-I-C18",
+          "mass_fraction": 0.05565089
+        },
+        {
+          "species": "lump-A1-C18",
+          "mass_fraction": 0.05565089
+        },
+        {
+          "species": "lump-A1-C10",
+          "mass_fraction": 0.05449407
+        },
+        {
+          "species": "lump-I-C14",
+          "mass_fraction": 0.04123527
+        },
+        {
+          "species": "lump-A1-C14",
+          "mass_fraction": 0.04123527
+        },
+        {
+          "species": "lump-A2-C18",
+          "mass_fraction": 0.03800006
+        },
+        {
+          "species": "lump-A2-C10",
+          "mass_fraction": 0.03721015
+        },
+        {
+          "species": "lump-A2-C14",
+          "mass_fraction": 0.02815665
+        },
+        {
+          "species": "lump-BT-C18-hds",
+          "mass_fraction": 0.0095129
+        },
+        {
+          "species": "biphenyl",
+          "mass_fraction": 0.0090793
+        },
+        {
+          "species": "lump-BT-C10-hds",
+          "mass_fraction": 0.00858242
+        },
+        {
+          "species": "ethylbenzene",
+          "mass_fraction": 0.00764372
+        },
+        {
+          "species": "lump-BT-C14-hds",
+          "mass_fraction": 0.00684272
+        },
+        {
+          "species": "lump-T-C18-hds",
+          "mass_fraction": 0.00653481
+        },
+        {
+          "species": "lump-T-C10-hds",
+          "mass_fraction": 0.00596289
+        },
+        {
+          "species": "lump-T-C14-hds",
+          "mass_fraction": 0.00471832
+        },
+        {
+          "species": "dmdbt46",
+          "mass_fraction": 0.00372905
+        },
+        {
+          "species": "dbt",
+          "mass_fraction": 0.00271204
+        },
+        {
+          "species": "dmbp33",
+          "mass_fraction": 0.00261929
+        },
+        {
+          "species": "lump-BT-C18",
+          "mass_fraction": 0.00055762
+        },
+        {
+          "species": "lump-BT-C10",
+          "mass_fraction": 0.00054603
+        },
+        {
+          "species": "benzothiophene",
+          "mass_fraction": 0.00050851
+        },
+        {
+          "species": "lump-BT-C14",
+          "mass_fraction": 0.00041318
+        },
+        {
+          "species": "lump-T-C18",
+          "mass_fraction": 0.00014699
+        },
+        {
+          "species": "lump-T-C10",
+          "mass_fraction": 0.00014394
+        },
+        {
+          "species": "lump-T-C14",
+          "mass_fraction": 0.00010892
+        }
+      ]
+    },
+    {
+      "id": "comp-treated-diesel-v2",
+      "stream": "treated-diesel",
+      "version": 2,
+      "is_current": true,
+      "generated_by": "run-hds-v2",
+      "entries": [
+        {
+          "species": "lump-P-C22",
+          "mass_fraction": 0.10357985
+        },
+        {
+          "species": "lump-N-C18",
+          "mass_fraction": 0.09146434
+        },
+        {
+          "species": "lump-N-C10",
+          "mass_fraction": 0.08956308
+        },
+        {
+          "species": "lump-P-C18",
+          "mass_fraction": 0.08780577
+        },
+        {
+          "species": "lump-N-C14",
+          "mass_fraction": 0.06777172
+        },
+        {
+          "species": "lump-P-C14",
+          "mass_fraction": 0.06506085
+        },
+        {
+          "species": "lump-I-C22",
+          "mass_fraction": 0.0647374
+        },
+        {
+          "species": "lump-I-C18",
+          "mass_fraction": 0.05487861
+        },
+        {
+          "species": "lump-A1-C18",
+          "mass_fraction": 0.05487861
+        },
+        {
+          "species": "lump-A1-C10",
+          "mass_fraction": 0.05373785
+        },
+        {
+          "species": "lump-I-C14",
+          "mass_fraction": 0.04066303
+        },
+        {
+          "species": "lump-A1-C14",
+          "mass_fraction": 0.04066303
+        },
+        {
+          "species": "lump-A2-C18",
+          "mass_fraction": 0.03747272
+        },
+        {
+          "species": "lump-A2-C10",
+          "mass_fraction": 0.03669378
+        },
+        {
+          "species": "lump-A2-C14",
+          "mass_fraction": 0.02776591
+        },
+        {
+          "species": "lump-BT-C18-hds",
+          "mass_fraction": 0.01125706
+        },
+        {
+          "species": "biphenyl",
+          "mass_fraction": 0.01074397
+        },
+        {
+          "species": "lump-BT-C10-hds",
+          "mass_fraction": 0.01015599
+        },
+        {
+          "species": "ethylbenzene",
+          "mass_fraction": 0.00904518
+        },
+        {
+          "species": "lump-BT-C14-hds",
+          "mass_fraction": 0.00809731
+        },
+        {
+          "species": "lump-T-C18-hds",
+          "mass_fraction": 0.00773295
+        },
+        {
+          "species": "lump-T-C10-hds",
+          "mass_fraction": 0.00705617
+        },
+        {
+          "species": "lump-T-C14-hds",
+          "mass_fraction": 0.00558341
+        },
+        {
+          "species": "dmdbt46",
+          "mass_fraction": 0.00441276
+        },
+        {
+          "species": "dbt",
+          "mass_fraction": 0.00320928
+        },
+        {
+          "species": "dmbp33",
+          "mass_fraction": 0.00309953
+        },
+        {
+          "species": "lump-BT-C18",
+          "mass_fraction": 0.00065986
+        },
+        {
+          "species": "lump-BT-C10",
+          "mass_fraction": 0.00064614
+        },
+        {
+          "species": "benzothiophene",
+          "mass_fraction": 0.00060174
+        },
+        {
+          "species": "lump-BT-C14",
+          "mass_fraction": 0.00048893
+        },
+        {
+          "species": "lump-T-C18",
+          "mass_fraction": 0.00017395
+        },
+        {
+          "species": "lump-T-C10",
+          "mass_fraction": 0.00017033
+        },
+        {
+          "species": "lump-T-C14",
+          "mass_fraction": 0.00012889
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "bp-thiophene",
+      "subject": "thiophene",
+      "property": "normal_boiling_point",
+      "value": 84.2,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-benzothiophene",
+      "subject": "benzothiophene",
+      "property": "normal_boiling_point",
+      "value": 221,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-dbt",
+      "subject": "dbt",
+      "property": "normal_boiling_point",
+      "value": 332.5,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-dmdbt46",
+      "subject": "dmdbt46",
+      "property": "normal_boiling_point",
+      "value": 364.9,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:COMMON_CHEMISTRY"
+    },
+    {
+      "id": "bp-butane",
+      "subject": "butane",
+      "property": "normal_boiling_point",
+      "value": -0.5,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-ethylbenzene",
+      "subject": "ethylbenzene",
+      "property": "normal_boiling_point",
+      "value": 136.2,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-biphenyl",
+      "subject": "biphenyl",
+      "property": "normal_boiling_point",
+      "value": 255,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-dmbp33",
+      "subject": "dmbp33",
+      "property": "normal_boiling_point",
+      "value": 286,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-h2",
+      "subject": "h2",
+      "property": "normal_boiling_point",
+      "value": -252.9,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-h2s",
+      "subject": "h2s",
+      "property": "normal_boiling_point",
+      "value": -60.3,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-P-C6",
+      "subject": "lump-P-C6",
+      "property": "normal_boiling_point",
+      "value": 68.7,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-P-C10",
+      "subject": "lump-P-C10",
+      "property": "normal_boiling_point",
+      "value": 174.1,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-P-C14",
+      "subject": "lump-P-C14",
+      "property": "normal_boiling_point",
+      "value": 253.6,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-P-C18",
+      "subject": "lump-P-C18",
+      "property": "normal_boiling_point",
+      "value": 316.3,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-P-C22",
+      "subject": "lump-P-C22",
+      "property": "normal_boiling_point",
+      "value": 368.6,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-P-C26",
+      "subject": "lump-P-C26",
+      "property": "normal_boiling_point",
+      "value": 412.2,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-P-C30",
+      "subject": "lump-P-C30",
+      "property": "normal_boiling_point",
+      "value": 449.7,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C6",
+      "subject": "lump-I-C6",
+      "property": "normal_boiling_point",
+      "value": 58.4,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C10",
+      "subject": "lump-I-C10",
+      "property": "normal_boiling_point",
+      "value": 166.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C14",
+      "subject": "lump-I-C14",
+      "property": "normal_boiling_point",
+      "value": 246.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C18",
+      "subject": "lump-I-C18",
+      "property": "normal_boiling_point",
+      "value": 310.3,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C22",
+      "subject": "lump-I-C22",
+      "property": "normal_boiling_point",
+      "value": 363.2,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C26",
+      "subject": "lump-I-C26",
+      "property": "normal_boiling_point",
+      "value": 407.2,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-I-C30",
+      "subject": "lump-I-C30",
+      "property": "normal_boiling_point",
+      "value": 445.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-N-C6",
+      "subject": "lump-N-C6",
+      "property": "normal_boiling_point",
+      "value": 84.2,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-N-C10",
+      "subject": "lump-N-C10",
+      "property": "normal_boiling_point",
+      "value": 186.1,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-N-C14",
+      "subject": "lump-N-C14",
+      "property": "normal_boiling_point",
+      "value": 263.7,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-N-C18",
+      "subject": "lump-N-C18",
+      "property": "normal_boiling_point",
+      "value": 325.2,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-N-C22",
+      "subject": "lump-N-C22",
+      "property": "normal_boiling_point",
+      "value": 376.7,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-N-C26",
+      "subject": "lump-N-C26",
+      "property": "normal_boiling_point",
+      "value": 419.6,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-N-C30",
+      "subject": "lump-N-C30",
+      "property": "normal_boiling_point",
+      "value": 456.6,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A1-C6",
+      "subject": "lump-A1-C6",
+      "property": "normal_boiling_point",
+      "value": 86.8,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-A1-C10",
+      "subject": "lump-A1-C10",
+      "property": "normal_boiling_point",
+      "value": 188.1,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-A1-C14",
+      "subject": "lump-A1-C14",
+      "property": "normal_boiling_point",
+      "value": 265.4,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-A1-C18",
+      "subject": "lump-A1-C18",
+      "property": "normal_boiling_point",
+      "value": 326.7,
+      "unit": "DEG_C",
+      "origin": "reference",
+      "procedure": "chemicals:CRC_INORG_ORG"
+    },
+    {
+      "id": "bp-lump-A1-C22",
+      "subject": "lump-A1-C22",
+      "property": "normal_boiling_point",
+      "value": 378,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A1-C26",
+      "subject": "lump-A1-C26",
+      "property": "normal_boiling_point",
+      "value": 420.9,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A1-C30",
+      "subject": "lump-A1-C30",
+      "property": "normal_boiling_point",
+      "value": 457.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A2-C10",
+      "subject": "lump-A2-C10",
+      "property": "normal_boiling_point",
+      "value": 214.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A2-C14",
+      "subject": "lump-A2-C14",
+      "property": "normal_boiling_point",
+      "value": 287.4,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A2-C18",
+      "subject": "lump-A2-C18",
+      "property": "normal_boiling_point",
+      "value": 346.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A2-C22",
+      "subject": "lump-A2-C22",
+      "property": "normal_boiling_point",
+      "value": 395.6,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A2-C26",
+      "subject": "lump-A2-C26",
+      "property": "normal_boiling_point",
+      "value": 437,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-A2-C30",
+      "subject": "lump-A2-C30",
+      "property": "normal_boiling_point",
+      "value": 472.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-T-C6",
+      "subject": "lump-T-C6",
+      "property": "normal_boiling_point",
+      "value": 139.7,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-T-C10",
+      "subject": "lump-T-C10",
+      "property": "normal_boiling_point",
+      "value": 229.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-T-C14",
+      "subject": "lump-T-C14",
+      "property": "normal_boiling_point",
+      "value": 300.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-T-C18",
+      "subject": "lump-T-C18",
+      "property": "normal_boiling_point",
+      "value": 357.3,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-T-C22",
+      "subject": "lump-T-C22",
+      "property": "normal_boiling_point",
+      "value": 405.7,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-T-C26",
+      "subject": "lump-T-C26",
+      "property": "normal_boiling_point",
+      "value": 446.3,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-T-C30",
+      "subject": "lump-T-C30",
+      "property": "normal_boiling_point",
+      "value": 481.5,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-BT-C10",
+      "subject": "lump-BT-C10",
+      "property": "normal_boiling_point",
+      "value": 244.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-BT-C14",
+      "subject": "lump-BT-C14",
+      "property": "normal_boiling_point",
+      "value": 312.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-BT-C18",
+      "subject": "lump-BT-C18",
+      "property": "normal_boiling_point",
+      "value": 368.5,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-BT-C22",
+      "subject": "lump-BT-C22",
+      "property": "normal_boiling_point",
+      "value": 415.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-BT-C26",
+      "subject": "lump-BT-C26",
+      "property": "normal_boiling_point",
+      "value": 455.6,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-BT-C30",
+      "subject": "lump-BT-C30",
+      "property": "normal_boiling_point",
+      "value": 490.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-DBT-C18",
+      "subject": "lump-DBT-C18",
+      "property": "normal_boiling_point",
+      "value": 390.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "JOBACK"
+    },
+    {
+      "id": "bp-lump-DBT-C22",
+      "subject": "lump-DBT-C22",
+      "property": "normal_boiling_point",
+      "value": 436,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-DBT-C26",
+      "subject": "lump-DBT-C26",
+      "property": "normal_boiling_point",
+      "value": 474.2,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-DBT-C30",
+      "subject": "lump-DBT-C30",
+      "property": "normal_boiling_point",
+      "value": 507.4,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "series_interpolation"
+    },
+    {
+      "id": "bp-lump-T-C10-hds",
+      "subject": "lump-T-C10-hds",
+      "property": "normal_boiling_point",
+      "value": 229.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "feed_lump_boiling_point"
+    },
+    {
+      "id": "bp-lump-T-C14-hds",
+      "subject": "lump-T-C14-hds",
+      "property": "normal_boiling_point",
+      "value": 300.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "feed_lump_boiling_point"
+    },
+    {
+      "id": "bp-lump-T-C18-hds",
+      "subject": "lump-T-C18-hds",
+      "property": "normal_boiling_point",
+      "value": 357.3,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "feed_lump_boiling_point"
+    },
+    {
+      "id": "bp-lump-BT-C10-hds",
+      "subject": "lump-BT-C10-hds",
+      "property": "normal_boiling_point",
+      "value": 244.1,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "feed_lump_boiling_point"
+    },
+    {
+      "id": "bp-lump-BT-C14-hds",
+      "subject": "lump-BT-C14-hds",
+      "property": "normal_boiling_point",
+      "value": 312.8,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "feed_lump_boiling_point"
+    },
+    {
+      "id": "bp-lump-BT-C18-hds",
+      "subject": "lump-BT-C18-hds",
+      "property": "normal_boiling_point",
+      "value": 368.5,
+      "unit": "DEG_C",
+      "origin": "estimated",
+      "procedure": "feed_lump_boiling_point"
+    },
+    {
+      "id": "obs-crude-S-meas",
+      "subject": "crude",
+      "property": "sulfur_content",
+      "value": 1.21,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17040-2019",
+      "lab": "lab-A",
+      "date": "2026-10-28"
+    },
+    {
+      "id": "obs-crude-S-meas-2008",
+      "subject": "crude",
+      "property": "sulfur_content",
+      "value": 1.25,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17040-2008",
+      "lab": "lab-A",
+      "date": "2019-05-14"
+    },
+    {
+      "id": "obs-naphtha-Y-meas",
+      "subject": "naphtha",
+      "property": "yield",
+      "value": 16.4,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17280-2017",
+      "lab": "lab-A",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "obs-diesel-Y-meas",
+      "subject": "diesel",
+      "property": "yield",
+      "value": 40.3,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17280-2017",
+      "lab": "lab-A",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "obs-atm-residue-Y-meas",
+      "subject": "atm-residue",
+      "property": "yield",
+      "value": 43.5,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17280-2017",
+      "lab": "lab-A",
+      "date": "2026-10-29"
+    },
+    {
+      "id": "obs-naphtha-S-meas",
+      "subject": "naphtha",
+      "property": "sulfur_content",
+      "value": 1.128,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17040-2019",
+      "lab": "lab-A",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "obs-diesel-S-meas",
+      "subject": "diesel",
+      "property": "sulfur_content",
+      "value": 1.57,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17040-2019",
+      "lab": "lab-A",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "obs-atm-residue-S-meas",
+      "subject": "atm-residue",
+      "property": "sulfur_content",
+      "value": 1.08,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17040-2019",
+      "lab": "lab-A",
+      "date": "2026-10-30"
+    },
+    {
+      "id": "obs-treated-diesel-S-meas",
+      "subject": "treated-diesel",
+      "property": "sulfur_content",
+      "value": 0.182,
+      "unit": "PERCENT",
+      "origin": "measured",
+      "procedure": "gbt-17040-2019",
+      "lab": "lab-A",
+      "date": "2026-11-12"
+    },
+    {
+      "id": "obs-naphtha-Y-calc-v1",
+      "subject": "naphtha",
+      "property": "yield",
+      "value": 16.1069,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v1"
+    },
+    {
+      "id": "obs-naphtha-S-calc-v1",
+      "subject": "naphtha",
+      "property": "sulfur_content",
+      "value": 1.0849,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v1"
+    },
+    {
+      "id": "obs-diesel-Y-calc-v1",
+      "subject": "diesel",
+      "property": "yield",
+      "value": 40.6263,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v1"
+    },
+    {
+      "id": "obs-diesel-S-calc-v1",
+      "subject": "diesel",
+      "property": "sulfur_content",
+      "value": 1.3336,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v1"
+    },
+    {
+      "id": "obs-atm-residue-Y-calc-v1",
+      "subject": "atm-residue",
+      "property": "yield",
+      "value": 43.2668,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v1"
+    },
+    {
+      "id": "obs-atm-residue-S-calc-v1",
+      "subject": "atm-residue",
+      "property": "sulfur_content",
+      "value": 1.1174,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v1"
+    },
+    {
+      "id": "obs-treated-diesel-Y-calc-v1",
+      "subject": "treated-diesel",
+      "property": "yield",
+      "value": 40.2051,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v1"
+    },
+    {
+      "id": "obs-treated-diesel-S-calc-v1",
+      "subject": "treated-diesel",
+      "property": "sulfur_content",
+      "value": 0.145,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v1"
+    },
+    {
+      "id": "obs-hydrogen-Y-calc-v1",
+      "subject": "hydrogen",
+      "property": "yield",
+      "value": 0.0927,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v1"
+    },
+    {
+      "id": "obs-h2s-Y-calc-v1",
+      "subject": "h2s",
+      "property": "yield",
+      "value": 0.5139,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v1"
+    },
+    {
+      "id": "obs-naphtha-Y-calc-v2",
+      "subject": "naphtha",
+      "property": "yield",
+      "value": 16.0028,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v2"
+    },
+    {
+      "id": "obs-naphtha-S-calc-v2",
+      "subject": "naphtha",
+      "property": "sulfur_content",
+      "value": 1.0849,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v2"
+    },
+    {
+      "id": "obs-diesel-Y-calc-v2",
+      "subject": "diesel",
+      "property": "yield",
+      "value": 41.0098,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v2"
+    },
+    {
+      "id": "obs-diesel-S-calc-v2",
+      "subject": "diesel",
+      "property": "sulfur_content",
+      "value": 1.5751,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v2"
+    },
+    {
+      "id": "obs-atm-residue-Y-calc-v2",
+      "subject": "atm-residue",
+      "property": "yield",
+      "value": 42.9874,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v2"
+    },
+    {
+      "id": "obs-atm-residue-S-calc-v2",
+      "subject": "atm-residue",
+      "property": "sulfur_content",
+      "value": 1.1174,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-cut-v2"
+    },
+    {
+      "id": "obs-treated-diesel-Y-calc-v2",
+      "subject": "treated-diesel",
+      "property": "yield",
+      "value": 40.5076,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v2"
+    },
+    {
+      "id": "obs-treated-diesel-S-calc-v2",
+      "subject": "treated-diesel",
+      "property": "sulfur_content",
+      "value": 0.1716,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v2"
+    },
+    {
+      "id": "obs-hydrogen-Y-calc-v2",
+      "subject": "hydrogen",
+      "property": "yield",
+      "value": 0.1105,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v2"
+    },
+    {
+      "id": "obs-h2s-Y-calc-v2",
+      "subject": "h2s",
+      "property": "yield",
+      "value": 0.6127,
+      "unit": "PERCENT",
+      "origin": "calculated",
+      "run": "run-hds-v2"
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-cut-v1",
+      "kind": "cut",
+      "used": [
+        "comp-crude-v1",
+        "cut-scheme-v1"
+      ],
+      "generated": [
+        "comp-diesel-v1",
+        "naphtha",
+        "diesel",
+        "atm-residue"
+      ],
+      "started_at": "2026-11-02T09:00:00Z",
+      "agent": "refinery_demo.calc",
+      "code_version": "fixture-035b607"
+    },
+    {
+      "id": "run-hds-v1",
+      "kind": "hds",
+      "used": [
+        "comp-diesel-v1",
+        "hydrogen",
+        "hds-thiophene",
+        "hds-bt",
+        "hds-dbt",
+        "hds-46dmdbt"
+      ],
+      "generated": [
+        "comp-treated-diesel-v1",
+        "treated-diesel",
+        "h2s"
+      ],
+      "started_at": "2026-11-02T09:05:00Z",
+      "agent": "refinery_demo.calc",
+      "code_version": "fixture-035b607"
+    },
+    {
+      "id": "run-cut-v2",
+      "kind": "cut",
+      "used": [
+        "comp-crude-v2",
+        "cut-scheme-v1"
+      ],
+      "generated": [
+        "comp-diesel-v2",
+        "naphtha",
+        "diesel",
+        "atm-residue"
+      ],
+      "started_at": "2026-11-09T09:00:00Z",
+      "agent": "refinery_demo.calc",
+      "code_version": "fixture-035b607"
+    },
+    {
+      "id": "run-hds-v2",
+      "kind": "hds",
+      "used": [
+        "comp-diesel-v2",
+        "hydrogen",
+        "hds-thiophene",
+        "hds-bt",
+        "hds-dbt",
+        "hds-46dmdbt"
+      ],
+      "generated": [
+        "comp-treated-diesel-v2",
+        "treated-diesel",
+        "h2s"
+      ],
+      "started_at": "2026-11-09T09:05:00Z",
+      "agent": "refinery_demo.calc",
+      "code_version": "fixture-035b607"
+    }
+  ],
+  "units": [
+    {
+      "id": "cdu",
+      "unit_type": "CDU",
+      "inlets": [
+        "crude"
+      ],
+      "outlets": [
+        "naphtha",
+        "diesel",
+        "atm-residue"
+      ]
+    },
+    {
+      "id": "hds",
+      "unit_type": "HDS",
+      "inlets": [
+        "diesel",
+        "hydrogen"
+      ],
+      "outlets": [
+        "treated-diesel",
+        "h2s"
+      ]
+    }
+  ],
+  "cut_schemes": [
+    {
+      "id": "cut-scheme-v1",
+      "version": 1,
+      "illustrative": true,
+      "cuts": [
+        {
+          "fraction_type": "naphtha",
+          "cut_start": null,
+          "cut_end": 180
+        },
+        {
+          "fraction_type": "diesel",
+          "cut_start": 180,
+          "cut_end": 370
+        },
+        {
+          "fraction_type": "atm_residue",
+          "cut_start": 370,
+          "cut_end": null
+        }
+      ]
+    }
+  ],
+  "reaction_rules": [
+    {
+      "id": "hds-thiophene",
+      "version": 1,
+      "applies_to": "T",
+      "products": [
+        {
+          "species": "butane",
+          "nu": 1
+        },
+        {
+          "species": "h2s",
+          "nu": 1
+        }
+      ],
+      "h2_nu": 4,
+      "conversion": 0.98,
+      "illustrative": true
+    },
+    {
+      "id": "hds-bt",
+      "version": 1,
+      "applies_to": "BT",
+      "products": [
+        {
+          "species": "ethylbenzene",
+          "nu": 1
+        },
+        {
+          "species": "h2s",
+          "nu": 1
+        }
+      ],
+      "h2_nu": 3,
+      "conversion": 0.95,
+      "illustrative": true
+    },
+    {
+      "id": "hds-dbt",
+      "version": 1,
+      "applies_to": "DBT",
+      "products": [
+        {
+          "species": "biphenyl",
+          "nu": 1
+        },
+        {
+          "species": "h2s",
+          "nu": 1
+        }
+      ],
+      "h2_nu": 2,
+      "conversion": 0.8,
+      "illustrative": true
+    },
+    {
+      "id": "hds-46dmdbt",
+      "version": 1,
+      "applies_to": "dmdbt46",
+      "products": [
+        {
+          "species": "dmbp33",
+          "nu": 1
+        },
+        {
+          "species": "h2s",
+          "nu": 1
+        }
+      ],
+      "h2_nu": 2,
+      "conversion": 0.45,
+      "illustrative": true
+    }
+  ],
+  "method_editions": [
+    {
+      "id": "gbt-17040-2019",
+      "label": "GB/T 17040-2019",
+      "status": "current",
+      "supersedes": "gbt-17040-2008",
+      "source": "全国标准信息公共服务平台"
+    },
+    {
+      "id": "gbt-17040-2008",
+      "label": "GB/T 17040-2008",
+      "status": "superseded",
+      "source": "全国标准信息公共服务平台"
+    },
+    {
+      "id": "gbt-17280-2017",
+      "label": "GB/T 17280-2017",
+      "status": "current",
+      "supersedes": "gbt-17280-2009",
+      "source": "ndls.org.cn"
+    },
+    {
+      "id": "gbt-17280-2009",
+      "label": "GB/T 17280-2009",
+      "status": "superseded",
+      "supersedes": "gbt-17280-1998",
+      "source": "chinesestandard.net"
+    },
+    {
+      "id": "gbt-17280-1998",
+      "label": "GB/T 17280-1998",
+      "status": "withdrawn",
+      "source": "ndls.org.cn"
+    },
+    {
+      "id": "astm-d2892-24",
+      "label": "ASTM D2892-24",
+      "status": "current",
+      "source": "ndls.org.cn"
+    }
+  ],
+  "lineage": [
+    {
+      "from": "obs-crude-S-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17040-2019"
+    },
+    {
+      "from": "obs-crude-S-meas-2008",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17040-2008"
+    },
+    {
+      "from": "obs-naphtha-Y-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17280-2017"
+    },
+    {
+      "from": "obs-diesel-Y-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17280-2017"
+    },
+    {
+      "from": "obs-atm-residue-Y-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17280-2017"
+    },
+    {
+      "from": "obs-naphtha-S-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17040-2019"
+    },
+    {
+      "from": "obs-diesel-S-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17040-2019"
+    },
+    {
+      "from": "obs-atm-residue-S-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17040-2019"
+    },
+    {
+      "from": "obs-treated-diesel-S-meas",
+      "predicate": "sosa:usedProcedure",
+      "to": "gbt-17040-2019"
+    },
+    {
+      "from": "obs-naphtha-Y-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "obs-naphtha-S-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "obs-diesel-Y-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "obs-diesel-S-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "obs-atm-residue-Y-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "obs-atm-residue-S-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "obs-treated-diesel-Y-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v1"
+    },
+    {
+      "from": "obs-treated-diesel-S-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v1"
+    },
+    {
+      "from": "obs-hydrogen-Y-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v1"
+    },
+    {
+      "from": "obs-h2s-Y-calc-v1",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v1"
+    },
+    {
+      "from": "obs-naphtha-Y-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "obs-naphtha-S-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "obs-diesel-Y-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "obs-diesel-S-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "obs-atm-residue-Y-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "obs-atm-residue-S-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "obs-treated-diesel-Y-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "obs-treated-diesel-S-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "obs-hydrogen-Y-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "obs-h2s-Y-calc-v2",
+      "predicate": "prov:wasInformedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "run-cut-v1",
+      "predicate": "prov:used",
+      "to": "comp-crude-v1"
+    },
+    {
+      "from": "run-cut-v1",
+      "predicate": "prov:used",
+      "to": "cut-scheme-v1"
+    },
+    {
+      "from": "run-hds-v1",
+      "predicate": "prov:used",
+      "to": "comp-diesel-v1"
+    },
+    {
+      "from": "run-hds-v1",
+      "predicate": "prov:used",
+      "to": "hydrogen"
+    },
+    {
+      "from": "run-hds-v1",
+      "predicate": "prov:used",
+      "to": "hds-thiophene"
+    },
+    {
+      "from": "run-hds-v1",
+      "predicate": "prov:used",
+      "to": "hds-bt"
+    },
+    {
+      "from": "run-hds-v1",
+      "predicate": "prov:used",
+      "to": "hds-dbt"
+    },
+    {
+      "from": "run-hds-v1",
+      "predicate": "prov:used",
+      "to": "hds-46dmdbt"
+    },
+    {
+      "from": "run-cut-v2",
+      "predicate": "prov:used",
+      "to": "comp-crude-v2"
+    },
+    {
+      "from": "run-cut-v2",
+      "predicate": "prov:used",
+      "to": "cut-scheme-v1"
+    },
+    {
+      "from": "run-hds-v2",
+      "predicate": "prov:used",
+      "to": "comp-diesel-v2"
+    },
+    {
+      "from": "run-hds-v2",
+      "predicate": "prov:used",
+      "to": "hydrogen"
+    },
+    {
+      "from": "run-hds-v2",
+      "predicate": "prov:used",
+      "to": "hds-thiophene"
+    },
+    {
+      "from": "run-hds-v2",
+      "predicate": "prov:used",
+      "to": "hds-bt"
+    },
+    {
+      "from": "run-hds-v2",
+      "predicate": "prov:used",
+      "to": "hds-dbt"
+    },
+    {
+      "from": "run-hds-v2",
+      "predicate": "prov:used",
+      "to": "hds-46dmdbt"
+    },
+    {
+      "from": "comp-crude-v1",
+      "predicate": "rfd:of_stream",
+      "to": "crude"
+    },
+    {
+      "from": "comp-crude-v2",
+      "predicate": "prov:wasRevisionOf",
+      "to": "comp-crude-v1"
+    },
+    {
+      "from": "comp-crude-v2",
+      "predicate": "rfd:of_stream",
+      "to": "crude"
+    },
+    {
+      "from": "comp-diesel-v1",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-cut-v1"
+    },
+    {
+      "from": "comp-diesel-v1",
+      "predicate": "rfd:of_stream",
+      "to": "diesel"
+    },
+    {
+      "from": "comp-diesel-v2",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "comp-diesel-v2",
+      "predicate": "rfd:of_stream",
+      "to": "diesel"
+    },
+    {
+      "from": "comp-treated-diesel-v1",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-hds-v1"
+    },
+    {
+      "from": "comp-treated-diesel-v1",
+      "predicate": "rfd:of_stream",
+      "to": "treated-diesel"
+    },
+    {
+      "from": "comp-treated-diesel-v2",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "comp-treated-diesel-v2",
+      "predicate": "rfd:of_stream",
+      "to": "treated-diesel"
+    },
+    {
+      "from": "naphtha",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "diesel",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "atm-residue",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-cut-v2"
+    },
+    {
+      "from": "treated-diesel",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "h2s",
+      "predicate": "prov:wasGeneratedBy",
+      "to": "run-hds-v2"
+    },
+    {
+      "from": "crude",
+      "predicate": "rfd:from_sample",
+      "to": "C-01"
+    }
+  ]
+}

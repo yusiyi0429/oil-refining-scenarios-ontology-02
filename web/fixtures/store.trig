@@ -1,0 +1,2576 @@
+@prefix rfd:  <https://example.org/refinery-demo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/refinery-demo/graph/instances> {
+  <https://example.org/refinery-demo/thiophene>
+    a rfd:DefinedMolecule ;
+    rdfs:label "噻吩"@zh ;
+    rfd:formula "C4H4S" ;
+    rfd:molar_mass 8.4136e+1 ;
+    rfd:sulfur_mass_fraction 3.8105e-1 ;
+    rfd:smiles "c1ccsc1" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-thiophene> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 4 .
+  <https://example.org/refinery-demo/benzothiophene>
+    a rfd:DefinedMolecule ;
+    rdfs:label "苯并噻吩"@zh ;
+    rfd:formula "C8H6S" ;
+    rfd:molar_mass 1.34196e+2 ;
+    rfd:sulfur_mass_fraction 2.389e-1 ;
+    rfd:smiles "c1ccc2sccc2c1" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-benzothiophene> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 8 .
+  <https://example.org/refinery-demo/dbt>
+    a rfd:DefinedMolecule ;
+    rdfs:label "二苯并噻吩"@zh ;
+    rfd:formula "C12H8S" ;
+    rfd:molar_mass 1.84256e+2 ;
+    rfd:sulfur_mass_fraction 1.74e-1 ;
+    rfd:smiles "c1ccc2c(c1)sc1ccccc12" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-dbt> ;
+    rfd:series <https://example.org/refinery-demo/series/DBT> ;
+    rfd:carbon_number 12 .
+  <https://example.org/refinery-demo/dmdbt46>
+    a rfd:DefinedMolecule ;
+    rdfs:label "4,6-二甲基二苯并噻吩"@zh ;
+    rfd:formula "C14H12S" ;
+    rfd:molar_mass 2.1231e+2 ;
+    rfd:sulfur_mass_fraction 1.5101e-1 ;
+    rfd:smiles "Cc1cccc2c1sc1c(C)cccc12" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-dmdbt46> ;
+    rfd:series <https://example.org/refinery-demo/series/DBT> ;
+    rfd:carbon_number 14 .
+  <https://example.org/refinery-demo/butane>
+    a rfd:DefinedMolecule ;
+    rdfs:label "正丁烷"@zh ;
+    rfd:formula "C4H10" ;
+    rfd:molar_mass 5.8124e+1 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCC" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-butane> .
+  <https://example.org/refinery-demo/ethylbenzene>
+    a rfd:DefinedMolecule ;
+    rdfs:label "乙苯"@zh ;
+    rfd:formula "C8H10" ;
+    rfd:molar_mass 1.06168e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCc1ccccc1" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-ethylbenzene> .
+  <https://example.org/refinery-demo/biphenyl>
+    a rfd:DefinedMolecule ;
+    rdfs:label "联苯"@zh ;
+    rfd:formula "C12H10" ;
+    rfd:molar_mass 1.54212e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "c1ccc(-c2ccccc2)cc1" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-biphenyl> .
+  <https://example.org/refinery-demo/dmbp33>
+    a rfd:DefinedMolecule ;
+    rdfs:label "3,3'-二甲基联苯"@zh ;
+    rfd:formula "C14H14" ;
+    rfd:molar_mass 1.82266e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "Cc1cccc(-c2cccc(C)c2)c1" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-dmbp33> .
+  <https://example.org/refinery-demo/h2>
+    a rfd:DefinedMolecule ;
+    rdfs:label "氢气"@zh ;
+    rfd:formula "H2" ;
+    rfd:molar_mass 2.016e+0 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "[H][H]" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-h2> .
+  <https://example.org/refinery-demo/h2s>
+    a rfd:DefinedMolecule ;
+    rdfs:label "硫化氢"@zh ;
+    rfd:formula "H2S" ;
+    rfd:molar_mass 3.4076e+1 ;
+    rfd:sulfur_mass_fraction 9.4084e-1 ;
+    rfd:smiles "S" ;
+    rfd:approximate false ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-h2s> .
+  <https://example.org/refinery-demo/lump-P-C6>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C6"@zh ;
+    rfd:formula "C6H14" ;
+    rfd:molar_mass 8.6178e+1 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C6> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 6 ;
+    rfd:representative_smiles "CCCCCC" .
+  <https://example.org/refinery-demo/lump-P-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C10"@zh ;
+    rfd:formula "C10H22" ;
+    rfd:molar_mass 1.42286e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-P-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C14"@zh ;
+    rfd:formula "C14H30" ;
+    rfd:molar_mass 1.98394e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-P-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C18"@zh ;
+    rfd:formula "C18H38" ;
+    rfd:molar_mass 2.54502e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-P-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C22"@zh ;
+    rfd:formula "C22H46" ;
+    rfd:molar_mass 3.1061e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-P-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C26"@zh ;
+    rfd:formula "C26H54" ;
+    rfd:molar_mass 3.66718e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-P-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "正构烷烃 C30"@zh ;
+    rfd:formula "C30H62" ;
+    rfd:molar_mass 4.22826e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-P-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/P> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-I-C6>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C6"@zh ;
+    rfd:formula "C6H14" ;
+    rfd:molar_mass 8.6178e+1 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C6> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 6 ;
+    rfd:representative_smiles "CC(C)CCC" .
+  <https://example.org/refinery-demo/lump-I-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C10"@zh ;
+    rfd:formula "C10H22" ;
+    rfd:molar_mass 1.42286e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CC(C)CCCCCCC" .
+  <https://example.org/refinery-demo/lump-I-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C14"@zh ;
+    rfd:formula "C14H30" ;
+    rfd:molar_mass 1.98394e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CC(C)CCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-I-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C18"@zh ;
+    rfd:formula "C18H38" ;
+    rfd:molar_mass 2.54502e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CC(C)CCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-I-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C22"@zh ;
+    rfd:formula "C22H46" ;
+    rfd:molar_mass 3.1061e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CC(C)CCCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-I-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C26"@zh ;
+    rfd:formula "C26H54" ;
+    rfd:molar_mass 3.66718e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCCCCCCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CC(C)CCCCCCCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-I-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "异构烷烃 C30"@zh ;
+    rfd:formula "C30H62" ;
+    rfd:molar_mass 4.22826e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CC(C)CCCCCCCCCCCCCCCCCCCCCCCCCCC" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-I-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/I> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CC(C)CCCCCCCCCCCCCCCCCCCCCCCCCCC" .
+  <https://example.org/refinery-demo/lump-N-C6>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C6"@zh ;
+    rfd:formula "C6H12" ;
+    rfd:molar_mass 8.4162e+1 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "C1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C6> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 6 ;
+    rfd:representative_smiles "C1CCCCC1" .
+  <https://example.org/refinery-demo/lump-N-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C10"@zh ;
+    rfd:formula "C10H20" ;
+    rfd:molar_mass 1.4027e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCC1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCCCC1CCCCC1" .
+  <https://example.org/refinery-demo/lump-N-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C14"@zh ;
+    rfd:formula "C14H28" ;
+    rfd:molar_mass 1.96378e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCC1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCCCC1CCCCC1" .
+  <https://example.org/refinery-demo/lump-N-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C18"@zh ;
+    rfd:formula "C18H36" ;
+    rfd:molar_mass 2.52486e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCC1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCCCC1CCCCC1" .
+  <https://example.org/refinery-demo/lump-N-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C22"@zh ;
+    rfd:formula "C22H44" ;
+    rfd:molar_mass 3.08594e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCC1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCC1CCCCC1" .
+  <https://example.org/refinery-demo/lump-N-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C26"@zh ;
+    rfd:formula "C26H52" ;
+    rfd:molar_mass 3.64702e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCC1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCC1CCCCC1" .
+  <https://example.org/refinery-demo/lump-N-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "环烷 C30"@zh ;
+    rfd:formula "C30H60" ;
+    rfd:molar_mass 4.2081e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCCCC1CCCCC1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-N-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/N> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCCCC1CCCCC1" .
+  <https://example.org/refinery-demo/lump-A1-C6>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C6"@zh ;
+    rfd:formula "C6H6" ;
+    rfd:molar_mass 7.8114e+1 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "c1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C6> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 6 ;
+    rfd:representative_smiles "c1ccccc1" .
+  <https://example.org/refinery-demo/lump-A1-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C10"@zh ;
+    rfd:formula "C10H14" ;
+    rfd:molar_mass 1.34222e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCc1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCCCc1ccccc1" .
+  <https://example.org/refinery-demo/lump-A1-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C14"@zh ;
+    rfd:formula "C14H22" ;
+    rfd:molar_mass 1.9033e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCc1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCCCc1ccccc1" .
+  <https://example.org/refinery-demo/lump-A1-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C18"@zh ;
+    rfd:formula "C18H30" ;
+    rfd:molar_mass 2.46438e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCc1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCCCc1ccccc1" .
+  <https://example.org/refinery-demo/lump-A1-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C22"@zh ;
+    rfd:formula "C22H38" ;
+    rfd:molar_mass 3.02546e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCc1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCc1ccccc1" .
+  <https://example.org/refinery-demo/lump-A1-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C26"@zh ;
+    rfd:formula "C26H46" ;
+    rfd:molar_mass 3.58654e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCc1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCc1ccccc1" .
+  <https://example.org/refinery-demo/lump-A1-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "单环芳烃 C30"@zh ;
+    rfd:formula "C30H54" ;
+    rfd:molar_mass 4.14762e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCCCc1ccccc1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A1-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/A1> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCCCc1ccccc1" .
+  <https://example.org/refinery-demo/lump-A2-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "双环芳烃 C10"@zh ;
+    rfd:formula "C10H8" ;
+    rfd:molar_mass 1.28174e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "c1ccc2ccccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A2-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/A2> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "c1ccc2ccccc2c1" .
+  <https://example.org/refinery-demo/lump-A2-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "双环芳烃 C14"@zh ;
+    rfd:formula "C14H16" ;
+    rfd:molar_mass 1.84282e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCc1ccc2ccccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A2-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/A2> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCc1ccc2ccccc2c1" .
+  <https://example.org/refinery-demo/lump-A2-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "双环芳烃 C18"@zh ;
+    rfd:formula "C18H24" ;
+    rfd:molar_mass 2.4039e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCc1ccc2ccccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A2-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/A2> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCc1ccc2ccccc2c1" .
+  <https://example.org/refinery-demo/lump-A2-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "双环芳烃 C22"@zh ;
+    rfd:formula "C22H32" ;
+    rfd:molar_mass 2.96498e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCc1ccc2ccccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A2-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/A2> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCCCc1ccc2ccccc2c1" .
+  <https://example.org/refinery-demo/lump-A2-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "双环芳烃 C26"@zh ;
+    rfd:formula "C26H40" ;
+    rfd:molar_mass 3.52606e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCc1ccc2ccccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A2-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/A2> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCc1ccc2ccccc2c1" .
+  <https://example.org/refinery-demo/lump-A2-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "双环芳烃 C30"@zh ;
+    rfd:formula "C30H48" ;
+    rfd:molar_mass 4.08714e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCc1ccc2ccccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-A2-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/A2> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCc1ccc2ccccc2c1" .
+  <https://example.org/refinery-demo/lump-T-C6>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C6"@zh ;
+    rfd:formula "C6H8S" ;
+    rfd:molar_mass 1.1219e+2 ;
+    rfd:sulfur_mass_fraction 2.8577e-1 ;
+    rfd:smiles "CCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C6> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 6 ;
+    rfd:representative_smiles "CCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C10"@zh ;
+    rfd:formula "C10H16S" ;
+    rfd:molar_mass 1.68298e+2 ;
+    rfd:sulfur_mass_fraction 1.905e-1 ;
+    rfd:smiles "CCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C14"@zh ;
+    rfd:formula "C14H24S" ;
+    rfd:molar_mass 2.24406e+2 ;
+    rfd:sulfur_mass_fraction 1.4287e-1 ;
+    rfd:smiles "CCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C18"@zh ;
+    rfd:formula "C18H32S" ;
+    rfd:molar_mass 2.80514e+2 ;
+    rfd:sulfur_mass_fraction 1.1429e-1 ;
+    rfd:smiles "CCCCCCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C22"@zh ;
+    rfd:formula "C22H40S" ;
+    rfd:molar_mass 3.36622e+2 ;
+    rfd:sulfur_mass_fraction 9.524e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C26"@zh ;
+    rfd:formula "C26H48S" ;
+    rfd:molar_mass 3.9273e+2 ;
+    rfd:sulfur_mass_fraction 8.163e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C30"@zh ;
+    rfd:formula "C30H56S" ;
+    rfd:molar_mass 4.48838e+2 ;
+    rfd:sulfur_mass_fraction 7.143e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/T> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-BT-C10>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C10"@zh ;
+    rfd:formula "C10H10S" ;
+    rfd:molar_mass 1.6225e+2 ;
+    rfd:sulfur_mass_fraction 1.976e-1 ;
+    rfd:smiles "CCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C10> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C14>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C14"@zh ;
+    rfd:formula "C14H18S" ;
+    rfd:molar_mass 2.18358e+2 ;
+    rfd:sulfur_mass_fraction 1.4682e-1 ;
+    rfd:smiles "CCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C14> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C18"@zh ;
+    rfd:formula "C18H26S" ;
+    rfd:molar_mass 2.74466e+2 ;
+    rfd:sulfur_mass_fraction 1.1681e-1 ;
+    rfd:smiles "CCCCCCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C22"@zh ;
+    rfd:formula "C22H34S" ;
+    rfd:molar_mass 3.30574e+2 ;
+    rfd:sulfur_mass_fraction 9.698e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C26"@zh ;
+    rfd:formula "C26H42S" ;
+    rfd:molar_mass 3.86682e+2 ;
+    rfd:sulfur_mass_fraction 8.291e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C30"@zh ;
+    rfd:formula "C30H50S" ;
+    rfd:molar_mass 4.4279e+2 ;
+    rfd:sulfur_mass_fraction 7.24e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/BT> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-DBT-C18>
+    a rfd:MolecularLump ;
+    rdfs:label "二苯并噻吩类 C18"@zh ;
+    rfd:formula "C18H20S" ;
+    rfd:molar_mass 2.68418e+2 ;
+    rfd:sulfur_mass_fraction 1.1944e-1 ;
+    rfd:smiles "CCCCCCc1ccc2c(c1)sc1ccccc12" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-DBT-C18> ;
+    rfd:series <https://example.org/refinery-demo/series/DBT> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCc1ccc2c(c1)sc1ccccc12" .
+  <https://example.org/refinery-demo/lump-DBT-C22>
+    a rfd:MolecularLump ;
+    rdfs:label "二苯并噻吩类 C22"@zh ;
+    rfd:formula "C22H28S" ;
+    rfd:molar_mass 3.24526e+2 ;
+    rfd:sulfur_mass_fraction 9.879e-2 ;
+    rfd:smiles "CCCCCCCCCCc1ccc2c(c1)sc1ccccc12" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-DBT-C22> ;
+    rfd:series <https://example.org/refinery-demo/series/DBT> ;
+    rfd:carbon_number 22 ;
+    rfd:representative_smiles "CCCCCCCCCCc1ccc2c(c1)sc1ccccc12" .
+  <https://example.org/refinery-demo/lump-DBT-C26>
+    a rfd:MolecularLump ;
+    rdfs:label "二苯并噻吩类 C26"@zh ;
+    rfd:formula "C26H36S" ;
+    rfd:molar_mass 3.80634e+2 ;
+    rfd:sulfur_mass_fraction 8.423e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-DBT-C26> ;
+    rfd:series <https://example.org/refinery-demo/series/DBT> ;
+    rfd:carbon_number 26 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12" .
+  <https://example.org/refinery-demo/lump-DBT-C30>
+    a rfd:MolecularLump ;
+    rdfs:label "二苯并噻吩类 C30"@zh ;
+    rfd:formula "C30H44S" ;
+    rfd:molar_mass 4.36742e+2 ;
+    rfd:sulfur_mass_fraction 7.341e-2 ;
+    rfd:smiles "CCCCCCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-DBT-C30> ;
+    rfd:series <https://example.org/refinery-demo/series/DBT> ;
+    rfd:carbon_number 30 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCCCCCc1ccc2c(c1)sc1ccccc12" .
+  <https://example.org/refinery-demo/lump-T-C10-hds>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C10 脱硫产物"@zh ;
+    rfd:formula "C10H22" ;
+    rfd:molar_mass 1.42286e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C10-hds> ;
+    rfd:series <https://example.org/refinery-demo/series/T-HDS> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C14-hds>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C14 脱硫产物"@zh ;
+    rfd:formula "C14H30" ;
+    rfd:molar_mass 1.98394e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C14-hds> ;
+    rfd:series <https://example.org/refinery-demo/series/T-HDS> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-T-C18-hds>
+    a rfd:MolecularLump ;
+    rdfs:label "噻吩类 C18 脱硫产物"@zh ;
+    rfd:formula "C18H38" ;
+    rfd:molar_mass 2.54502e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCCCCCc1cccs1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-T-C18-hds> ;
+    rfd:series <https://example.org/refinery-demo/series/T-HDS> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCCCCCc1cccs1" .
+  <https://example.org/refinery-demo/lump-BT-C10-hds>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C10 脱硫产物"@zh ;
+    rfd:formula "C10H14" ;
+    rfd:molar_mass 1.34222e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C10-hds> ;
+    rfd:series <https://example.org/refinery-demo/series/BT-HDS> ;
+    rfd:carbon_number 10 ;
+    rfd:representative_smiles "CCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C14-hds>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C14 脱硫产物"@zh ;
+    rfd:formula "C14H22" ;
+    rfd:molar_mass 1.9033e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C14-hds> ;
+    rfd:series <https://example.org/refinery-demo/series/BT-HDS> ;
+    rfd:carbon_number 14 ;
+    rfd:representative_smiles "CCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/lump-BT-C18-hds>
+    a rfd:MolecularLump ;
+    rdfs:label "苯并噻吩类 C18 脱硫产物"@zh ;
+    rfd:formula "C18H30" ;
+    rfd:molar_mass 2.46438e+2 ;
+    rfd:sulfur_mass_fraction "0"^^xsd:double ;
+    rfd:smiles "CCCCCCCCCCc1ccc2sccc2c1" ;
+    rfd:approximate true ;
+    rfd:boiling_point <https://example.org/refinery-demo/bp-lump-BT-C18-hds> ;
+    rfd:series <https://example.org/refinery-demo/series/BT-HDS> ;
+    rfd:carbon_number 18 ;
+    rfd:representative_smiles "CCCCCCCCCCc1ccc2sccc2c1" .
+  <https://example.org/refinery-demo/C-01>
+    a rfd:CrudeSample ;
+    rdfs:label "合成原油样品 C-01"@zh ;
+    rfd:lab "lab-A" ;
+    rfd:received_on "2026-10-27"^^xsd:date .
+  <https://example.org/refinery-demo/crude>
+    a rfd:Stream ;
+    rdfs:label "原油 C-01"@zh ;
+    rfd:fraction_type "crude" ;
+    rfd:basis_mass_kg "100"^^xsd:double ;
+    rfd:from_sample <https://example.org/refinery-demo/C-01> .
+  <https://example.org/refinery-demo/naphtha>
+    a rfd:Stream ;
+    rdfs:label "石脑油"@zh ;
+    rfd:fraction_type "naphtha" ;
+    rfd:basis_mass_kg 1.6003e+1 ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/diesel>
+    a rfd:Stream ;
+    rdfs:label "直馏柴油"@zh ;
+    rfd:fraction_type "diesel" ;
+    rfd:basis_mass_kg 4.101e+1 ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/atm-residue>
+    a rfd:Stream ;
+    rdfs:label "常压渣油"@zh ;
+    rfd:fraction_type "atm_residue" ;
+    rfd:basis_mass_kg 4.2987e+1 ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/hydrogen>
+    a rfd:Stream ;
+    rdfs:label "氢气"@zh ;
+    rfd:fraction_type "hydrogen" ;
+    rfd:basis_mass_kg 1.105e-1 .
+  <https://example.org/refinery-demo/treated-diesel>
+    a rfd:Stream ;
+    rdfs:label "精制柴油"@zh ;
+    rfd:fraction_type "treated_diesel" ;
+    rfd:basis_mass_kg 4.05078e+1 ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-hds-v2> .
+  <https://example.org/refinery-demo/h2s>
+    a rfd:Stream ;
+    rdfs:label "硫化氢"@zh ;
+    rfd:fraction_type "h2s" ;
+    rfd:basis_mass_kg 6.127e-1 ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-hds-v2> .
+  <https://example.org/refinery-demo/comp-crude-v1>
+    a rfd:Composition ;
+    rfd:of_stream <https://example.org/refinery-demo/crude> ;
+    rfd:version 1 ;
+    rfd:is_current false ;
+    rfd:entry <https://example.org/refinery-demo/comp-crude-v1-e1>, <https://example.org/refinery-demo/comp-crude-v1-e2>, <https://example.org/refinery-demo/comp-crude-v1-e3>, <https://example.org/refinery-demo/comp-crude-v1-e4>, <https://example.org/refinery-demo/comp-crude-v1-e5>, <https://example.org/refinery-demo/comp-crude-v1-e6>, <https://example.org/refinery-demo/comp-crude-v1-e7>, <https://example.org/refinery-demo/comp-crude-v1-e8>, <https://example.org/refinery-demo/comp-crude-v1-e9>, <https://example.org/refinery-demo/comp-crude-v1-e10>, <https://example.org/refinery-demo/comp-crude-v1-e11>, <https://example.org/refinery-demo/comp-crude-v1-e12>, <https://example.org/refinery-demo/comp-crude-v1-e13>, <https://example.org/refinery-demo/comp-crude-v1-e14>, <https://example.org/refinery-demo/comp-crude-v1-e15>, <https://example.org/refinery-demo/comp-crude-v1-e16>, <https://example.org/refinery-demo/comp-crude-v1-e17>, <https://example.org/refinery-demo/comp-crude-v1-e18>, <https://example.org/refinery-demo/comp-crude-v1-e19>, <https://example.org/refinery-demo/comp-crude-v1-e20>, <https://example.org/refinery-demo/comp-crude-v1-e21>, <https://example.org/refinery-demo/comp-crude-v1-e22>, <https://example.org/refinery-demo/comp-crude-v1-e23>, <https://example.org/refinery-demo/comp-crude-v1-e24>, <https://example.org/refinery-demo/comp-crude-v1-e25>, <https://example.org/refinery-demo/comp-crude-v1-e26>, <https://example.org/refinery-demo/comp-crude-v1-e27>, <https://example.org/refinery-demo/comp-crude-v1-e28>, <https://example.org/refinery-demo/comp-crude-v1-e29>, <https://example.org/refinery-demo/comp-crude-v1-e30>, <https://example.org/refinery-demo/comp-crude-v1-e31>, <https://example.org/refinery-demo/comp-crude-v1-e32>, <https://example.org/refinery-demo/comp-crude-v1-e33>, <https://example.org/refinery-demo/comp-crude-v1-e34>, <https://example.org/refinery-demo/comp-crude-v1-e35>, <https://example.org/refinery-demo/comp-crude-v1-e36>, <https://example.org/refinery-demo/comp-crude-v1-e37>, <https://example.org/refinery-demo/comp-crude-v1-e38>, <https://example.org/refinery-demo/comp-crude-v1-e39>, <https://example.org/refinery-demo/comp-crude-v1-e40>, <https://example.org/refinery-demo/comp-crude-v1-e41>, <https://example.org/refinery-demo/comp-crude-v1-e42>, <https://example.org/refinery-demo/comp-crude-v1-e43>, <https://example.org/refinery-demo/comp-crude-v1-e44>, <https://example.org/refinery-demo/comp-crude-v1-e45>, <https://example.org/refinery-demo/comp-crude-v1-e46>, <https://example.org/refinery-demo/comp-crude-v1-e47>, <https://example.org/refinery-demo/comp-crude-v1-e48>, <https://example.org/refinery-demo/comp-crude-v1-e49>, <https://example.org/refinery-demo/comp-crude-v1-e50>, <https://example.org/refinery-demo/comp-crude-v1-e51>, <https://example.org/refinery-demo/comp-crude-v1-e52>, <https://example.org/refinery-demo/comp-crude-v1-e53>, <https://example.org/refinery-demo/comp-crude-v1-e54>, <https://example.org/refinery-demo/comp-crude-v1-e55> .
+  <https://example.org/refinery-demo/comp-crude-v1-e1>
+    rfd:species <https://example.org/refinery-demo/lump-N-C22> ;
+    rfd:mass_fraction 4.399003e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e2>
+    rfd:species <https://example.org/refinery-demo/lump-N-C26> ;
+    rfd:mass_fraction 4.399004e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e3>
+    rfd:species <https://example.org/refinery-demo/lump-P-C22> ;
+    rfd:mass_fraction 4.223044e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e4>
+    rfd:species <https://example.org/refinery-demo/lump-P-C26> ;
+    rfd:mass_fraction 4.223044e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e5>
+    rfd:species <https://example.org/refinery-demo/lump-N-C18> ;
+    rfd:mass_fraction 3.729084e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e6>
+    rfd:species <https://example.org/refinery-demo/lump-N-C30> ;
+    rfd:mass_fraction 3.729084e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e7>
+    rfd:species <https://example.org/refinery-demo/lump-N-C10> ;
+    rfd:mass_fraction 3.651568e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e8>
+    rfd:species <https://example.org/refinery-demo/lump-P-C18> ;
+    rfd:mass_fraction 3.579921e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e9>
+    rfd:species <https://example.org/refinery-demo/lump-P-C30> ;
+    rfd:mass_fraction 3.579921e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e10>
+    rfd:species <https://example.org/refinery-demo/lump-P-C10> ;
+    rfd:mass_fraction 3.505505e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e11>
+    rfd:species <https://example.org/refinery-demo/lump-N-C6> ;
+    rfd:mass_fraction 3.129688e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e12>
+    rfd:species <https://example.org/refinery-demo/lump-P-C6> ;
+    rfd:mass_fraction 3.0045e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e13>
+    rfd:species <https://example.org/refinery-demo/lump-N-C14> ;
+    rfd:mass_fraction 2.763114e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e14>
+    rfd:species <https://example.org/refinery-demo/lump-P-C14> ;
+    rfd:mass_fraction 2.65259e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e15>
+    rfd:species <https://example.org/refinery-demo/lump-I-C22> ;
+    rfd:mass_fraction 2.639402e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e16>
+    rfd:species <https://example.org/refinery-demo/lump-I-C26> ;
+    rfd:mass_fraction 2.639402e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e17>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C22> ;
+    rfd:mass_fraction 2.639402e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e18>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C26> ;
+    rfd:mass_fraction 2.639402e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e19>
+    rfd:species <https://example.org/refinery-demo/lump-I-C18> ;
+    rfd:mass_fraction 2.23745e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e20>
+    rfd:species <https://example.org/refinery-demo/lump-I-C30> ;
+    rfd:mass_fraction 2.23745e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e21>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C18> ;
+    rfd:mass_fraction 2.23745e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e22>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C30> ;
+    rfd:mass_fraction 2.23745e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e23>
+    rfd:species <https://example.org/refinery-demo/lump-I-C10> ;
+    rfd:mass_fraction 2.190941e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e24>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C10> ;
+    rfd:mass_fraction 2.190941e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e25>
+    rfd:species <https://example.org/refinery-demo/lump-I-C6> ;
+    rfd:mass_fraction 1.877813e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e26>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C6> ;
+    rfd:mass_fraction 1.877813e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e27>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C22> ;
+    rfd:mass_fraction 1.802262e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e28>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C26> ;
+    rfd:mass_fraction 1.802262e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e29>
+    rfd:species <https://example.org/refinery-demo/lump-I-C14> ;
+    rfd:mass_fraction 1.657869e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e30>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C14> ;
+    rfd:mass_fraction 1.657869e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e31>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C18> ;
+    rfd:mass_fraction 1.527797e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e32>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C30> ;
+    rfd:mass_fraction 1.527797e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e33>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C10> ;
+    rfd:mass_fraction 1.496039e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e34>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C14> ;
+    rfd:mass_fraction 1.132041e-2 .
+  <https://example.org/refinery-demo/comp-crude-v1-e35>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C22> ;
+    rfd:mass_fraction 7.88111e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e36>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C26> ;
+    rfd:mass_fraction 7.88111e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e37>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C18> ;
+    rfd:mass_fraction 6.6809e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e38>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C30> ;
+    rfd:mass_fraction 6.6809e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e39>
+    rfd:species <https://example.org/refinery-demo/dbt> ;
+    rfd:mass_fraction 5.45189e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e40>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C22> ;
+    rfd:mass_fraction 5.28937e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e41>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C26> ;
+    rfd:mass_fraction 5.28937e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e42>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18> ;
+    rfd:mass_fraction 4.48385e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e43>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C30> ;
+    rfd:mass_fraction 4.48385e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e44>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10> ;
+    rfd:mass_fraction 4.39065e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e45>
+    rfd:species <https://example.org/refinery-demo/benzothiophene> ;
+    rfd:mass_fraction 4.08892e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e46>
+    rfd:species <https://example.org/refinery-demo/lump-T-C22> ;
+    rfd:mass_fraction 3.48581e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e47>
+    rfd:species <https://example.org/refinery-demo/lump-T-C26> ;
+    rfd:mass_fraction 3.48581e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e48>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14> ;
+    rfd:mass_fraction 3.32237e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e49>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18> ;
+    rfd:mass_fraction 2.95496e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e50>
+    rfd:species <https://example.org/refinery-demo/lump-T-C30> ;
+    rfd:mass_fraction 2.95496e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e51>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10> ;
+    rfd:mass_fraction 2.89354e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e52>
+    rfd:species <https://example.org/refinery-demo/thiophene> ;
+    rfd:mass_fraction 2.72595e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e53>
+    rfd:species <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:mass_fraction 2.72595e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e54>
+    rfd:species <https://example.org/refinery-demo/lump-T-C6> ;
+    rfd:mass_fraction 2.47999e-3 .
+  <https://example.org/refinery-demo/comp-crude-v1-e55>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14> ;
+    rfd:mass_fraction 2.18952e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2>
+    a rfd:Composition ;
+    rfd:of_stream <https://example.org/refinery-demo/crude> ;
+    rfd:version 2 ;
+    rfd:is_current true ;
+    prov:wasRevisionOf <https://example.org/refinery-demo/comp-crude-v1> ;
+    rfd:entry <https://example.org/refinery-demo/comp-crude-v2-e1>, <https://example.org/refinery-demo/comp-crude-v2-e2>, <https://example.org/refinery-demo/comp-crude-v2-e3>, <https://example.org/refinery-demo/comp-crude-v2-e4>, <https://example.org/refinery-demo/comp-crude-v2-e5>, <https://example.org/refinery-demo/comp-crude-v2-e6>, <https://example.org/refinery-demo/comp-crude-v2-e7>, <https://example.org/refinery-demo/comp-crude-v2-e8>, <https://example.org/refinery-demo/comp-crude-v2-e9>, <https://example.org/refinery-demo/comp-crude-v2-e10>, <https://example.org/refinery-demo/comp-crude-v2-e11>, <https://example.org/refinery-demo/comp-crude-v2-e12>, <https://example.org/refinery-demo/comp-crude-v2-e13>, <https://example.org/refinery-demo/comp-crude-v2-e14>, <https://example.org/refinery-demo/comp-crude-v2-e15>, <https://example.org/refinery-demo/comp-crude-v2-e16>, <https://example.org/refinery-demo/comp-crude-v2-e17>, <https://example.org/refinery-demo/comp-crude-v2-e18>, <https://example.org/refinery-demo/comp-crude-v2-e19>, <https://example.org/refinery-demo/comp-crude-v2-e20>, <https://example.org/refinery-demo/comp-crude-v2-e21>, <https://example.org/refinery-demo/comp-crude-v2-e22>, <https://example.org/refinery-demo/comp-crude-v2-e23>, <https://example.org/refinery-demo/comp-crude-v2-e24>, <https://example.org/refinery-demo/comp-crude-v2-e25>, <https://example.org/refinery-demo/comp-crude-v2-e26>, <https://example.org/refinery-demo/comp-crude-v2-e27>, <https://example.org/refinery-demo/comp-crude-v2-e28>, <https://example.org/refinery-demo/comp-crude-v2-e29>, <https://example.org/refinery-demo/comp-crude-v2-e30>, <https://example.org/refinery-demo/comp-crude-v2-e31>, <https://example.org/refinery-demo/comp-crude-v2-e32>, <https://example.org/refinery-demo/comp-crude-v2-e33>, <https://example.org/refinery-demo/comp-crude-v2-e34>, <https://example.org/refinery-demo/comp-crude-v2-e35>, <https://example.org/refinery-demo/comp-crude-v2-e36>, <https://example.org/refinery-demo/comp-crude-v2-e37>, <https://example.org/refinery-demo/comp-crude-v2-e38>, <https://example.org/refinery-demo/comp-crude-v2-e39>, <https://example.org/refinery-demo/comp-crude-v2-e40>, <https://example.org/refinery-demo/comp-crude-v2-e41>, <https://example.org/refinery-demo/comp-crude-v2-e42>, <https://example.org/refinery-demo/comp-crude-v2-e43>, <https://example.org/refinery-demo/comp-crude-v2-e44>, <https://example.org/refinery-demo/comp-crude-v2-e45>, <https://example.org/refinery-demo/comp-crude-v2-e46>, <https://example.org/refinery-demo/comp-crude-v2-e47>, <https://example.org/refinery-demo/comp-crude-v2-e48>, <https://example.org/refinery-demo/comp-crude-v2-e49>, <https://example.org/refinery-demo/comp-crude-v2-e50>, <https://example.org/refinery-demo/comp-crude-v2-e51>, <https://example.org/refinery-demo/comp-crude-v2-e52>, <https://example.org/refinery-demo/comp-crude-v2-e53>, <https://example.org/refinery-demo/comp-crude-v2-e54>, <https://example.org/refinery-demo/comp-crude-v2-e55> .
+  <https://example.org/refinery-demo/comp-crude-v2-e1>
+    rfd:species <https://example.org/refinery-demo/lump-N-C22> ;
+    rfd:mass_fraction 4.370597e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e2>
+    rfd:species <https://example.org/refinery-demo/lump-N-C26> ;
+    rfd:mass_fraction 4.370594e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e3>
+    rfd:species <https://example.org/refinery-demo/lump-P-C22> ;
+    rfd:mass_fraction 4.19577e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e4>
+    rfd:species <https://example.org/refinery-demo/lump-P-C26> ;
+    rfd:mass_fraction 4.19577e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e5>
+    rfd:species <https://example.org/refinery-demo/lump-N-C18> ;
+    rfd:mass_fraction 3.705e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e6>
+    rfd:species <https://example.org/refinery-demo/lump-N-C30> ;
+    rfd:mass_fraction 3.705e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e7>
+    rfd:species <https://example.org/refinery-demo/lump-N-C10> ;
+    rfd:mass_fraction 3.627985e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e8>
+    rfd:species <https://example.org/refinery-demo/lump-P-C18> ;
+    rfd:mass_fraction 3.5568e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e9>
+    rfd:species <https://example.org/refinery-demo/lump-P-C30> ;
+    rfd:mass_fraction 3.5568e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e10>
+    rfd:species <https://example.org/refinery-demo/lump-P-C10> ;
+    rfd:mass_fraction 3.482865e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e11>
+    rfd:species <https://example.org/refinery-demo/lump-N-C6> ;
+    rfd:mass_fraction 3.109475e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e12>
+    rfd:species <https://example.org/refinery-demo/lump-P-C6> ;
+    rfd:mass_fraction 2.985096e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e13>
+    rfd:species <https://example.org/refinery-demo/lump-N-C14> ;
+    rfd:mass_fraction 2.745269e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e14>
+    rfd:species <https://example.org/refinery-demo/lump-P-C14> ;
+    rfd:mass_fraction 2.635459e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e15>
+    rfd:species <https://example.org/refinery-demo/lump-I-C22> ;
+    rfd:mass_fraction 2.622356e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e16>
+    rfd:species <https://example.org/refinery-demo/lump-I-C26> ;
+    rfd:mass_fraction 2.622356e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e17>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C22> ;
+    rfd:mass_fraction 2.622356e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e18>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C26> ;
+    rfd:mass_fraction 2.622356e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e19>
+    rfd:species <https://example.org/refinery-demo/lump-I-C18> ;
+    rfd:mass_fraction 2.223e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e20>
+    rfd:species <https://example.org/refinery-demo/lump-I-C30> ;
+    rfd:mass_fraction 2.223e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e21>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C18> ;
+    rfd:mass_fraction 2.223e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e22>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C30> ;
+    rfd:mass_fraction 2.223e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e23>
+    rfd:species <https://example.org/refinery-demo/lump-I-C10> ;
+    rfd:mass_fraction 2.176791e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e24>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C10> ;
+    rfd:mass_fraction 2.176791e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e25>
+    rfd:species <https://example.org/refinery-demo/lump-I-C6> ;
+    rfd:mass_fraction 1.865685e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e26>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C6> ;
+    rfd:mass_fraction 1.865685e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e27>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C22> ;
+    rfd:mass_fraction 1.790622e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e28>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C26> ;
+    rfd:mass_fraction 1.790622e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e29>
+    rfd:species <https://example.org/refinery-demo/lump-I-C14> ;
+    rfd:mass_fraction 1.647162e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e30>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C14> ;
+    rfd:mass_fraction 1.647162e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e31>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C18> ;
+    rfd:mass_fraction 1.51793e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e32>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C30> ;
+    rfd:mass_fraction 1.51793e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e33>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C10> ;
+    rfd:mass_fraction 1.486377e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e34>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C14> ;
+    rfd:mass_fraction 1.12473e-2 .
+  <https://example.org/refinery-demo/comp-crude-v2-e35>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C22> ;
+    rfd:mass_fraction 7.83021e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e36>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C26> ;
+    rfd:mass_fraction 7.83021e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e37>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C18> ;
+    rfd:mass_fraction 6.63775e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e38>
+    rfd:species <https://example.org/refinery-demo/lump-DBT-C30> ;
+    rfd:mass_fraction 6.63775e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e39>
+    rfd:species <https://example.org/refinery-demo/dbt> ;
+    rfd:mass_fraction 6.50002e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e40>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18> ;
+    rfd:mass_fraction 5.34587e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e41>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C22> ;
+    rfd:mass_fraction 5.2552e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e42>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C26> ;
+    rfd:mass_fraction 5.2552e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e43>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10> ;
+    rfd:mass_fraction 5.23475e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e44>
+    rfd:species <https://example.org/refinery-demo/benzothiophene> ;
+    rfd:mass_fraction 4.87501e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e45>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C30> ;
+    rfd:mass_fraction 4.45489e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e46>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14> ;
+    rfd:mass_fraction 3.9611e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e47>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18> ;
+    rfd:mass_fraction 3.52305e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e48>
+    rfd:species <https://example.org/refinery-demo/lump-T-C22> ;
+    rfd:mass_fraction 3.4633e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e49>
+    rfd:species <https://example.org/refinery-demo/lump-T-C26> ;
+    rfd:mass_fraction 3.4633e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e50>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10> ;
+    rfd:mass_fraction 3.44982e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e51>
+    rfd:species <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:mass_fraction 3.25001e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e52>
+    rfd:species <https://example.org/refinery-demo/lump-T-C30> ;
+    rfd:mass_fraction 2.93588e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e53>
+    rfd:species <https://example.org/refinery-demo/thiophene> ;
+    rfd:mass_fraction 2.70834e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e54>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14> ;
+    rfd:mass_fraction 2.61045e-3 .
+  <https://example.org/refinery-demo/comp-crude-v2-e55>
+    rfd:species <https://example.org/refinery-demo/lump-T-C6> ;
+    rfd:mass_fraction 2.46398e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v1>
+    a rfd:Composition ;
+    rfd:of_stream <https://example.org/refinery-demo/diesel> ;
+    rfd:version 1 ;
+    rfd:is_current false ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-cut-v1> ;
+    rfd:entry <https://example.org/refinery-demo/comp-diesel-v1-e1>, <https://example.org/refinery-demo/comp-diesel-v1-e2>, <https://example.org/refinery-demo/comp-diesel-v1-e3>, <https://example.org/refinery-demo/comp-diesel-v1-e4>, <https://example.org/refinery-demo/comp-diesel-v1-e5>, <https://example.org/refinery-demo/comp-diesel-v1-e6>, <https://example.org/refinery-demo/comp-diesel-v1-e7>, <https://example.org/refinery-demo/comp-diesel-v1-e8>, <https://example.org/refinery-demo/comp-diesel-v1-e9>, <https://example.org/refinery-demo/comp-diesel-v1-e10>, <https://example.org/refinery-demo/comp-diesel-v1-e11>, <https://example.org/refinery-demo/comp-diesel-v1-e12>, <https://example.org/refinery-demo/comp-diesel-v1-e13>, <https://example.org/refinery-demo/comp-diesel-v1-e14>, <https://example.org/refinery-demo/comp-diesel-v1-e15>, <https://example.org/refinery-demo/comp-diesel-v1-e16>, <https://example.org/refinery-demo/comp-diesel-v1-e17>, <https://example.org/refinery-demo/comp-diesel-v1-e18>, <https://example.org/refinery-demo/comp-diesel-v1-e19>, <https://example.org/refinery-demo/comp-diesel-v1-e20>, <https://example.org/refinery-demo/comp-diesel-v1-e21>, <https://example.org/refinery-demo/comp-diesel-v1-e22>, <https://example.org/refinery-demo/comp-diesel-v1-e23>, <https://example.org/refinery-demo/comp-diesel-v1-e24> .
+  <https://example.org/refinery-demo/comp-diesel-v1-e1>
+    rfd:species <https://example.org/refinery-demo/lump-P-C22> ;
+    rfd:mass_fraction 1.0394843e-1 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e2>
+    rfd:species <https://example.org/refinery-demo/lump-N-C18> ;
+    rfd:mass_fraction 9.17898e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e3>
+    rfd:species <https://example.org/refinery-demo/lump-N-C10> ;
+    rfd:mass_fraction 8.988177e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e4>
+    rfd:species <https://example.org/refinery-demo/lump-P-C18> ;
+    rfd:mass_fraction 8.811821e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e5>
+    rfd:species <https://example.org/refinery-demo/lump-N-C14> ;
+    rfd:mass_fraction 6.801288e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e6>
+    rfd:species <https://example.org/refinery-demo/lump-P-C14> ;
+    rfd:mass_fraction 6.529236e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e7>
+    rfd:species <https://example.org/refinery-demo/lump-I-C22> ;
+    rfd:mass_fraction 6.496776e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e8>
+    rfd:species <https://example.org/refinery-demo/lump-I-C18> ;
+    rfd:mass_fraction 5.507388e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e9>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C18> ;
+    rfd:mass_fraction 5.507388e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e10>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C10> ;
+    rfd:mass_fraction 5.392906e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e11>
+    rfd:species <https://example.org/refinery-demo/lump-I-C14> ;
+    rfd:mass_fraction 4.080773e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e12>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C14> ;
+    rfd:mass_fraction 4.080773e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e13>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C18> ;
+    rfd:mass_fraction 3.760606e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e14>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C10> ;
+    rfd:mass_fraction 3.682435e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e15>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C14> ;
+    rfd:mass_fraction 2.786471e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e16>
+    rfd:species <https://example.org/refinery-demo/dbt> ;
+    rfd:mass_fraction 1.34196e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e17>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18> ;
+    rfd:mass_fraction 1.103681e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e18>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10> ;
+    rfd:mass_fraction 1.080739e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e19>
+    rfd:species <https://example.org/refinery-demo/benzothiophene> ;
+    rfd:mass_fraction 1.00647e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e20>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14> ;
+    rfd:mass_fraction 8.17787e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e21>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18> ;
+    rfd:mass_fraction 7.27351e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e22>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10> ;
+    rfd:mass_fraction 7.12231e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e23>
+    rfd:species <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:mass_fraction 6.7098e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v1-e24>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14> ;
+    rfd:mass_fraction 5.3894e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v2>
+    a rfd:Composition ;
+    rfd:of_stream <https://example.org/refinery-demo/diesel> ;
+    rfd:version 2 ;
+    rfd:is_current true ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-cut-v2> ;
+    rfd:entry <https://example.org/refinery-demo/comp-diesel-v2-e1>, <https://example.org/refinery-demo/comp-diesel-v2-e2>, <https://example.org/refinery-demo/comp-diesel-v2-e3>, <https://example.org/refinery-demo/comp-diesel-v2-e4>, <https://example.org/refinery-demo/comp-diesel-v2-e5>, <https://example.org/refinery-demo/comp-diesel-v2-e6>, <https://example.org/refinery-demo/comp-diesel-v2-e7>, <https://example.org/refinery-demo/comp-diesel-v2-e8>, <https://example.org/refinery-demo/comp-diesel-v2-e9>, <https://example.org/refinery-demo/comp-diesel-v2-e10>, <https://example.org/refinery-demo/comp-diesel-v2-e11>, <https://example.org/refinery-demo/comp-diesel-v2-e12>, <https://example.org/refinery-demo/comp-diesel-v2-e13>, <https://example.org/refinery-demo/comp-diesel-v2-e14>, <https://example.org/refinery-demo/comp-diesel-v2-e15>, <https://example.org/refinery-demo/comp-diesel-v2-e16>, <https://example.org/refinery-demo/comp-diesel-v2-e17>, <https://example.org/refinery-demo/comp-diesel-v2-e18>, <https://example.org/refinery-demo/comp-diesel-v2-e19>, <https://example.org/refinery-demo/comp-diesel-v2-e20>, <https://example.org/refinery-demo/comp-diesel-v2-e21>, <https://example.org/refinery-demo/comp-diesel-v2-e22>, <https://example.org/refinery-demo/comp-diesel-v2-e23>, <https://example.org/refinery-demo/comp-diesel-v2-e24> .
+  <https://example.org/refinery-demo/comp-diesel-v2-e1>
+    rfd:species <https://example.org/refinery-demo/lump-P-C22> ;
+    rfd:mass_fraction 1.0231141e-1 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e2>
+    rfd:species <https://example.org/refinery-demo/lump-N-C18> ;
+    rfd:mass_fraction 9.034427e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e3>
+    rfd:species <https://example.org/refinery-demo/lump-N-C10> ;
+    rfd:mass_fraction 8.846629e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e4>
+    rfd:species <https://example.org/refinery-demo/lump-P-C18> ;
+    rfd:mass_fraction 8.67305e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e5>
+    rfd:species <https://example.org/refinery-demo/lump-N-C14> ;
+    rfd:mass_fraction 6.694179e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e6>
+    rfd:species <https://example.org/refinery-demo/lump-P-C14> ;
+    rfd:mass_fraction 6.426412e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e7>
+    rfd:species <https://example.org/refinery-demo/lump-I-C22> ;
+    rfd:mass_fraction 6.394463e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e8>
+    rfd:species <https://example.org/refinery-demo/lump-I-C18> ;
+    rfd:mass_fraction 5.420656e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e9>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C18> ;
+    rfd:mass_fraction 5.420656e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e10>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C10> ;
+    rfd:mass_fraction 5.307977e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e11>
+    rfd:species <https://example.org/refinery-demo/lump-I-C14> ;
+    rfd:mass_fraction 4.016507e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e12>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C14> ;
+    rfd:mass_fraction 4.016507e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e13>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C18> ;
+    rfd:mass_fraction 3.701383e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e14>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C10> ;
+    rfd:mass_fraction 3.624443e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e15>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C14> ;
+    rfd:mass_fraction 2.742589e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e16>
+    rfd:species <https://example.org/refinery-demo/dbt> ;
+    rfd:mass_fraction 1.584991e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e17>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18> ;
+    rfd:mass_fraction 1.30356e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e18>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10> ;
+    rfd:mass_fraction 1.276463e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e19>
+    rfd:species <https://example.org/refinery-demo/benzothiophene> ;
+    rfd:mass_fraction 1.188743e-2 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e20>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14> ;
+    rfd:mass_fraction 9.6589e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e21>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18> ;
+    rfd:mass_fraction 8.59076e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e22>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10> ;
+    rfd:mass_fraction 8.41218e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e23>
+    rfd:species <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:mass_fraction 7.92496e-3 .
+  <https://example.org/refinery-demo/comp-diesel-v2-e24>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14> ;
+    rfd:mass_fraction 6.36544e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1>
+    a rfd:Composition ;
+    rfd:of_stream <https://example.org/refinery-demo/treated-diesel> ;
+    rfd:version 1 ;
+    rfd:is_current false ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-hds-v1> ;
+    rfd:entry <https://example.org/refinery-demo/comp-treated-diesel-v1-e1>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e2>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e3>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e4>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e5>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e6>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e7>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e8>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e9>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e10>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e11>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e12>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e13>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e14>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e15>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e16>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e17>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e18>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e19>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e20>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e21>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e22>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e23>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e24>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e25>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e26>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e27>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e28>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e29>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e30>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e31>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e32>, <https://example.org/refinery-demo/comp-treated-diesel-v1-e33> .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e1>
+    rfd:species <https://example.org/refinery-demo/lump-P-C22> ;
+    rfd:mass_fraction 1.0503747e-1 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e2>
+    rfd:species <https://example.org/refinery-demo/lump-N-C18> ;
+    rfd:mass_fraction 9.275148e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e3>
+    rfd:species <https://example.org/refinery-demo/lump-N-C10> ;
+    rfd:mass_fraction 9.082345e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e4>
+    rfd:species <https://example.org/refinery-demo/lump-P-C18> ;
+    rfd:mass_fraction 8.904142e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e5>
+    rfd:species <https://example.org/refinery-demo/lump-N-C14> ;
+    rfd:mass_fraction 6.872544e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e6>
+    rfd:species <https://example.org/refinery-demo/lump-P-C14> ;
+    rfd:mass_fraction 6.597642e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e7>
+    rfd:species <https://example.org/refinery-demo/lump-I-C22> ;
+    rfd:mass_fraction 6.564842e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e8>
+    rfd:species <https://example.org/refinery-demo/lump-I-C18> ;
+    rfd:mass_fraction 5.565089e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e9>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C18> ;
+    rfd:mass_fraction 5.565089e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e10>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C10> ;
+    rfd:mass_fraction 5.449407e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e11>
+    rfd:species <https://example.org/refinery-demo/lump-I-C14> ;
+    rfd:mass_fraction 4.123527e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e12>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C14> ;
+    rfd:mass_fraction 4.123527e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e13>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C18> ;
+    rfd:mass_fraction 3.800006e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e14>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C10> ;
+    rfd:mass_fraction 3.721015e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e15>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C14> ;
+    rfd:mass_fraction 2.815665e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e16>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18-hds> ;
+    rfd:mass_fraction 9.5129e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e17>
+    rfd:species <https://example.org/refinery-demo/biphenyl> ;
+    rfd:mass_fraction 9.0793e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e18>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10-hds> ;
+    rfd:mass_fraction 8.58242e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e19>
+    rfd:species <https://example.org/refinery-demo/ethylbenzene> ;
+    rfd:mass_fraction 7.64372e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e20>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14-hds> ;
+    rfd:mass_fraction 6.84272e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e21>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18-hds> ;
+    rfd:mass_fraction 6.53481e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e22>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10-hds> ;
+    rfd:mass_fraction 5.96289e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e23>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14-hds> ;
+    rfd:mass_fraction 4.71832e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e24>
+    rfd:species <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:mass_fraction 3.72905e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e25>
+    rfd:species <https://example.org/refinery-demo/dbt> ;
+    rfd:mass_fraction 2.71204e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e26>
+    rfd:species <https://example.org/refinery-demo/dmbp33> ;
+    rfd:mass_fraction 2.61929e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e27>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18> ;
+    rfd:mass_fraction 5.5762e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e28>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10> ;
+    rfd:mass_fraction 5.4603e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e29>
+    rfd:species <https://example.org/refinery-demo/benzothiophene> ;
+    rfd:mass_fraction 5.0851e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e30>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14> ;
+    rfd:mass_fraction 4.1318e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e31>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18> ;
+    rfd:mass_fraction 1.4699e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e32>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10> ;
+    rfd:mass_fraction 1.4394e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v1-e33>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14> ;
+    rfd:mass_fraction 1.0892e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2>
+    a rfd:Composition ;
+    rfd:of_stream <https://example.org/refinery-demo/treated-diesel> ;
+    rfd:version 2 ;
+    rfd:is_current true ;
+    prov:wasGeneratedBy <https://example.org/refinery-demo/run-hds-v2> ;
+    rfd:entry <https://example.org/refinery-demo/comp-treated-diesel-v2-e1>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e2>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e3>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e4>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e5>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e6>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e7>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e8>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e9>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e10>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e11>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e12>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e13>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e14>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e15>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e16>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e17>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e18>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e19>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e20>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e21>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e22>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e23>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e24>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e25>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e26>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e27>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e28>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e29>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e30>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e31>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e32>, <https://example.org/refinery-demo/comp-treated-diesel-v2-e33> .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e1>
+    rfd:species <https://example.org/refinery-demo/lump-P-C22> ;
+    rfd:mass_fraction 1.0357985e-1 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e2>
+    rfd:species <https://example.org/refinery-demo/lump-N-C18> ;
+    rfd:mass_fraction 9.146434e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e3>
+    rfd:species <https://example.org/refinery-demo/lump-N-C10> ;
+    rfd:mass_fraction 8.956308e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e4>
+    rfd:species <https://example.org/refinery-demo/lump-P-C18> ;
+    rfd:mass_fraction 8.780577e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e5>
+    rfd:species <https://example.org/refinery-demo/lump-N-C14> ;
+    rfd:mass_fraction 6.777172e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e6>
+    rfd:species <https://example.org/refinery-demo/lump-P-C14> ;
+    rfd:mass_fraction 6.506085e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e7>
+    rfd:species <https://example.org/refinery-demo/lump-I-C22> ;
+    rfd:mass_fraction 6.47374e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e8>
+    rfd:species <https://example.org/refinery-demo/lump-I-C18> ;
+    rfd:mass_fraction 5.487861e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e9>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C18> ;
+    rfd:mass_fraction 5.487861e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e10>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C10> ;
+    rfd:mass_fraction 5.373785e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e11>
+    rfd:species <https://example.org/refinery-demo/lump-I-C14> ;
+    rfd:mass_fraction 4.066303e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e12>
+    rfd:species <https://example.org/refinery-demo/lump-A1-C14> ;
+    rfd:mass_fraction 4.066303e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e13>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C18> ;
+    rfd:mass_fraction 3.747272e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e14>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C10> ;
+    rfd:mass_fraction 3.669378e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e15>
+    rfd:species <https://example.org/refinery-demo/lump-A2-C14> ;
+    rfd:mass_fraction 2.776591e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e16>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18-hds> ;
+    rfd:mass_fraction 1.125706e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e17>
+    rfd:species <https://example.org/refinery-demo/biphenyl> ;
+    rfd:mass_fraction 1.074397e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e18>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10-hds> ;
+    rfd:mass_fraction 1.015599e-2 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e19>
+    rfd:species <https://example.org/refinery-demo/ethylbenzene> ;
+    rfd:mass_fraction 9.04518e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e20>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14-hds> ;
+    rfd:mass_fraction 8.09731e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e21>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18-hds> ;
+    rfd:mass_fraction 7.73295e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e22>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10-hds> ;
+    rfd:mass_fraction 7.05617e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e23>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14-hds> ;
+    rfd:mass_fraction 5.58341e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e24>
+    rfd:species <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:mass_fraction 4.41276e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e25>
+    rfd:species <https://example.org/refinery-demo/dbt> ;
+    rfd:mass_fraction 3.20928e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e26>
+    rfd:species <https://example.org/refinery-demo/dmbp33> ;
+    rfd:mass_fraction 3.09953e-3 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e27>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C18> ;
+    rfd:mass_fraction 6.5986e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e28>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C10> ;
+    rfd:mass_fraction 6.4614e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e29>
+    rfd:species <https://example.org/refinery-demo/benzothiophene> ;
+    rfd:mass_fraction 6.0174e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e30>
+    rfd:species <https://example.org/refinery-demo/lump-BT-C14> ;
+    rfd:mass_fraction 4.8893e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e31>
+    rfd:species <https://example.org/refinery-demo/lump-T-C18> ;
+    rfd:mass_fraction 1.7395e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e32>
+    rfd:species <https://example.org/refinery-demo/lump-T-C10> ;
+    rfd:mass_fraction 1.7033e-4 .
+  <https://example.org/refinery-demo/comp-treated-diesel-v2-e33>
+    rfd:species <https://example.org/refinery-demo/lump-T-C14> ;
+    rfd:mass_fraction 1.2889e-4 .
+  <https://example.org/refinery-demo/bp-thiophene>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/thiophene> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 8.42e+1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-benzothiophene>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/benzothiophene> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult "221"^^xsd:double ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-dbt>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/dbt> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.325e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-dmdbt46>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/dmdbt46> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.649e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/COMMON_CHEMISTRY> .
+  <https://example.org/refinery-demo/bp-butane>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/butane> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult -5e-1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-ethylbenzene>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/ethylbenzene> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 1.362e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-biphenyl>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/biphenyl> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult "255"^^xsd:double ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-dmbp33>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/dmbp33> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult "286"^^xsd:double ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-h2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/h2> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult -2.529e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-h2s>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/h2s> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult -6.03e+1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-P-C6>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C6> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 6.87e+1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-P-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 1.741e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-P-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.536e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-P-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.163e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-P-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.686e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-P-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.122e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-P-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-P-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.497e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C6>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C6> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 5.84e+1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 1.661e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.468e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.103e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.632e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.072e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-I-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-I-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.451e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-N-C6>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C6> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 8.42e+1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-N-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 1.861e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-N-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.637e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-N-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.252e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-N-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.767e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-N-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.196e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-N-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-N-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.566e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A1-C6>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C6> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 8.68e+1 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-A1-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 1.881e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-A1-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.654e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-A1-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.267e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "reference" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/chemicals/CRC_INORG_ORG> .
+  <https://example.org/refinery-demo/bp-lump-A1-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult "378"^^xsd:double ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A1-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.209e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A1-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A1-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.578e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A2-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A2-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.141e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A2-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A2-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.874e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A2-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A2-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.461e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A2-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A2-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.956e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A2-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A2-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult "437"^^xsd:double ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-A2-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-A2-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.728e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-T-C6>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C6> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 1.397e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-T-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.291e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-T-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.001e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-T-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.573e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-T-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.057e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-T-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.463e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-T-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.815e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-BT-C10>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C10> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.441e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-BT-C14>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C14> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.128e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-BT-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.685e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-BT-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.158e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-BT-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.556e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-BT-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.901e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-DBT-C18>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-DBT-C18> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.908e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/JOBACK> .
+  <https://example.org/refinery-demo/bp-lump-DBT-C22>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-DBT-C22> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult "436"^^xsd:double ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-DBT-C26>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-DBT-C26> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 4.742e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-DBT-C30>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-DBT-C30> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 5.074e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/series_interpolation> .
+  <https://example.org/refinery-demo/bp-lump-T-C10-hds>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C10-hds> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.291e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/feed_lump_boiling_point> .
+  <https://example.org/refinery-demo/bp-lump-T-C14-hds>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C14-hds> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.001e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/feed_lump_boiling_point> .
+  <https://example.org/refinery-demo/bp-lump-T-C18-hds>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-T-C18-hds> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.573e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/feed_lump_boiling_point> .
+  <https://example.org/refinery-demo/bp-lump-BT-C10-hds>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C10-hds> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 2.441e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/feed_lump_boiling_point> .
+  <https://example.org/refinery-demo/bp-lump-BT-C14-hds>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C14-hds> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.128e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/feed_lump_boiling_point> .
+  <https://example.org/refinery-demo/bp-lump-BT-C18-hds>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/lump-BT-C18-hds> ;
+    sosa:observedProperty <https://example.org/refinery-demo/normal_boiling_point> ;
+    sosa:hasSimpleResult 3.685e+2 ;
+    qudt:unit unit:DEG_C ;
+    rfd:origin "estimated" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/feed_lump_boiling_point> .
+  <https://example.org/refinery-demo/obs-crude-S-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/crude> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.21e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17040-2019> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-28"^^xsd:date .
+  <https://example.org/refinery-demo/obs-crude-S-meas-2008>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/crude> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.25e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17040-2008> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2019-05-14"^^xsd:date .
+  <https://example.org/refinery-demo/obs-naphtha-Y-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/naphtha> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 1.64e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17280-2017> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-29"^^xsd:date .
+  <https://example.org/refinery-demo/obs-diesel-Y-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.03e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17280-2017> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-29"^^xsd:date .
+  <https://example.org/refinery-demo/obs-atm-residue-Y-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/atm-residue> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.35e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17280-2017> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-29"^^xsd:date .
+  <https://example.org/refinery-demo/obs-naphtha-S-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/naphtha> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.128e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17040-2019> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-30"^^xsd:date .
+  <https://example.org/refinery-demo/obs-diesel-S-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.57e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17040-2019> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-30"^^xsd:date .
+  <https://example.org/refinery-demo/obs-atm-residue-S-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/atm-residue> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.08e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17040-2019> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-10-30"^^xsd:date .
+  <https://example.org/refinery-demo/obs-treated-diesel-S-meas>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/treated-diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.82e-1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "measured" ;
+    sosa:usedProcedure <https://example.org/refinery-demo/gbt-17040-2019> ;
+    rfd:lab "lab-A" ;
+    rfd:date "2026-11-12"^^xsd:date .
+  <https://example.org/refinery-demo/obs-naphtha-Y-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/naphtha> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 1.61069e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v1> .
+  <https://example.org/refinery-demo/obs-naphtha-S-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/naphtha> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.0849e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v1> .
+  <https://example.org/refinery-demo/obs-diesel-Y-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.06263e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v1> .
+  <https://example.org/refinery-demo/obs-diesel-S-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.3336e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v1> .
+  <https://example.org/refinery-demo/obs-atm-residue-Y-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/atm-residue> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.32668e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v1> .
+  <https://example.org/refinery-demo/obs-atm-residue-S-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/atm-residue> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.1174e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v1> .
+  <https://example.org/refinery-demo/obs-treated-diesel-Y-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/treated-diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.02051e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v1> .
+  <https://example.org/refinery-demo/obs-treated-diesel-S-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/treated-diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.45e-1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v1> .
+  <https://example.org/refinery-demo/obs-hydrogen-Y-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/hydrogen> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 9.27e-2 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v1> .
+  <https://example.org/refinery-demo/obs-h2s-Y-calc-v1>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/h2s> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 5.139e-1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v1> .
+  <https://example.org/refinery-demo/obs-naphtha-Y-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/naphtha> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 1.60028e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/obs-naphtha-S-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/naphtha> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.0849e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/obs-diesel-Y-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.10098e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/obs-diesel-S-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.5751e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/obs-atm-residue-Y-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/atm-residue> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.29874e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/obs-atm-residue-S-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/atm-residue> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.1174e+0 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-cut-v2> .
+  <https://example.org/refinery-demo/obs-treated-diesel-Y-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/treated-diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 4.05076e+1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v2> .
+  <https://example.org/refinery-demo/obs-treated-diesel-S-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/treated-diesel> ;
+    sosa:observedProperty <https://example.org/refinery-demo/sulfur_content> ;
+    sosa:hasSimpleResult 1.716e-1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v2> .
+  <https://example.org/refinery-demo/obs-hydrogen-Y-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/hydrogen> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 1.105e-1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v2> .
+  <https://example.org/refinery-demo/obs-h2s-Y-calc-v2>
+    a sosa:Observation ;
+    sosa:hasFeatureOfInterest <https://example.org/refinery-demo/h2s> ;
+    sosa:observedProperty <https://example.org/refinery-demo/yield> ;
+    sosa:hasSimpleResult 6.127e-1 ;
+    qudt:unit unit:PERCENT ;
+    rfd:origin "calculated" ;
+    prov:wasInformedBy <https://example.org/refinery-demo/run-hds-v2> .
+  <https://example.org/refinery-demo/run-cut-v1>
+    a prov:Activity, rfd:CalculationRun ;
+    rfd:kind "cut" ;
+    prov:used <https://example.org/refinery-demo/comp-crude-v1>, <https://example.org/refinery-demo/cut-scheme-v1> ;
+    prov:startedAtTime "2026-11-02T09:00:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://example.org/refinery-demo/agent/refinery_demo.calc> ;
+    rfd:code_version "fixture-035b607" .
+  <https://example.org/refinery-demo/run-hds-v1>
+    a prov:Activity, rfd:CalculationRun ;
+    rfd:kind "hds" ;
+    prov:used <https://example.org/refinery-demo/comp-diesel-v1>, <https://example.org/refinery-demo/hydrogen>, <https://example.org/refinery-demo/hds-thiophene>, <https://example.org/refinery-demo/hds-bt>, <https://example.org/refinery-demo/hds-dbt>, <https://example.org/refinery-demo/hds-46dmdbt> ;
+    prov:startedAtTime "2026-11-02T09:05:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://example.org/refinery-demo/agent/refinery_demo.calc> ;
+    rfd:code_version "fixture-035b607" .
+  <https://example.org/refinery-demo/run-cut-v2>
+    a prov:Activity, rfd:CalculationRun ;
+    rfd:kind "cut" ;
+    prov:used <https://example.org/refinery-demo/comp-crude-v2>, <https://example.org/refinery-demo/cut-scheme-v1> ;
+    prov:startedAtTime "2026-11-09T09:00:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://example.org/refinery-demo/agent/refinery_demo.calc> ;
+    rfd:code_version "fixture-035b607" .
+  <https://example.org/refinery-demo/run-hds-v2>
+    a prov:Activity, rfd:CalculationRun ;
+    rfd:kind "hds" ;
+    prov:used <https://example.org/refinery-demo/comp-diesel-v2>, <https://example.org/refinery-demo/hydrogen>, <https://example.org/refinery-demo/hds-thiophene>, <https://example.org/refinery-demo/hds-bt>, <https://example.org/refinery-demo/hds-dbt>, <https://example.org/refinery-demo/hds-46dmdbt> ;
+    prov:startedAtTime "2026-11-09T09:05:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://example.org/refinery-demo/agent/refinery_demo.calc> ;
+    rfd:code_version "fixture-035b607" .
+  <https://example.org/refinery-demo/cdu>
+    a rfd:ProcessUnit ;
+    rfd:unit_type "CDU" ;
+    rfd:inlet <https://example.org/refinery-demo/crude> ;
+    rfd:outlet <https://example.org/refinery-demo/naphtha>, <https://example.org/refinery-demo/diesel>, <https://example.org/refinery-demo/atm-residue> .
+  <https://example.org/refinery-demo/hds>
+    a rfd:ProcessUnit ;
+    rfd:unit_type "HDS" ;
+    rfd:inlet <https://example.org/refinery-demo/diesel>, <https://example.org/refinery-demo/hydrogen> ;
+    rfd:outlet <https://example.org/refinery-demo/treated-diesel>, <https://example.org/refinery-demo/h2s> .
+  <https://example.org/refinery-demo/cut-scheme-v1>
+    a rfd:CutScheme ;
+    rfd:version 1 ;
+    rfd:illustrative true ;
+    rfd:cut <https://example.org/refinery-demo/cut-scheme-v1-c1>, <https://example.org/refinery-demo/cut-scheme-v1-c2>, <https://example.org/refinery-demo/cut-scheme-v1-c3> .
+  <https://example.org/refinery-demo/cut-scheme-v1-c1>
+    rfd:fraction_type "naphtha" ;
+    rfd:cut_end "180"^^xsd:double .
+  <https://example.org/refinery-demo/cut-scheme-v1-c2>
+    rfd:fraction_type "diesel" ;
+    rfd:cut_start "180"^^xsd:double ;
+    rfd:cut_end "370"^^xsd:double .
+  <https://example.org/refinery-demo/cut-scheme-v1-c3>
+    rfd:fraction_type "atm_residue" ;
+    rfd:cut_start "370"^^xsd:double .
+  <https://example.org/refinery-demo/hds-thiophene>
+    a rfd:ReactionRule ;
+    rfd:version 1 ;
+    rfd:applies_to <https://example.org/refinery-demo/series/T> ;
+    rfd:h2_nu "4"^^xsd:double ;
+    rfd:conversion 9.8e-1 ;
+    rfd:illustrative true ;
+    rfd:product <https://example.org/refinery-demo/hds-thiophene-p1>, <https://example.org/refinery-demo/hds-thiophene-p2> .
+  <https://example.org/refinery-demo/hds-thiophene-p1>
+    rfd:species <https://example.org/refinery-demo/butane> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-thiophene-p2>
+    rfd:species <https://example.org/refinery-demo/h2s> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-bt>
+    a rfd:ReactionRule ;
+    rfd:version 1 ;
+    rfd:applies_to <https://example.org/refinery-demo/series/BT> ;
+    rfd:h2_nu "3"^^xsd:double ;
+    rfd:conversion 9.5e-1 ;
+    rfd:illustrative true ;
+    rfd:product <https://example.org/refinery-demo/hds-bt-p1>, <https://example.org/refinery-demo/hds-bt-p2> .
+  <https://example.org/refinery-demo/hds-bt-p1>
+    rfd:species <https://example.org/refinery-demo/ethylbenzene> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-bt-p2>
+    rfd:species <https://example.org/refinery-demo/h2s> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-dbt>
+    a rfd:ReactionRule ;
+    rfd:version 1 ;
+    rfd:applies_to <https://example.org/refinery-demo/series/DBT> ;
+    rfd:h2_nu "2"^^xsd:double ;
+    rfd:conversion 8e-1 ;
+    rfd:illustrative true ;
+    rfd:product <https://example.org/refinery-demo/hds-dbt-p1>, <https://example.org/refinery-demo/hds-dbt-p2> .
+  <https://example.org/refinery-demo/hds-dbt-p1>
+    rfd:species <https://example.org/refinery-demo/biphenyl> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-dbt-p2>
+    rfd:species <https://example.org/refinery-demo/h2s> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-46dmdbt>
+    a rfd:ReactionRule ;
+    rfd:version 1 ;
+    rfd:applies_to <https://example.org/refinery-demo/dmdbt46> ;
+    rfd:h2_nu "2"^^xsd:double ;
+    rfd:conversion 4.5e-1 ;
+    rfd:illustrative true ;
+    rfd:product <https://example.org/refinery-demo/hds-46dmdbt-p1>, <https://example.org/refinery-demo/hds-46dmdbt-p2> .
+  <https://example.org/refinery-demo/hds-46dmdbt-p1>
+    rfd:species <https://example.org/refinery-demo/dmbp33> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/hds-46dmdbt-p2>
+    rfd:species <https://example.org/refinery-demo/h2s> ;
+    rfd:nu "1"^^xsd:double .
+  <https://example.org/refinery-demo/gbt-17040-2019>
+    a rfd:MethodEdition ;
+    rdfs:label "GB/T 17040-2019" ;
+    rfd:status "current" ;
+    rfd:source "全国标准信息公共服务平台" ;
+    rfd:supersedes <https://example.org/refinery-demo/gbt-17040-2008> .
+  <https://example.org/refinery-demo/gbt-17040-2008>
+    a rfd:MethodEdition ;
+    rdfs:label "GB/T 17040-2008" ;
+    rfd:status "superseded" ;
+    rfd:source "全国标准信息公共服务平台" .
+  <https://example.org/refinery-demo/gbt-17280-2017>
+    a rfd:MethodEdition ;
+    rdfs:label "GB/T 17280-2017" ;
+    rfd:status "current" ;
+    rfd:source "ndls.org.cn" ;
+    rfd:supersedes <https://example.org/refinery-demo/gbt-17280-2009> .
+  <https://example.org/refinery-demo/gbt-17280-2009>
+    a rfd:MethodEdition ;
+    rdfs:label "GB/T 17280-2009" ;
+    rfd:status "superseded" ;
+    rfd:source "chinesestandard.net" ;
+    rfd:supersedes <https://example.org/refinery-demo/gbt-17280-1998> .
+  <https://example.org/refinery-demo/gbt-17280-1998>
+    a rfd:MethodEdition ;
+    rdfs:label "GB/T 17280-1998" ;
+    rfd:status "withdrawn" ;
+    rfd:source "ndls.org.cn" .
+  <https://example.org/refinery-demo/astm-d2892-24>
+    a rfd:MethodEdition ;
+    rdfs:label "ASTM D2892-24" ;
+    rfd:status "current" ;
+    rfd:source "ndls.org.cn" .
+  <https://example.org/refinery-demo/sulfur_content>
+    a sosa:ObservableProperty ;
+    rdfs:label "硫含量"@zh ;
+    rfd:comparison_tolerance 1.0e-1 .
+  <https://example.org/refinery-demo/yield>
+    a sosa:ObservableProperty ;
+    rdfs:label "收率"@zh ;
+    rfd:comparison_tolerance 5.0e-2 .
+  <https://example.org/refinery-demo/normal_boiling_point>
+    a sosa:ObservableProperty ;
+    rdfs:label "正常沸点"@zh .
+}
+
+<https://example.org/refinery-demo/graph/vocab> {
+  <https://example.org/refinery-demo/scheme/homologous-series>
+    a skos:ConceptScheme ;
+    skos:prefLabel "同系物"@zh .
+  <https://example.org/refinery-demo/series/P>
+    a skos:Concept ;
+    skos:prefLabel "正构烷烃"@zh ;
+    skos:notation "P" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/I>
+    a skos:Concept ;
+    skos:prefLabel "异构烷烃"@zh ;
+    skos:notation "I" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/N>
+    a skos:Concept ;
+    skos:prefLabel "环烷"@zh ;
+    skos:notation "N" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/A1>
+    a skos:Concept ;
+    skos:prefLabel "单环芳烃"@zh ;
+    skos:notation "A1" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/A2>
+    a skos:Concept ;
+    skos:prefLabel "双环芳烃"@zh ;
+    skos:notation "A2" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/T>
+    a skos:Concept ;
+    skos:prefLabel "噻吩类"@zh ;
+    skos:notation "T" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/BT>
+    a skos:Concept ;
+    skos:prefLabel "苯并噻吩类"@zh ;
+    skos:notation "BT" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+  <https://example.org/refinery-demo/series/DBT>
+    a skos:Concept ;
+    skos:prefLabel "二苯并噻吩类"@zh ;
+    skos:notation "DBT" ;
+    skos:inScheme <https://example.org/refinery-demo/scheme/homologous-series> .
+}
+
+<https://example.org/refinery-demo/graph/schema> {
+  rfd:DefinedMolecule
+    a owl:Class ;
+    rdfs:subClassOf rfd:Species .
+  rfd:MolecularLump
+    a owl:Class ;
+    rdfs:subClassOf rfd:Species .
+  rfd:Species
+    a owl:Class .
+  rfd:Stream
+    a owl:Class .
+  rfd:Composition
+    a owl:Class .
+  rfd:ProcessUnit
+    a owl:Class .
+  rfd:CalculationRun
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity .
+  rfd:CutScheme
+    a owl:Class .
+  rfd:ReactionRule
+    a owl:Class .
+  rfd:MethodEdition
+    a owl:Class .
+  rfd:CrudeSample
+    a owl:Class .
+}
+
+<https://example.org/refinery-demo/graph/dataset> {
+  <https://example.org/refinery-demo/dataset/C-01>
+    a dcat:Dataset ;
+    dct:title "合成原油 C-01 演示数据集"@zh ;
+    dct:description "合成数据，不代表任何真实原油。切割点、转化率均为示意参数。"@zh ;
+    rfd:synthetic true .
+}
