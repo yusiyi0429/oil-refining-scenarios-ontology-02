@@ -21,7 +21,7 @@
 | ProcessUnit | `id` (`cdu`/`hds`/`blender`), `unit_type` (`CDU`/`HDS`/`BLENDER`), `inlets: [stream id]`, `outlets: [stream id]` | `blender`：进 `treated_diesel`、`blendstock`，出 `blended_diesel` |
 | CutScheme | `id`, `version`, `illustrative: true`, `cuts: [{fraction_type, cut_start, cut_end}]`（°C，左闭右开，首段 start 和末段 end 可为 null） | |
 | ReactionRule | `id`, `version`, `applies_to` (species id 或 series), `reactant` (species id), `products: [{species, nu}]`, `h2_nu`, `conversion`, `illustrative: true` | 反应式 = reactant + h2_nu H2 → products。组分 id 优先于系列；集总格套所属系列的规则，产物是同碳数的“脱硫产物”集总 |
-| MethodEdition | `id`, `label`, `status` (`current`/`superseded`/`withdrawn`), `supersedes`?, `source` | 例：`gbt-17040-2019` supersedes `gbt-17040-2008` |
+| MethodEdition | `id`, `label`, `status` (`current`/`superseded`/`withdrawn`), `supersedes`?, `source` | 例：`gbt-17040-2019` supersedes `gbt-17040-2008`。`status` 和代替关系一致：有别的版本 supersedes 它的才是 `superseded`（`tests/test_scenario.py` 断言）；`withdrawn` 留给废止且没有新版的。`source` 是核对过的一手页面 URL 加核对日期和结果 |
 | CrudeSample | `id`, `label`, `received_on`, `lab`, `analyst` | 实验室和分析员只用角色名 |
 | ObservableProperty | `id`, `label`, `unit`, `comparison_tolerance`? | R6 的阈值挂在这里：**绝对值**，单位同性质本身（硫含量和收率都是质量百分点，wt%）。R6 / CQ4 判据是 `ABS(计算值 − 实测值) > comparison_tolerance` |
 | DataSource | `id`, `label` | 查表或估算沸点的数据源 |

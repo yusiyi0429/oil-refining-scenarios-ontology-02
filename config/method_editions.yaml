@@ -1,30 +1,66 @@
-# 方法版本字典：只收设计方案里给出的记录。supersedes 写在较新的版本上。
-# 设计方案提到的“LinkML 练习里核过的 7 条记录”不在本机，没有补写，见 README 的已知缺口。
+# 方法版本字典。supersedes 写在较新的版本上。每条的 source 是核对过的一手页面和核对日期。
+# status：current = 现行（全国标准信息公共服务平台“现行”，ASTM “Active”）；
+#         superseded = 被新版全部代替（平台把被代替的国标也标“废止”，ASTM 标 “Historical”）；
+#         withdrawn = 废止且没有新版代替（目前没有这样的记录）。
+# 设计方案说要复用“LinkML 练习里核过的 7 条记录”（GB/T 6536、ASTM D86、GB/T 17040、ASTM D4294 各版），
+# 那些记录不在本机。这四个系列都按一手来源重新核对，各收现行版和它直接代替的那一版。
 method_editions:
   - id: gbt-17280-2017
     label: GB/T 17280-2017 原油蒸馏标准试验方法 15-理论塔板蒸馏柱
     status: current
     supersedes: gbt-17280-2009
-    source: ndls.org.cn；chinesestandard.net（2017-12-29 发布，2018-07-01 实施）
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D8231FD3A7E05397BE0A0AB82A（2026-12-14 核对：现行；2017-12-29 发布，2018-07-01 实施；2025-03-27 复审继续有效；全部代替 GB/T 17280-2009）
   - id: gbt-17280-2009
-    label: GB/T 17280-2009
+    label: GB/T 17280-2009 原油蒸馏标准试验方法 15-理论板蒸馏柱
     status: superseded
     supersedes: gbt-17280-1998
-    source: chinesestandard.net（已作废，现行为 2017 版）
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7CA57D3A7E05397BE0A0AB82A（2026-12-14 核对：废止于 2018-07-01，被 GB/T 17280-2017 全部代替；本身全部代替 GB/T 17280-1998；修改采用 ASTM D2892:2005）
   - id: gbt-17280-1998
-    label: GB/T 17280-1998
-    status: withdrawn
-    source: ndls.org.cn（2009-11-01 废止）
+    label: GB/T 17280-1998 原油蒸馏标准试验方法
+    status: superseded
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A13AD3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；1998-03-20 发布，1998-09-01 实施；GB/T 17280-2009 的详情页写明全部代替本标准）
+  - id: astm-d2892-25
+    label: ASTM D2892-25 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)
+    status: current
+    supersedes: astm-d2892-24
+    source: ASTM https://store.astm.org/d2892-25.html（2026-12-14 核对：Active）
   - id: astm-d2892-24
     label: ASTM D2892-24 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)
-    status: current
-    source: ndls.org.cn 的关联标准记录（2024-05-01）；与 GB/T 17280 的采用关系未查到，留空
+    status: superseded
+    source: ASTM https://store.astm.org/d2892-24.html（2026-12-14 核对：Historical，版本列表里 D2892-25 为 Active）
   - id: gbt-17040-2019
-    label: GB/T 17040-2019
+    label: GB/T 17040-2019 石油和石油产品中硫含量的测定 能量色散X射线荧光光谱法
     status: current
     supersedes: gbt-17040-2008
-    source: 全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=8531C702DBBC6551E05397BE0A0ACD16（2026-12-14 核对：现行；2019-03-25 发布，2019-10-01 实施；2025-05-30 复审继续有效；全部代替 GB/T 17040-2008）
   - id: gbt-17040-2008
-    label: GB/T 17040-2008
+    label: GB/T 17040-2008 石油和石油产品硫含量的测定 能量色散X射线荧光光谱法
     status: superseded
-    source: 全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D75A48D3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；2008-08-25 发布，2009-02-01 实施；GB/T 17040-2019 的详情页写明全部代替本标准）
+  - id: astm-d4294-24
+    label: ASTM D4294-24 Standard Test Method for Sulfur in Petroleum and Petroleum Products by Energy Dispersive X-ray Fluorescence Spectrometry
+    status: current
+    supersedes: astm-d4294-21
+    source: ASTM https://store.astm.org/d4294-24.html（2026-12-14 核对：Active）
+  - id: astm-d4294-21
+    label: ASTM D4294-21 Standard Test Method for Sulfur in Petroleum and Petroleum Products by Energy Dispersive X-ray Fluorescence Spectrometry
+    status: superseded
+    source: ASTM https://store.astm.org/d4294-21.html（2026-12-14 核对：Historical，版本列表里 D4294-24 为 Active）
+  - id: gbt-6536-2010
+    label: GB/T 6536-2010 石油产品常压蒸馏特性测定法
+    status: current
+    supersedes: gbt-6536-1997
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7F0A1D3A7E05397BE0A0AB82A（2026-12-14 核对：现行；2011-01-10 发布，2011-05-01 实施；2025-05-30 复审继续有效；全部代替 GB/T 6536-1997；修改采用 ASTM D86:2007a）
+  - id: gbt-6536-1997
+    label: GB/T 6536-1997 石油产品蒸馏测定法
+    status: superseded
+    source: 全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D79CEED3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；1997-06-16 发布，1997-12-01 实施；GB/T 6536-2010 的详情页写明全部代替本标准）
+  - id: astm-d86-23ae2
+    label: ASTM D86-23ae2 Standard Test Method for Distillation of Petroleum Products and Liquid Fuels at Atmospheric Pressure
+    status: current
+    supersedes: astm-d86-23ae1
+    source: ASTM https://store.astm.org/d0086-23ae02.html（2026-12-14 核对：Active）
+  - id: astm-d86-23ae1
+    label: ASTM D86-23ae1 Standard Test Method for Distillation of Petroleum Products and Liquid Fuels at Atmospheric Pressure
+    status: superseded
+    source: ASTM https://store.astm.org/d0086-23ae01.html（2026-12-14 核对：Historical，版本列表里 D86-23ae2 为 Active）

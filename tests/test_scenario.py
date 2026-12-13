@@ -132,3 +132,12 @@ def test_measured_values_cite_editions_and_roles(scenario):
     measured = [pv for pv in scenario.properties.values() if pv.origin == "measured"]
     assert {pv.procedure for pv in measured} == {"gbt-17280-2017", "gbt-17040-2019", "gbt-17040-2008"}
     assert {pv.lab for pv in measured} == {"lab-A"}
+
+
+def test_edition_status_agrees_with_supersedes(scenario):
+    """R5 and CQ6 read the supersedes links; the status a reader sees must say the same thing."""
+    eds = scenario.method_editions
+    replaced = {e.supersedes for e in eds.values() if e.supersedes}
+    assert replaced <= set(eds)
+    for e in eds.values():
+        assert (e.status == "superseded") == (e.id in replaced), e.id
