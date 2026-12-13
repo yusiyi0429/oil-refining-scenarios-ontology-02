@@ -10,3 +10,4 @@ web/public/data/
 data/good/
 data/bad/
 data/out/
+.vercel/
