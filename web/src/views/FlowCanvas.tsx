@@ -48,24 +48,24 @@ const LAYOUT: Record<Orient, { stream: Record<FractionType, Box>; unit: Record<U
   },
   tall: {
     stream: {
-      crude: { x: 138, y: 0 },
-      naphtha: { x: 12, y: 184 },
-      diesel: { x: 138, y: 184 },
-      atm_residue: { x: 264, y: 184 },
+      crude: { x: 134, y: 0 },
+      naphtha: { x: 0, y: 184 },
+      diesel: { x: 134, y: 184 },
+      atm_residue: { x: 268, y: 184 },
       h2s: { x: 0, y: 278 },
-      hydrogen: { x: 276, y: 278 },
-      treated_diesel: { x: 138, y: 364 },
-      blendstock: { x: 276, y: 450 },
-      blended_diesel: { x: 138, y: 536 },
+      hydrogen: { x: 268, y: 278 },
+      treated_diesel: { x: 134, y: 364 },
+      blendstock: { x: 268, y: 450 },
+      blended_diesel: { x: 134, y: 536 },
     },
-    unit: { CDU: { x: 12, y: 104 }, HDS: { x: 138, y: 296 }, BLENDER: { x: 138, y: 468 } },
+    unit: { CDU: { x: 0, y: 104 }, HDS: { x: 134, y: 296 }, BLENDER: { x: 134, y: 468 } },
   },
 };
 // node boxes in flow units; a stream is as tall as its row, so a side draw meets it dead centre
 const STREAM: Record<Orient, { w: number; h: number }> = { wide: { w: 136, h: 88 }, tall: { w: 116, h: 76 } };
 const UNIT: Record<Orient, Record<UnitType, { w: number; h: number }>> = {
   wide: { CDU: { w: 88, h: 388 }, HDS: { w: 88, h: 148 }, BLENDER: { w: 88, h: 148 } },
-  tall: { CDU: { w: 368, h: 40 }, HDS: { w: 116, h: 40 }, BLENDER: { w: 116, h: 40 } },
+  tall: { CDU: { w: 384, h: 40 }, HDS: { w: 116, h: 40 }, BLENDER: { w: 116, h: 40 } },
 };
 const IN: Record<Orient, Position> = { wide: Position.Left, tall: Position.Top };
 const OUT: Record<Orient, Position> = { wide: Position.Right, tall: Position.Bottom };

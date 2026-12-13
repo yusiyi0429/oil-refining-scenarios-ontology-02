@@ -520,7 +520,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   :is(.history, .rows, .molecules, .bars, .qlist, .fates) button { min-height: 44px; }
   .link, .id-link { position: relative; }
   .link::after, .id-link::after { content: ""; position: absolute; inset: -12px -4px; }
-  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 640px auto auto auto; grid-template-areas: "flow" "insp" "comp" "prov"; }
+  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 720px auto auto auto; grid-template-areas: "flow" "insp" "comp" "prov"; }
   .query-page { grid-template-columns: minmax(0, 1fr); }
   .qlist { border-right: 0; border-bottom: 1px solid var(--y-line); }
   .qlist ol { grid-auto-flow: column; grid-auto-columns: minmax(208px, 72%); overflow-x: auto; scroll-snap-type: x mandatory; }
