@@ -67,6 +67,8 @@ export interface Composition {
   stream: string;
   version: number;
   is_current: boolean;
+  /** the stream's mass in this version, 100 kg crude basis; the current one equals Stream.basis_mass_kg */
+  basis_mass_kg: number;
   was_revision_of?: string;
   generated_by?: string;
   entries: CompositionEntry[];
@@ -221,8 +223,8 @@ export interface ValidationDataset {
   diff: Diff;
 }
 
-// matrix is not read: the issues panel diffs each dataset against good by (rule, focus),
-// which stays exact where a per-rule delta cannot (bad-R5 adds a second R5 result)
+// matrix is not read: the 校验 page counts results per rule and the issue lists diff each dataset
+// against good by (rule, focus), which stays exact where a per-rule delta cannot (bad-R5 adds a second R5 result)
 export interface Validation {
   rules: ValidationRule[];
   datasets: ValidationDataset[];
@@ -336,6 +338,7 @@ function composition(v: unknown, p: string): Composition {
     stream: str(o, 'stream', p),
     version: num(o, 'version', p),
     is_current: bool(o, 'is_current', p),
+    basis_mass_kg: num(o, 'basis_mass_kg', p),
     ...opt(o, 'was_revision_of', (x, k) => str(x, k, p)),
     ...opt(o, 'generated_by', (x, k) => str(x, k, p)),
     entries: list(o['entries'], `${p}.entries`, (e, ep) => {

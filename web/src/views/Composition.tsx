@@ -4,9 +4,9 @@ import * as echarts from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
 import { useEffect, useMemo, useRef } from 'react';
 import type { Composition as Comp, Species, Stream } from '../contract';
-import { fmt, formatValue, labelOf, titleOf, type Index } from '../data';
-import { useApp, type Metric } from '../state';
-import { ApproxMark, IdRow, mix, ORIGIN_LABEL, OriginMark, useTheme, type Theme } from '../ui';
+import { currentComposition, fmt, formatValue, labelOf, titleOf, type Index } from '../data';
+import { useApp, type Metric, type Target } from '../state';
+import { ApproxMark, IdRow, mix, ORIGIN_LABEL, OriginMark, reveal, useTheme, type Theme } from '../ui';
 import { IssueCallouts } from './IssueCallouts';
 
 echarts.use([CustomChart, GridComponent, TooltipComponent, SVGRenderer]);
@@ -221,12 +221,8 @@ function Chart({ grid, metric, selected, onPick }: { grid: Grid; metric: Metric;
 function SpeciesDetail({ species, member }: { species: Species; member: Member | undefined }) {
   const { ix, dispatch } = useApp();
   const bp = ix.values.get(species.boiling_point);
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    ref.current?.scrollIntoView({ block: 'nearest' });
-  }, [species.id]);
   return (
-    <section className="species" ref={ref}>
+    <section className="species" aria-label={species.label}>
       <header>
         <h3>{species.label}</h3>
         {species.approximate ? (
@@ -260,7 +256,10 @@ function SpeciesDetail({ species, member }: { species: Species; member: Member |
             <button
               type="button"
               className="link"
-              onClick={() => dispatch({ type: 'trace', id: bp.id })}
+              onClick={() => {
+                dispatch({ type: 'trace', id: bp.id });
+                reveal('prov');
+              }}
               title={bp.origin !== 'calculated' && bp.procedure !== undefined ? titleOf(ix, bp.procedure) : undefined}
             >
               <OriginMark origin={bp.origin} size={9} />
@@ -283,74 +282,96 @@ function SpeciesDetail({ species, member }: { species: Species; member: Member |
   );
 }
 
-export function CompositionTab({ stream }: { stream: Stream }) {
-  const { ix, state, dispatch } = useApp();
-  const versions = ix.compositionsByStream.get(stream.id) ?? [];
-  const comp = versions.find((c) => c.version === state.comp.version) ?? versions.find((c) => c.is_current) ?? versions.at(-1);
-  const grid = useMemo(() => (comp ? gridOf(ix, comp) : undefined), [ix, comp]);
-  if (!comp || !grid) return <p className="empty">暂无组成数据</p>;
+/** The stream the composition panel shows: the selected stream, or a selected unit's feed. */
+function shownStream(ix: Index, target: Target): Stream | undefined {
+  if (target.kind === 'stream') return ix.streams.get(target.id);
+  if (target.kind === 'unit') {
+    const unit = ix.scenario.units.find((u) => u.id === target.id);
+    return unit?.inlets.map((s) => ix.streams.get(s)).find((s) => s !== undefined && ix.compositionsByStream.has(s.id));
+  }
+  return undefined;
+}
 
+export function CompositionPanel() {
+  const { ix, state, dispatch } = useApp();
+  const stream = shownStream(ix, state.target);
+  const comp = stream ? currentComposition(ix, stream.id) : undefined;
+  const grid = useMemo(() => (comp ? gridOf(ix, comp) : undefined), [ix, comp]);
   const { metric } = state.comp;
   const value = metricOf(metric);
+  const head = (
+    <header className="panel-head">
+      <h2 id="comp-title">分子组成</h2>
+      {stream && comp ? (
+        <span className="muted context">
+          {stream.label} · 组成 v{comp.version}
+        </span>
+      ) : null}
+      <div className="seg" role="group" aria-label="指标">
+        {(['sulfur', 'mass'] as const).map((m) => (
+          <button key={m} type="button" aria-pressed={metric === m} onClick={() => dispatch({ type: 'comp', patch: { metric: m } })}>
+            {m === 'sulfur' ? '硫分布' : '质量分数'}
+          </button>
+        ))}
+      </div>
+    </header>
+  );
+  if (!comp || !grid) {
+    return (
+      <>
+        {head}
+        <p className="empty">暂无组成数据</p>
+      </>
+    );
+  }
+
   const molecules = [...grid.molecules].filter((m) => value(m) > 0).sort((a, b) => value(b) - value(a));
   const top = Math.max(...molecules.map(value), 1e-12);
-  const selected = state.comp.species ? ix.species.get(state.comp.species) : undefined;
+  // the picked species while this composition holds it, else the composition's top contributor
+  const picked = grid.members.find((m) => m.species.id === state.comp.species);
+  const shown = picked ?? [...grid.members].sort((a, b) => value(b) - value(a))[0];
   const pickSpecies = (id: string) => dispatch({ type: 'comp', patch: { species: id } });
   const sum = comp.entries.reduce((a, e) => a + e.mass_fraction, 0);
   const closed = Math.abs(sum - 1) <= 1e-6;
 
   return (
-    <div className="tab-body">
-      <div className="toolbar">
-        <div className="seg" role="group" aria-label="组成版本">
-          {versions.map((c) => (
-            <button key={c.id} type="button" aria-pressed={c.id === comp.id} onClick={() => dispatch({ type: 'comp', patch: { version: c.version } })}>
-              v{c.version}
-              {c.is_current ? <span className="muted"> · 当前</span> : null}
-            </button>
-          ))}
-        </div>
-        <div className="seg" role="group" aria-label="指标">
-          {(['sulfur', 'mass'] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={metric === m} onClick={() => dispatch({ type: 'comp', patch: { metric: m } })}>
-              {m === 'sulfur' ? '硫分布' : '质量分数'}
-            </button>
-          ))}
-        </div>
-      </div>
-      <IssueCallouts ids={[comp.id]} />
-      <Chart grid={grid} metric={metric} selected={selected?.id} onPick={pickSpecies} />
-      <div className="heat-key">
-        <Ramp max={Math.max(...grid.cells.map(value), 0)} />
-        <span className="muted">
-          <span className={`num${closed ? '' : ' missing'}`} title="R2：质量分数之和为 1">
-            合计 {fmt(sum * 100, 3)}%
+    <>
+      {head}
+      <div className="panel-body">
+        <IssueCallouts ids={[comp.id]} />
+        <Chart grid={grid} metric={metric} selected={shown?.species.id} onPick={pickSpecies} />
+        <div className="heat-key">
+          <Ramp max={Math.max(...grid.cells.map(value), 0)} />
+          <span className="muted">
+            <span className={`num${closed ? '' : ' missing'}`} title="R2：质量分数之和为 1">
+              合计 {fmt(sum * 100, 3)}%
+            </span>
+            {' · '}总硫 <span className="num">{fmt(grid.totalSulfur * 100)}&nbsp;wt%</span>
           </span>
-          {' · '}总硫 <span className="num">{fmt(grid.totalSulfur * 100)}&nbsp;wt%</span>
-        </span>
+        </div>
+        <div className="comp-detail">
+          {molecules.length > 0 ? (
+            <section className="molecules" aria-labelledby="molecules-title">
+              <h3 id="molecules-title">显式分子</h3>
+              <ol>
+                {molecules.map((m) => (
+                  <li key={m.species.id}>
+                    <button type="button" aria-current={shown?.species.id === m.species.id} onClick={() => pickSpecies(m.species.id)}>
+                      <span>{m.species.label}</span>
+                      <span className="num muted">{fmt(value(m) * 100, 2)}%</span>
+                      <span className="bar">
+                        <i style={{ width: `${(value(m) / top) * 100}%` }} />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+          {shown ? <SpeciesDetail species={shown.species} member={shown} /> : null}
+        </div>
       </div>
-      <div className="comp-detail">
-      {molecules.length > 0 ? (
-        <section className="molecules">
-          <h3>显式分子</h3>
-          <ol>
-            {molecules.map((m) => (
-              <li key={m.species.id}>
-                <button type="button" aria-current={selected?.id === m.species.id} onClick={() => pickSpecies(m.species.id)}>
-                  <span>{m.species.label}</span>
-                  <span className="num muted">{fmt(value(m) * 100, 2)}%</span>
-                  <span className="bar">
-                    <i style={{ width: `${(value(m) / top) * 100}%` }} />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-      {selected ? <SpeciesDetail species={selected} member={grid.members.find((m) => m.species.id === selected.id)} /> : null}
-      </div>
-    </div>
+    </>
   );
 }
 

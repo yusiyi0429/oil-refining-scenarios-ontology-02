@@ -1,70 +1,70 @@
-// Workspace state: what the inspector shows and how any id (a canvas node, an issue's focus,
-// a query result, a provenance node) maps to a place in the workspace.
+// Workspace state: the selection every panel shows, the composition version they are computed from,
+// and how any id (a canvas node, an issue's focus, a query result, a provenance node) maps to a place.
 import { createContext, useContext, type Dispatch } from 'react';
 import type { Query, Validation } from './contract';
-import { headlineValue, resolve, type Index } from './data';
+import {
+  currentComposition,
+  deviations,
+  headlineValue,
+  isCurrentValue,
+  resolve,
+  runVersion,
+  usedComposition,
+  valuesOf,
+  type Index,
+  type Views,
+} from './data';
 import type { Issue } from './issues';
 
-export type Tab = 'properties' | 'composition' | 'provenance';
 export type Metric = 'mass' | 'sulfur';
 
-export type Target = { kind: 'none' } | { kind: 'stream'; id: string; tab: Tab } | { kind: 'unit'; id: string };
-
-export interface CompositionView {
-  /** undefined shows the current version */
-  version: number | undefined;
-  metric: Metric;
-  species: string | undefined;
-}
+export type Target = { kind: 'none' } | { kind: 'stream'; id: string } | { kind: 'unit'; id: string };
 
 export interface State {
   target: Target;
-  /** root of the provenance graph: a value or composition of the target stream */
+  /** the composition version every panel is computed from */
+  version: number;
+  /** root of the provenance graph */
   trace: string | undefined;
   /** node picked inside the provenance graph */
   traceNode: string | undefined;
-  comp: CompositionView;
+  /** species picked in the composition; unset or absent from the shown composition, its top contributor shows */
+  comp: { metric: Metric; species: string | undefined };
   /** the object an issue or a query result pointed at; the inspector rings it */
   mark: string | undefined;
   dataset: string;
-  issuesOpen: boolean;
-  /** index of the clicked issue in the shown dataset */
+  /** index of the located issue in the shown dataset */
   activeIssue: number | undefined;
 }
 
 export type Action =
   | { type: 'open'; id: string }
-  | { type: 'issue'; index: number; focus: string }
-  | { type: 'tab'; tab: Tab }
+  | { type: 'issue'; dataset: string; index: number; focus: string }
+  | { type: 'version'; version: number }
   | { type: 'trace'; id: string }
   | { type: 'pick'; id: string | undefined }
-  | { type: 'comp'; patch: Partial<CompositionView> }
-  | { type: 'dataset'; id: string }
-  | { type: 'issues'; open: boolean }
-  | { type: 'deselect' }
-  | { type: 'escape' };
+  | { type: 'comp'; patch: Partial<State['comp']> }
+  | { type: 'dataset'; id: string };
 
 interface Place {
   target: Target;
   trace?: string;
+  /** the composition version the object belongs to; the workspace switches to it */
   version?: number;
   species?: string;
 }
 
-function unitOfType(ix: Index, type: 'CDU' | 'HDS'): Place | undefined {
+function unitOfType(ix: Index, type: 'CDU' | 'HDS'): Target | undefined {
   const u = ix.scenario.units.find((x) => x.unit_type === type);
-  return u ? { target: { kind: 'unit', id: u.id } } : undefined;
+  return u ? { kind: 'unit', id: u.id } : undefined;
 }
 
 /** The stream that shows a species: the open one if its current composition holds it, else the first that does. */
 function speciesPlace(ix: Index, species: string, open: Target): Place | undefined {
   const holds = (c: { entries: { species: string }[] }) => c.entries.some((e) => e.species === species);
-  const comps = ix.scenario.compositions.filter(holds);
-  const pick =
-    comps.find((c) => open.kind === 'stream' && c.stream === open.id && c.is_current) ??
-    comps.find((c) => c.is_current) ??
-    comps[0];
-  return pick ? { target: { kind: 'stream', id: pick.stream, tab: 'composition' }, version: pick.version, species } : undefined;
+  const comps = ix.scenario.compositions.filter((c) => c.is_current && holds(c));
+  const pick = comps.find((c) => open.kind === 'stream' && c.stream === open.id) ?? comps[0];
+  return pick ? { target: { kind: 'stream', id: pick.stream }, species } : undefined;
 }
 
 /** Where an id lives in the workspace; undefined for ids with no place (data sources, method editions). */
@@ -73,32 +73,40 @@ export function placeOf(ix: Index, rawId: string, open: Target = { kind: 'none' 
   const e = id === undefined ? undefined : ix.entities.get(id);
   switch (e?.kind) {
     case 'stream':
-      return { target: { kind: 'stream', id: e.stream.id, tab: 'properties' } };
+      return { target: { kind: 'stream', id: e.stream.id } };
     case 'unit':
       return { target: { kind: 'unit', id: e.unit.id } };
     case 'value': {
       const v = e.value;
-      if (ix.streams.has(v.subject)) return { target: { kind: 'stream', id: v.subject, tab: 'properties' }, trace: v.id };
+      const version = v.origin === 'calculated' ? usedComposition(ix, v.run)?.version : undefined;
+      const at = version === undefined ? {} : { version };
+      if (ix.streams.has(v.subject)) return { target: { kind: 'stream', id: v.subject }, trace: v.id, ...at };
       const p = speciesPlace(ix, v.subject, open);
-      return p ? { ...p, trace: v.id } : undefined;
+      return p ? { ...p, trace: v.id, ...at } : undefined;
     }
     case 'species':
       return speciesPlace(ix, e.species.id, open);
     case 'composition':
-      return { target: { kind: 'stream', id: e.composition.stream, tab: 'composition' }, version: e.composition.version, trace: e.composition.id };
+      return { target: { kind: 'stream', id: e.composition.stream }, version: e.composition.version, trace: e.composition.id };
     case 'run': {
-      if (e.run.kind === 'cut') return unitOfType(ix, 'CDU');
-      if (e.run.kind === 'hds') return unitOfType(ix, 'HDS');
+      const version = runVersion(e.run);
+      const at = version === undefined ? {} : { version };
+      const unit = e.run.kind === 'cut' ? unitOfType(ix, 'CDU') : e.run.kind === 'hds' ? unitOfType(ix, 'HDS') : undefined;
+      if (unit) return { target: unit, trace: e.run.id, ...at };
       const made = e.run.generated.map((g) => ix.compositions.get(g)).find((c) => c !== undefined);
-      return made ? { target: { kind: 'stream', id: made.stream, tab: 'provenance' }, trace: made.id } : undefined;
+      return made ? { target: { kind: 'stream', id: made.stream }, trace: made.id, ...at } : undefined;
     }
-    case 'cut_scheme':
-      return unitOfType(ix, 'CDU');
-    case 'rule':
-      return unitOfType(ix, 'HDS');
+    case 'cut_scheme': {
+      const unit = unitOfType(ix, 'CDU');
+      return unit ? { target: unit } : undefined;
+    }
+    case 'rule': {
+      const unit = unitOfType(ix, 'HDS');
+      return unit ? { target: unit } : undefined;
+    }
     case 'sample': {
       const s = ix.scenario.streams.find((x) => x.from_sample === e.sample.id);
-      return s ? { target: { kind: 'stream', id: s.id, tab: 'properties' } } : undefined;
+      return s ? { target: { kind: 'stream', id: s.id } } : undefined;
     }
     case 'edition':
     case 'source':
@@ -107,68 +115,99 @@ export function placeOf(ix: Index, rawId: string, open: Target = { kind: 'none' 
   }
 }
 
+/** What the provenance graph starts from when nothing asked for more: a stream's headline value, a unit's run. */
+function defaultTrace(ix: Index, t: Target): string | undefined {
+  if (t.kind === 'stream') return headlineValue(ix, t.id)?.id;
+  if (t.kind === 'unit') {
+    const unit = ix.scenario.units.find((u) => u.id === t.id);
+    return unit?.outlets.map((s) => ix.streams.get(s)?.generated_by).find((r) => r !== undefined);
+  }
+  return undefined;
+}
+
+/** The same thing in another version: a calculated value or a composition maps to the one now current. */
+function counterpart(ix: Index, id: string | undefined): string | undefined {
+  const e = id === undefined ? undefined : ix.entities.get(id);
+  if (e?.kind === 'composition') return currentComposition(ix, e.composition.stream)?.id ?? id;
+  if (e?.kind === 'value' && e.value.origin === 'calculated') {
+    const v = e.value;
+    return valuesOf(ix, v.subject, v.property).find((x) => x.origin === 'calculated' && isCurrentValue(ix, x))?.id ?? id;
+  }
+  return id;
+}
+
+const sameTarget = (a: Target, b: Target) => a.kind === b.kind && (a.kind === 'none' || (b.kind !== 'none' && a.id === b.id));
+
 function go(ix: Index, state: State, place: Place, mark: string | undefined): State {
   const t = place.target;
-  const sameStream = t.kind === 'stream' && state.target.kind === 'stream' && state.target.id === t.id;
   return {
     ...state,
     target: t,
-    trace: place.trace ?? (sameStream ? state.trace : t.kind === 'stream' ? headlineValue(ix, t.id)?.id : undefined),
+    trace: place.trace ?? (sameTarget(state.target, t) ? state.trace : defaultTrace(ix, t)),
     traceNode: undefined,
-    comp: { metric: state.comp.metric, version: place.version ?? (sameStream ? state.comp.version : undefined), species: place.species },
+    comp: place.species === undefined ? state.comp : { ...state.comp, species: place.species },
     mark,
   };
 }
 
-export function reduce(ix: Index, state: State, action: Action): State {
+/** `views` gives the index of any dataset at any version: placing an object can change both. */
+export function reduce(views: Views, state: State, action: Action): State {
+  const ixOf = (dataset: string, version: number) => views(dataset, version).ix;
   switch (action.type) {
     case 'open': {
-      const place = placeOf(ix, action.id, state.target);
+      const place = placeOf(ixOf(state.dataset, state.version), action.id, state.target);
       if (!place) return state;
-      const mark = resolve(ix, action.id);
-      return { ...go(ix, state, place, mark), activeIssue: undefined };
+      const version = place.version ?? state.version;
+      const ix = ixOf(state.dataset, version);
+      return { ...go(ix, { ...state, version }, place, resolve(ix, action.id)), activeIssue: undefined };
     }
     case 'issue': {
-      const place = placeOf(ix, action.focus, state.target);
-      const next = place ? go(ix, state, place, resolve(ix, action.focus)) : state;
-      return { ...next, activeIssue: action.index, issuesOpen: false };
+      const located = { ...state, dataset: action.dataset, activeIssue: action.index };
+      const place = placeOf(ixOf(action.dataset, state.version), action.focus, state.target);
+      if (!place) return { ...located, mark: undefined };
+      const version = place.version ?? state.version;
+      const ix = ixOf(action.dataset, version);
+      return go(ix, { ...located, version }, place, resolve(ix, action.focus));
     }
-    case 'tab':
-      return state.target.kind === 'stream' ? { ...state, target: { ...state.target, tab: action.tab } } : state;
+    case 'version': {
+      if (action.version === state.version) return state;
+      const ix = ixOf(state.dataset, action.version);
+      const trace = state.target.kind === 'unit' ? defaultTrace(ix, state.target) : counterpart(ix, state.trace);
+      return { ...state, version: action.version, trace, traceNode: undefined };
+    }
     case 'trace':
-      return state.target.kind === 'stream'
-        ? { ...state, target: { ...state.target, tab: 'provenance' }, trace: action.id, traceNode: undefined }
-        : state;
+      return { ...state, trace: action.id, traceNode: undefined };
     case 'pick':
       return { ...state, traceNode: action.id };
     case 'comp':
       return { ...state, comp: { ...state.comp, ...action.patch } };
     case 'dataset':
       return { ...state, dataset: action.id, activeIssue: undefined, mark: undefined };
-    case 'issues':
-      return { ...state, issuesOpen: action.open };
-    case 'deselect':
-      return { ...state, target: { kind: 'none' }, mark: undefined, activeIssue: undefined };
-    case 'escape':
-      if (state.issuesOpen) return { ...state, issuesOpen: false };
-      return state.target.kind === 'none' ? state : reduce(ix, state, { type: 'deselect' });
   }
 }
 
-export function initialState(ix: Index, validation: Validation): State {
-  const diesel = ix.scenario.streams.find((s) => s.fraction_type === 'diesel') ?? ix.scenario.streams[0];
-  const datasets = validation.datasets.map((d) => d.id);
+/**
+ * Opens where the calibration story starts: the earliest version whose calculations miss a
+ * measurement, on its worst stream. With no deviation anywhere, the latest version and the diesel.
+ */
+export function initialState(views: Views, validation: Validation, versions: number[]): State {
+  const ids = validation.datasets.map((d) => d.id);
+  const dataset = ids.includes('good') ? 'good' : (ids[0] ?? '');
+  const start = versions.map((v) => ({ version: v, worst: deviations(views(dataset, v).ix)[0] })).find((x) => x.worst !== undefined);
+  const version = start?.version ?? versions.at(-1) ?? 1;
+  const { streams } = views(dataset, version).ix.scenario;
+  const stream = start?.worst?.stream ?? streams.find((s) => s.fraction_type === 'diesel') ?? streams[0];
   const base: State = {
     target: { kind: 'none' },
+    version,
     trace: undefined,
     traceNode: undefined,
-    comp: { version: undefined, metric: 'sulfur', species: undefined },
+    comp: { metric: 'sulfur', species: undefined },
     mark: undefined,
-    dataset: datasets.includes('good') ? 'good' : (datasets[0] ?? ''),
-    issuesOpen: false,
+    dataset,
     activeIssue: undefined,
   };
-  return diesel ? reduce(ix, base, { type: 'open', id: diesel.id }) : base;
+  return stream ? reduce(views, base, { type: 'open', id: stream.id }) : base;
 }
 
 // ---------------------------------------------------------------- context
@@ -181,7 +220,11 @@ export interface IssueIndex {
 }
 
 export interface AppContext {
+  /** the shown dataset at the shown version */
   ix: Index;
+  views: Views;
+  /** composition versions, oldest first */
+  versions: number[];
   validation: Validation;
   queries: Query[];
   state: State;

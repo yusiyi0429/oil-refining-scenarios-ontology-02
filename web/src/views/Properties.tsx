@@ -19,7 +19,7 @@ import {
 } from '../data';
 import { worst } from '../issues';
 import { useApp } from '../state';
-import { ORIGIN_LABEL, OriginMark, SeverityMark } from '../ui';
+import { ORIGIN_LABEL, OriginMark, reveal, SeverityMark } from '../ui';
 import { IssueCallouts } from './IssueCallouts';
 
 const SHOWN: PropertyKind[] = ['sulfur_content', 'yield'];
@@ -86,7 +86,10 @@ function ReadingCard({ reading, marked }: { reading: Reading; marked: boolean })
         {sev ? <SeverityMark severity={sev} /> : null}
       </span>
       <span className="big num">{formatValue(v)}</span>
-      <button type="button" className="link src" onClick={() => dispatch({ type: 'trace', id: v.id })}>
+      <button type="button" className="link src" onClick={() => {
+          dispatch({ type: 'trace', id: v.id });
+          reveal('prov');
+        }}>
         <Source v={v} />
         <span aria-hidden="true"> ›</span>
       </button>
@@ -100,7 +103,10 @@ function HistoryRow({ reading, marked }: { reading: Reading; marked: boolean }) 
   const sev = worst(issues.byObject.get(v.id));
   return (
     <li>
-      <button type="button" className={marked ? 'mark-ring' : undefined} onClick={() => dispatch({ type: 'trace', id: v.id })}>
+      <button type="button" className={marked ? 'mark-ring' : undefined} onClick={() => {
+          dispatch({ type: 'trace', id: v.id });
+          reveal('prov');
+        }}>
         <OriginMark origin={v.origin} />
         <span className="what">
           <Source v={v} />

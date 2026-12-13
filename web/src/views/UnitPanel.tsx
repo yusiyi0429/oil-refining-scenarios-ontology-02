@@ -1,5 +1,5 @@
 import type { Cut, ProcessUnit } from '../contract';
-import { fmt, labelOf } from '../data';
+import { cutRange, fmt, labelOf } from '../data';
 import { useApp } from '../state';
 import { IssueCallouts } from './IssueCallouts';
 
@@ -18,12 +18,6 @@ function overlaps(cuts: Cut[]): Map<Cut, number> {
     out.set(c, Math.max(out.get(c) ?? 0, shared));
   });
   return out;
-}
-
-function range(c: Cut): string {
-  if (c.cut_start === null) return `< ${c.cut_end}\u00a0°C`;
-  if (c.cut_end === null) return `≥ ${c.cut_start}\u00a0°C`;
-  return `${c.cut_start}–${c.cut_end}\u00a0°C`;
 }
 
 function StreamRows({ ids }: { ids: string[] }) {
@@ -109,7 +103,7 @@ export function UnitPanel({ unit }: { unit: ProcessUnit }) {
                 <li key={c.fraction_type}>
                   <span>{stream?.label ?? c.fraction_type}</span>
                   {over !== undefined ? <span className="missing num">重叠&nbsp;{over}&nbsp;°C</span> : null}
-                  <span className="num">{range(c)}</span>
+                  <span className="num">{cutRange(c)}</span>
                 </li>
               );
             })}

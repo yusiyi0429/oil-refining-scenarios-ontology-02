@@ -124,14 +124,10 @@ export function IdRow({ id }: { id: string }) {
   );
 }
 
-export function CloseButton({ onClick, label = '关闭' }: { onClick: () => void; label?: string }) {
-  return (
-    <button type="button" className="icon-btn" onClick={onClick} aria-label={label} title={`${label}（Esc）`}>
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-        <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    </button>
-  );
+/** Brings a panel into view after a click elsewhere asked for it (a source link opening the provenance). */
+export function reveal(id: string): void {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(id)?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
 }
 
 // ---------------------------------------------------------------- theme colours for ECharts / Cytoscape

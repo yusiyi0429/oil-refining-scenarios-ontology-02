@@ -7,6 +7,7 @@ import {
   type CalculationRun,
   type Composition,
   type CrudeSample,
+  type Cut,
   type CutScheme,
   type DataSource,
   type LineageEdge,
@@ -53,21 +54,61 @@ export async function loadData(): Promise<Data> {
   return { scenario, validation, queries };
 }
 
-/** One dataset as the workspace shows it: good data with that dataset's diff applied. */
+/** One dataset at one composition version, as the workspace shows it. */
 export interface DatasetView {
   ix: Index;
   /** diff triples the overlay could not apply; the workspace says so */
   problems: Problem[];
 }
 
-export function datasetViews(data: Data): Map<string, DatasetView> {
-  return new Map(
+export type Views = (dataset: string, version: number) => DatasetView;
+
+/** Every dataset's overlay on good data, seen as of any composition version; each view is built once, on first use. */
+export function datasetViews(data: Data): Views {
+  const overlays = new Map(
     data.validation.datasets.map((d) => {
-      const { scenario, problems } = applyDiff(data.scenario, d.diff);
-      if (problems.length > 0) console.error(`${d.id}: ${problems.length} 处数据变更无法显示`, problems);
-      return [d.id, { ix: buildIndex(scenario), problems }];
+      const overlay = applyDiff(data.scenario, d.diff);
+      if (overlay.problems.length > 0) console.error(`${d.id}: ${overlay.problems.length} 处数据变更无法显示`, overlay.problems);
+      return [d.id, overlay];
     }),
   );
+  const built = new Map<string, DatasetView>();
+  return (dataset, version) => {
+    const key = `${dataset}@${version}`;
+    const cached = built.get(key);
+    if (cached) return cached;
+    const { scenario, problems } = overlays.get(dataset) ?? overlays.get('good') ?? { scenario: data.scenario, problems: [] };
+    const view = { ix: buildIndex(asOf(scenario, version)), problems };
+    built.set(key, view);
+    return view;
+  };
+}
+
+/** The composition versions in a scenario, oldest first. */
+export function versionsOf(sc: Scenario): number[] {
+  return [...new Set(sc.compositions.map((c) => c.version))].sort((a, b) => a - b);
+}
+
+/**
+ * The scenario as computed from composition version `version`: that version's compositions are the
+ * current ones, and each stream carries that version's mass and the run that made it. A stream with
+ * no composition of that version keeps its own. Pure: `sc` is not touched.
+ */
+export function asOf(sc: Scenario, version: number): Scenario {
+  const at = new Map(sc.compositions.filter((c) => c.version === version).map((c) => [c.stream, c]));
+  const streams = sc.streams.map((s): Stream => {
+    const c = at.get(s.id);
+    if (!c) return s;
+    const madeBy = s.generated_by !== undefined && c.generated_by !== undefined ? { generated_by: c.generated_by } : {};
+    return { ...s, basis_mass_kg: c.basis_mass_kg, ...madeBy };
+  });
+  const madeBy = new Map(streams.flatMap((s) => (s.generated_by === undefined ? [] : [[s.id, s.generated_by] as const])));
+  return {
+    ...sc,
+    streams,
+    compositions: sc.compositions.map((c) => (at.has(c.stream) ? { ...c, is_current: c.version === version } : c)),
+    lineage: sc.lineage.map((e) => (e.predicate === 'wasGeneratedBy' && madeBy.has(e.from) ? { ...e, to: madeBy.get(e.from) ?? e.to } : e)),
+  };
 }
 
 // ---------------------------------------------------------------- index
@@ -233,6 +274,43 @@ export function headlineValue(ix: Index, stream: string): PropertyValue | undefi
   return c?.calculated?.value ?? c?.measured?.value ?? ix.valuesBySubject.get(stream)?.[0];
 }
 
+/** A current calculation that misses its measurement by more than the tolerance (R6 / CQ4). */
+export interface Deviation {
+  stream: Stream;
+  comparison: Comparison;
+  /** |deviation| / tolerance */
+  score: number;
+}
+
+/** The shown version's calculations that miss their measurements, worst first. */
+export function deviations(ix: Index): Deviation[] {
+  return ix.scenario.streams
+    .flatMap((stream) =>
+      (['sulfur_content', 'yield'] as const).flatMap((property) => {
+        const c = compare(ix, stream.id, property);
+        const d = c?.calculated?.over ? c.calculated.deviation : undefined;
+        return c && d !== undefined && c.tolerance ? [{ stream, comparison: c, score: Math.abs(d) / c.tolerance }] : [];
+      }),
+    )
+    .sort((a, b) => b.score - a.score);
+}
+
+/** The cut a stream was drawn with: the fraction's cut in the scheme its run used. */
+export function cutOf(ix: Index, stream: Stream): Cut | undefined {
+  const run = stream.generated_by === undefined ? undefined : ix.runs.get(stream.generated_by);
+  return ix.scenario.cut_schemes
+    .filter((s) => run?.used.includes(s.id))
+    .flatMap((s) => s.cuts)
+    .find((c) => c.fraction_type === stream.fraction_type);
+}
+
+/** "180–350 °C", "< 180 °C", "≥ 350 °C"; the number and its unit never part */
+export function cutRange(c: Cut): string {
+  if (c.cut_start === null) return `< ${c.cut_end}\u00a0°C`;
+  if (c.cut_end === null) return `≥ ${c.cut_start}\u00a0°C`;
+  return `${c.cut_start}–${c.cut_end}\u00a0°C`;
+}
+
 export function sampleOf(ix: Index, id: string): CrudeSample | undefined {
   const e = ix.entities.get(id);
   return e?.kind === 'sample' ? e.sample : undefined;
@@ -250,7 +328,7 @@ export function labelOf(ix: Index, id: string): string {
     case 'value':
       return `${labelOf(ix, e.value.subject)} · ${PROPERTY_LABEL[e.value.property]}`;
     case 'run':
-      return `${RUN_LABEL[e.run.kind]} v${runVersion(e.run)}`;
+      return `${RUN_LABEL[e.run.kind]} v${runVersion(e.run) ?? '?'}`;
     case 'unit':
       return UNIT_LABEL[e.unit.unit_type];
     case 'cut_scheme':
@@ -298,8 +376,9 @@ export function editionCode(label: string): string {
 }
 
 /** run ids end in -v<n> (contract §1) */
-export function runVersion(run: CalculationRun): string {
-  return /-v(\d+)$/.exec(run.id)?.[1] ?? '?';
+export function runVersion(run: CalculationRun): number | undefined {
+  const n = /-v(\d+)$/.exec(run.id)?.[1];
+  return n === undefined ? undefined : Number(n);
 }
 
 export const PROPERTY_LABEL: Record<PropertyKind, string> = {

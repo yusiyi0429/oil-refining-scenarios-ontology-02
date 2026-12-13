@@ -1,6 +1,6 @@
 import cytoscape from 'cytoscape';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import type { LineageEdge, Origin, Stream } from '../contract';
+import type { LineageEdge, Origin } from '../contract';
 import {
   clip,
   compare,
@@ -14,7 +14,7 @@ import {
   titleOf,
   type Index,
 } from '../data';
-import { placeOf, useApp } from '../state';
+import { placeOf, useApp, type Target } from '../state';
 import { IdRow, ORIGIN_LABEL, ORIGIN_PATH, useTheme, type Theme } from '../ui';
 
 const PREDICATE_LABEL: Record<string, string> = {
@@ -367,44 +367,58 @@ function NodeFacts({ id }: { id: string }) {
   );
 }
 
-export function ProvenanceTab({ stream }: { stream: Stream }) {
+/** Where the provenance graph can start for the selection: a stream's values and compositions; for a unit, its run. */
+function startsFor(ix: Index, target: Target): string[] {
+  if (target.kind !== 'stream') return [];
+  const values = (['sulfur_content', 'yield'] as const).flatMap((p) => {
+    const c = compare(ix, target.id, p);
+    return c ? [c.calculated, c.measured, ...c.history].flatMap((r) => (r ? [r.value.id] : [])) : [];
+  });
+  return [...values, ...[...(ix.compositionsByStream.get(target.id) ?? [])].reverse().map((c) => c.id)];
+}
+
+export function ProvenancePanel() {
   const { ix, state, dispatch } = useApp();
   const options = useMemo(() => {
-    const values = (['sulfur_content', 'yield'] as const).flatMap((p) => {
-      const c = compare(ix, stream.id, p);
-      return c ? [c.calculated, c.measured, ...c.history].flatMap((r) => (r ? [r.value.id] : [])) : [];
-    });
-    const comps = [...(ix.compositionsByStream.get(stream.id) ?? [])].reverse().map((c) => c.id);
-    const ids = [...values, ...comps];
+    const ids = startsFor(ix, state.target);
     return state.trace && !ids.includes(state.trace) ? [state.trace, ...ids] : ids;
-  }, [ix, stream.id, state.trace]);
+  }, [ix, state.target, state.trace]);
   const root = state.trace ?? options[0];
-  if (!root) return <p className="empty">暂无出处记录</p>;
+  const own = state.target.kind === 'stream' ? state.target.id : undefined;
   const optionLabel = (id: string) => {
     const e = ix.entities.get(id);
     if (e?.kind === 'value') {
       const v = e.value;
-      const subject = v.subject === stream.id ? '' : `${labelOf(ix, v.subject)} `;
+      const subject = v.subject === own ? '' : `${labelOf(ix, v.subject)} `;
       return `${subject}${PROPERTY_LABEL[v.property]} · ${ORIGIN_LABEL[v.origin]} ${formatValue(v)}`;
     }
     return labelOf(ix, id);
   };
   return (
-    <div className="tab-body">
-      <div className="toolbar">
-        <label className="select">
-          <span className="muted">起点</span>
-          <select value={root} onChange={(e) => dispatch({ type: 'trace', id: e.target.value })}>
-            {options.map((id) => (
-              <option key={id} value={id}>
-                {optionLabel(id)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <Graph root={root} picked={state.traceNode} onPick={(id) => dispatch({ type: 'pick', id })} />
-      <NodeFacts id={state.traceNode ?? root} />
-    </div>
+    <>
+      <header className="panel-head">
+        <h2 id="prov-title">数据出处</h2>
+        {root ? (
+          <label className="select">
+            <span className="muted">起点</span>
+            <select value={root} onChange={(e) => dispatch({ type: 'trace', id: e.target.value })}>
+              {options.map((id) => (
+                <option key={id} value={id}>
+                  {optionLabel(id)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+      </header>
+      {root ? (
+        <div className="panel-body">
+          <Graph root={root} picked={state.traceNode} onPick={(id) => dispatch({ type: 'pick', id })} />
+          <NodeFacts id={state.traceNode ?? root} />
+        </div>
+      ) : (
+        <p className="empty">暂无出处记录</p>
+      )}
+    </>
   );
 }

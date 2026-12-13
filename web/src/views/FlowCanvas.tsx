@@ -11,31 +11,34 @@ import {
 import '@xyflow/react/dist/base.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FractionType, ProcessUnit, Stream, UnitType } from '../contract';
-import { fmt, formatValue, headlineValue, UNIT_LABEL } from '../data';
+import { compare, cutOf, cutRange, fmt, formatValue, headlineValue, UNIT_LABEL } from '../data';
 import { worst, type Issue } from '../issues';
 import { useApp } from '../state';
 import { ApproxMark, ORIGIN_LABEL, OriginMark, Popover, SEVERITY_LABEL, SeverityMark } from '../ui';
 
 /** wide: the flow reads left to right; tall: top to bottom, for narrow canvases */
 type Orient = 'wide' | 'tall';
+/** a node is flagged when either compared property misses its measurement */
+const SHOWN = ['sulfur_content', 'yield'] as const;
 
 interface Box {
   x: number;
   y: number;
 }
-// hand-placed: the CDU is a column with a side draw per cut, diesel feeds the HDS, hydrogen joins it from below
+// hand-placed: the CDU is a column with a side draw per cut, diesel feeds the HDS, hydrogen joins it from below,
+// H2S leaves it upwards. Wide fits a 1440 screen's top band at 1:1, so node text never drops under 12px there.
 const LAYOUT: Record<Orient, { stream: Record<FractionType, Box>; unit: Record<UnitType, Box> }> = {
   wide: {
     stream: {
-      crude: { x: 0, y: 230 },
-      naphtha: { x: 356, y: 0 },
-      diesel: { x: 356, y: 230 },
-      atm_residue: { x: 356, y: 460 },
-      hydrogen: { x: 542, y: 450 },
+      crude: { x: 0, y: 150 },
+      naphtha: { x: 336, y: 0 },
+      diesel: { x: 336, y: 150 },
+      atm_residue: { x: 336, y: 300 },
+      hydrogen: { x: 528, y: 300 },
       treated_diesel: { x: 720, y: 150 },
-      h2s: { x: 720, y: 310 },
+      h2s: { x: 720, y: 0 },
     },
-    unit: { CDU: { x: 208, y: 12 }, HDS: { x: 572, y: 162 } },
+    unit: { CDU: { x: 212, y: 0 }, HDS: { x: 572, y: 120 } },
   },
   tall: {
     stream: {
@@ -51,9 +54,9 @@ const LAYOUT: Record<Orient, { stream: Record<FractionType, Box>; unit: Record<U
   },
 };
 // node boxes in flow units; streams are fixed-size so a side draw meets its stream dead centre
-const STREAM: Record<Orient, { w: number; h: number }> = { wide: { w: 160, h: 84 }, tall: { w: 116, h: 76 } };
+const STREAM: Record<Orient, { w: number; h: number }> = { wide: { w: 176, h: 88 }, tall: { w: 116, h: 76 } };
 const UNIT: Record<Orient, Record<UnitType, { w: number; h: number }>> = {
-  wide: { CDU: { w: 100, h: 520 }, HDS: { w: 100, h: 220 } },
+  wide: { CDU: { w: 88, h: 388 }, HDS: { w: 88, h: 148 } },
   tall: { CDU: { w: 368, h: 40 }, HDS: { w: 116, h: 40 } },
 };
 const IN: Record<Orient, Position> = { wide: Position.Left, tall: Position.Top };
@@ -88,6 +91,9 @@ function StreamBox({ data }: NodeProps<StreamNode>) {
   const { ix, state, dispatch, issues } = useApp();
   const { stream, orient } = data;
   const v = headlineValue(ix, stream.id);
+  const over = SHOWN.some((p) => compare(ix, stream.id, p)?.calculated?.over);
+  // the cut range needs the wide box; tall boxes keep name, sulfur and mass
+  const cut = orient === 'wide' ? cutOf(ix, stream) : undefined;
   const on = state.target.kind === 'stream' && state.target.id === stream.id;
   return (
     <>
@@ -96,13 +102,16 @@ function StreamBox({ data }: NodeProps<StreamNode>) {
       <Handle type="source" position={SIDE_OUT[orient]} id="side" />
       <button
         type="button"
-        className={`rf-stream ${orient}`}
+        className={`rf-stream ${orient}${over ? ' over' : ''}`}
         aria-pressed={on}
         onClick={() => dispatch({ type: 'open', id: stream.id })}
       >
         <span className="name">
-          {stream.label}
-          <IssueDot issues={issues.byNode.get(stream.id)} />
+          <span>{stream.label}</span>
+          <span className="marks">
+            {over ? <span className="dev-badge" title="计算值与实测值之差超出容差">超容差</span> : null}
+            <IssueDot issues={issues.byNode.get(stream.id)} />
+          </span>
         </span>
         {v && v.property === 'sulfur_content' ? (
           <span className="line">
@@ -111,7 +120,10 @@ function StreamBox({ data }: NodeProps<StreamNode>) {
             <b className="num">{formatValue(v)}</b>
           </span>
         ) : null}
-        <span className="line muted num">{fmt(stream.basis_mass_kg)} kg</span>
+        <span className="line muted">
+          <span className="num">{fmt(stream.basis_mass_kg)}&nbsp;kg</span>
+          {cut ? <span className="num">· {cutRange(cut)}</span> : null}
+        </span>
       </button>
     </>
   );
@@ -145,9 +157,9 @@ function UnitBox({ data }: NodeProps<UnitNode>) {
 }
 
 const nodeTypes = { stream: StreamBox, unit: UnitBox };
-const FIT = { padding: { x: '4%', y: '6%' }, maxZoom: 1.25 } as const;
+const FIT = { padding: { x: '2%', y: '6%' }, maxZoom: 1.25 } as const;
 // extent of each layout in flow units, node boxes included
-const SPAN: Record<Orient, { w: number; h: number }> = { wide: { w: 880, h: 544 }, tall: { w: 384, h: 464 } };
+const SPAN: Record<Orient, { w: number; h: number }> = { wide: { w: 896, h: 388 }, tall: { w: 384, h: 464 } };
 
 function portsOf(unit: ProcessUnit, fraction: Map<string, FractionType>, orient: Orient): Port[] {
   const at = LAYOUT[orient];
@@ -163,7 +175,7 @@ function portsOf(unit: ProcessUnit, fraction: Map<string, FractionType>, orient:
 
 /** left to right reads best; go top to bottom only when left to right would shrink the nodes and top to bottom does not */
 function orientFor(w: number, h: number): Orient {
-  const zoom = (o: Orient) => Math.min(FIT.maxZoom, (w * 0.92) / SPAN[o].w, (h * 0.88) / SPAN[o].h);
+  const zoom = (o: Orient) => Math.min(FIT.maxZoom, (w * 0.96) / SPAN[o].w, (h * 0.88) / SPAN[o].h);
   return zoom('wide') >= 0.85 || zoom('wide') >= zoom('tall') ? 'wide' : 'tall';
 }
 
@@ -244,12 +256,16 @@ export function FlowCanvas() {
         minZoom={0.3}
         aria-label="工艺流程"
       />
-      <div className="canvas-tools">
-        <Popover label="图例" className="btn secondary" align="start">
-          <Legend />
-        </Popover>
-      </div>
     </div>
+  );
+}
+
+/** The marks the nodes and panels use; it sits in the flow's header so it never covers a node. */
+export function FlowLegend() {
+  return (
+    <Popover label="图例" className="btn secondary" align="start">
+      <Legend />
+    </Popover>
   );
 }
 
