@@ -11,6 +11,7 @@ import {
   lineageFrom,
   PROPERTY_LABEL,
   shortDate,
+  shortName,
   titleOf,
   type Index,
 } from '../data';
@@ -34,7 +35,10 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
   switch (e?.kind) {
     case 'value': {
       const v = e.value;
-      return { label: `${labelOf(ix, v.subject)} ${PROPERTY_LABEL[v.property]}\n${ORIGIN_LABEL[v.origin]} ${formatValue(v)}`, activity: false, origin: v.origin };
+      // cytoscape wraps at any space, the no-break kind included: a value that cannot share a line gets its own
+      const reading = `${ORIGIN_LABEL[v.origin]} ${formatValue(v)}`;
+      const second = textPx(reading) <= textWidth(true) ? reading : `${ORIGIN_LABEL[v.origin]}\n${formatValue(v)}`;
+      return { label: `${labelOf(ix, v.subject)} ${PROPERTY_LABEL[v.property]}\n${second}`, activity: false, origin: v.origin };
     }
     case 'run':
       return { label: `${labelOf(ix, id)}\n${e.run.started_at.slice(5, 16).replace('T', ' ')}`, activity: true };
@@ -48,6 +52,8 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
       return { label: `${labelOf(ix, id)}\n${e.sample.lab}`, activity: false };
     case 'source':
       return { label: `${labelOf(ix, id)}\n数据源`, activity: false };
+    case 'rule':
+      return { label: `${shortName(labelOf(ix, e.rule.reactant))} 加氢\n转化 ${Math.round(e.rule.conversion * 100)}%`, activity: false };
     case undefined:
       return { label: id, activity: false };
     default:
@@ -55,8 +61,8 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
   }
 }
 
-const NODE_W = 136;
-const GAP_X = 16;
+const NODE_W = 132;
+const GAP_X = 12;
 const ROW_H = 84;
 const FONT = 13.5;
 /** the graph never zooms its labels below this; a chain too wide for the panel scrolls sideways instead */
@@ -71,13 +77,13 @@ const textWidth = (marked: boolean) => NODE_W - 16 - (marked ? 14 : 0);
  */
 const breakable = (label: string) => label.replace(/([\u2e80-\u9fff\uff00-\uffef])(?=[^\n])/g, '$1\u200b');
 
+/** Rendered width of one line of label text, estimated: CJK at full width, the rest at 0.6 em. */
+const textPx = (line: string) => [...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e80 ? FONT : FONT * 0.6), 0);
+
 /** Node height for a label: each line is one row of text, and a line too wide for the node wraps. */
 function nodeHeight(label: string, marked: boolean): number {
   const room = textWidth(marked);
-  const lines = label.split('\n').reduce((n, line) => {
-    const width = [...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e80 ? FONT : FONT * 0.6), 0);
-    return n + Math.max(1, Math.ceil(width / room));
-  }, 0);
+  const lines = label.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(textPx(line) / room)), 0);
   return 14 + lines * Math.round(FONT * 1.35);
 }
 

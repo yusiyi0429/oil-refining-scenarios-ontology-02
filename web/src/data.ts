@@ -319,6 +319,9 @@ export function sampleOf(ix: Index, id: string): CrudeSample | undefined {
   return e?.kind === 'sample' ? e.sample : undefined;
 }
 
+/** "二苯并噻吩（DBT）" → "DBT": a molecule with a known abbreviation goes by it where room is short. */
+export const shortName = (label: string): string => /（([^）]+)）$/.exec(label)?.[1] ?? label;
+
 export function labelOf(ix: Index, id: string): string {
   const e = ix.entities.get(id);
   switch (e?.kind) {
@@ -337,7 +340,7 @@ export function labelOf(ix: Index, id: string): string {
     case 'cut_scheme':
       return `切割方案 v${e.scheme.version}`;
     case 'rule':
-      return `${labelOf(ix, e.rule.reactant)}加氢规则`;
+      return `${shortName(labelOf(ix, e.rule.reactant))} 加氢规则`;
     case 'edition':
       return editionCode(e.edition.label);
     case 'sample':
