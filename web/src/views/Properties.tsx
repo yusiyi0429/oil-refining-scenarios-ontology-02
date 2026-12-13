@@ -127,6 +127,8 @@ function PropertyBlock({ block, accentId }: { block: Comparison; accentId: strin
   const calc = block.calculated;
   const ids = [calc, block.measured, ...block.history].flatMap((r) => (r ? [r.value.id] : []));
   const accent = calc !== undefined && calc.value.id === accentId;
+  // the tolerance only reads against a deviation: a calculation with a measurement to compare
+  const compared = [calc, ...block.history].some((r) => r?.deviation !== undefined);
   return (
     <section className={`prop${accent ? ' accent' : ''}`}>
       <header>
@@ -136,7 +138,7 @@ function PropertyBlock({ block, accentId }: { block: Comparison; accentId: strin
             超容差
           </span>
         ) : null}
-        {block.tolerance !== undefined ? (
+        {compared && block.tolerance !== undefined ? (
           <span className="muted num" title="计算值与实测值之差的容许范围">
             容差 ±{block.tolerance}&nbsp;{unit}
           </span>
@@ -178,7 +180,6 @@ export function Properties({ stream }: { stream: Stream }) {
   return (
     <div className="tab-body">
       <IssueCallouts ids={[stream.id]} />
-      {blocks.length === 0 ? <p className="empty">暂无性质记录</p> : null}
       {blocks.map((b) => (
         <PropertyBlock key={`${stream.id}-${b.property}`} block={b} accentId={accentId} />
       ))}

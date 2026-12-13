@@ -20,9 +20,10 @@ export function Inspector() {
           {stream?.label ?? (unit ? UNIT_LABEL[unit.unit_type] : '')}
         </h2>
         <p className="muted">
-          {stream ? <span className="num">{fmt(stream.basis_mass_kg, 4)}&nbsp;kg / 100&nbsp;kg 原油</span> : null}
+          {/* the crude is the 100 kg basis; a composition is named only when it is not the version in view */}
+          {stream && stream.fraction_type !== 'crude' ? <span className="num">{fmt(stream.basis_mass_kg, 4)}&nbsp;kg / 100&nbsp;kg 原油</span> : null}
           {cut ? <span className="num">{cutRange(cut)}</span> : null}
-          {comp ? <span className="num">组成 v{comp.version}</span> : null}
+          {comp && comp.version !== state.version ? <span className="num">组成 v{comp.version}</span> : null}
           <IdRow id={t.id} />
         </p>
       </header>
