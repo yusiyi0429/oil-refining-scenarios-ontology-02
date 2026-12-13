@@ -1,6 +1,8 @@
+@prefix CHEBI: <http://purl.obolibrary.org/obo/CHEBI_> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix linkml: <https://w3id.org/linkml/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -98,10 +100,17 @@
       owl:intersectionOf [ rdf:first [ a owl:Restriction ; owl:onProperty rfd:origin ; owl:someValuesFrom [ a rdfs:Datatype ; owl:oneOf [ rdf:first "measured" ; rdf:rest rdf:nil ] ] ] ; rdf:rest [ rdf:first sosa:Observation ; rdf:rest rdf:nil ] ] ;
       rdfs:subClassOf [ a owl:Restriction ; owl:onProperty rfd:procedure ; owl:someValuesFrom owl:Thing ] .
 
+  oboInOwl:hasDbXref
+      a owl:ObjectProperty ;
+      rdfs:label "chebi_xref" ;
+      skos:definition "ChEBI 里 InChIKey 相同的条目（obo:CHEBI_<编号>），只作交叉引用。谓词用 oboInOwl:hasDbXref 而不用 skos:exactMatch：显式分子是个体、ChEBI 条目是类，SKOS 映射属性会把两边都推成 skos:Concept" ;
+      skos:inScheme <https://example.org/refinery-demo> .
+
   prov:SoftwareAgent
       a owl:Class ;
       rdfs:label "Agent" ;
       rdfs:subClassOf rfd:Thing ;
+      skos:definition "执行计算运行的软件代理" ;
       skos:exactMatch rfd:Agent ;
       skos:inScheme <https://example.org/refinery-demo> .
 
@@ -109,52 +118,61 @@
       a owl:ObjectProperty ;
       rdfs:label "generated" ;
       rdfs:range rfd:Thing ;
+      skos:definition "运行生成的组成和性质值" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   prov:startedAtTime
       a owl:DatatypeProperty ;
       rdfs:label "started_at" ;
       rdfs:range xsd:dateTime ;
+      skos:definition "运行开始时间，取自配置，保证可复现" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   prov:used
       a owl:ObjectProperty ;
       rdfs:label "used" ;
       rdfs:range rfd:Thing ;
+      skos:definition "运行用到的输入：组成、规则、实测值等" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   prov:wasAssociatedWith
       a owl:ObjectProperty ;
       rdfs:label "agent" ;
       rdfs:range prov:SoftwareAgent ;
+      skos:definition "执行运行的软件代理" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   prov:wasGeneratedBy
       a owl:ObjectProperty ;
       rdfs:label "generated_by" ;
       rdfs:range rfd:CalculationRun ;
+      skos:definition "生成它的计算运行" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   prov:wasInformedBy
       a owl:ObjectProperty ;
       rdfs:label "run" ;
       rdfs:range rfd:CalculationRun ;
+      skos:definition "计算值所在的计算运行" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   prov:wasRevisionOf
       a owl:ObjectProperty ;
       rdfs:label "was_revision_of" ;
       rdfs:range rfd:Composition ;
+      skos:definition "这版组成修订的上一版" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   qudt:unit
       a owl:ObjectProperty ;
       rdfs:label "unit" ;
+      skos:definition "QUDT 单位（unit:PERCENT 或 unit:DEG_C）" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rdfs:label
       a owl:DatatypeProperty ;
       rdfs:label "label" ;
+      skos:definition "显示名称" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:CalculationRun
@@ -175,24 +193,28 @@
       a owl:Class ;
       rdfs:label "CompositionEntry" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom [ a rdfs:Datatype ; owl:intersectionOf [ rdf:first xsd:double ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:minInclusive 0 ] ; rdf:rest rdf:nil ] ] ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:maxInclusive 1 ] ; rdf:rest rdf:nil ] ] ; rdf:rest rdf:nil ] ] ] ] ; owl:onProperty rfd:mass_fraction ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:mass_fraction ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:species ] , rfd:Thing ;
+      skos:definition "组成里的一条：一个组分和它的质量分数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:CrudeSample
       a owl:Class ;
       rdfs:label "CrudeSample" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:analyst ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:lab ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:received_on ] , rfd:Thing ;
+      skos:definition "原油样品（合成），记收样日期、实验室和分析员；实验室和分析员只用角色名" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:Cut
       a owl:Class ;
       rdfs:label "Cut" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom xsd:string ; owl:onProperty rfd:fraction_type ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:cut_end ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:cut_start ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:fraction_type ] , rfd:Thing ;
+      skos:definition "切割方案里的一段：馏分类型和起止沸点（°C，左闭右开）" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:CutScheme
       a owl:Class ;
       rdfs:label "CutScheme" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:illustrative ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:version ] , rfd:Thing ;
+      skos:definition "切割方案：按正常沸点把组分分到各馏分；切割点是示意值" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:DataSource
@@ -205,7 +227,7 @@
   rfd:DefinedMolecule
       a owl:Class ;
       rdfs:label "DefinedMolecule" ;
-      rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom xsd:string ; owl:onProperty rfd:chebi_xref ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:cas ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:chebi_xref ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:inchikey ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:smiles ] , rfd:Species ;
+      rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom xsd:string ; owl:onProperty oboInOwl:hasDbXref ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty oboInOwl:hasDbXref ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:cas ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:inchikey ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:smiles ] , rfd:Species ;
       skos:definition "显式分子" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
@@ -214,6 +236,7 @@
       linkml:permissible_values <https://example.org/refinery-demo/EditionStatusEnum#current> , <https://example.org/refinery-demo/EditionStatusEnum#superseded> , <https://example.org/refinery-demo/EditionStatusEnum#withdrawn> ;
       owl:unionOf [ rdf:first <https://example.org/refinery-demo/EditionStatusEnum#current> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/EditionStatusEnum#superseded> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/EditionStatusEnum#withdrawn> ; rdf:rest rdf:nil ] ] ] ;
       rdfs:label "EditionStatusEnum" ;
+      skos:definition "方法版本状态：current 现行，superseded 被新版全部代替，withdrawn 废止且没有新版" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:MethodEdition
@@ -235,24 +258,28 @@
       linkml:permissible_values <https://example.org/refinery-demo/OriginEnum#calculated> , <https://example.org/refinery-demo/OriginEnum#estimated> , <https://example.org/refinery-demo/OriginEnum#measured> , <https://example.org/refinery-demo/OriginEnum#reference> ;
       owl:unionOf [ rdf:first <https://example.org/refinery-demo/OriginEnum#measured> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/OriginEnum#calculated> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/OriginEnum#reference> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/OriginEnum#estimated> ; rdf:rest rdf:nil ] ] ] ] ;
       rdfs:label "OriginEnum" ;
+      skos:definition "性质值的来源：measured 实测，calculated 计算，reference 查表，estimated 估算" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:Procedure
       a owl:Class ;
       rdfs:label "Procedure" ;
       rdfs:subClassOf [ owl:unionOf [ rdf:first rfd:DataSource ; rdf:rest [ rdf:first rfd:MethodEdition ; rdf:rest rdf:nil ] ] ] , rfd:Thing ;
+      skos:definition "性质值依据的流程：测试方法版本或数据源" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:ProcessUnit
       a owl:Class ;
       rdfs:label "ProcessUnit" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:unit_type ] , rfd:Thing ;
+      skos:definition "装置：进出它的物流" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:ReactionProduct
       a owl:Class ;
       rdfs:label "ReactionProduct" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:nu ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:species ] , rfd:Thing ;
+      skos:definition "反应式右边的一项：产物组分和化学计量数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:ReactionRule
@@ -267,6 +294,7 @@
       linkml:permissible_values <https://example.org/refinery-demo/RunKindEnum#blend> , <https://example.org/refinery-demo/RunKindEnum#correction> , <https://example.org/refinery-demo/RunKindEnum#cut> , <https://example.org/refinery-demo/RunKindEnum#hds> ;
       owl:unionOf [ rdf:first <https://example.org/refinery-demo/RunKindEnum#cut> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/RunKindEnum#hds> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/RunKindEnum#blend> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/RunKindEnum#correction> ; rdf:rest rdf:nil ] ] ] ] ;
       rdfs:label "RunKindEnum" ;
+      skos:definition "计算运行类型：cut 切割，hds 加氢脱硫，blend 调和，correction 校正" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:Species
@@ -280,12 +308,14 @@
       a owl:Class ;
       rdfs:label "Stream" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom xsd:string ; owl:onProperty rfd:fraction_type ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty prov:wasGeneratedBy ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:basis_mass_kg ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:fraction_type ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:from_sample ] , rfd:Thing ;
+      skos:definition "物流：一股物料，质量按每加工 100 kg 原油计；质量和生成它的运行取当前组成版本" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:Thing
       a owl:Class ;
       rdfs:label "Thing" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom xsd:string ; owl:onProperty rfd:id ] , [ a owl:Restriction ; owl:cardinality 1 ; owl:onProperty rfd:id ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rdfs:label ] , [ owl:unionOf [ rdf:first prov:SoftwareAgent ; rdf:rest [ rdf:first rfd:CalculationRun ; rdf:rest [ rdf:first rfd:Composition ; rdf:rest [ rdf:first rfd:CompositionEntry ; rdf:rest [ rdf:first rfd:CrudeSample ; rdf:rest [ rdf:first rfd:Cut ; rdf:rest [ rdf:first rfd:CutScheme ; rdf:rest [ rdf:first sosa:ObservableProperty ; rdf:rest [ rdf:first rfd:Procedure ; rdf:rest [ rdf:first rfd:ProcessUnit ; rdf:rest [ rdf:first sosa:Observation ; rdf:rest [ rdf:first rfd:ReactionProduct ; rdf:rest [ rdf:first rfd:ReactionRule ; rdf:rest [ rdf:first rfd:Species ; rdf:rest [ rdf:first rfd:Stream ; rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ;
+      skos:definition "所有对象的抽象基类：id 和 label" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:UnitTypeEnum
@@ -293,11 +323,13 @@
       linkml:permissible_values <https://example.org/refinery-demo/UnitTypeEnum#BLENDER> , <https://example.org/refinery-demo/UnitTypeEnum#CDU> , <https://example.org/refinery-demo/UnitTypeEnum#HDS> ;
       owl:unionOf [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#CDU> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#HDS> ; rdf:rest [ rdf:first <https://example.org/refinery-demo/UnitTypeEnum#BLENDER> ; rdf:rest rdf:nil ] ] ] ;
       rdfs:label "UnitTypeEnum" ;
+      skos:definition "装置类型：CDU 常压蒸馏，HDS 加氢脱硫，BLENDER 调和" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:analyst
       a owl:DatatypeProperty ;
       rdfs:label "analyst" ;
+      skos:definition "分析员（角色名）" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:applies_to
@@ -310,86 +342,95 @@
       a owl:DatatypeProperty ;
       rdfs:label "approximate" ;
       rdfs:range xsd:boolean ;
+      skos:definition "物性是否近似：集总的物性取自代表分子，为真" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:basis_mass_kg
       a owl:DatatypeProperty ;
       rdfs:label "basis_mass_kg" ;
       rdfs:range xsd:double ;
+      skos:definition "质量，kg，以每加工 100 kg 原油为基准" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:boiling_point
       a owl:ObjectProperty ;
       rdfs:label "boiling_point" ;
       rdfs:range sosa:Observation ;
+      skos:definition "正常沸点的性质值" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:carbon_number
       a owl:DatatypeProperty ;
       rdfs:label "carbon_number" ;
       rdfs:range xsd:integer ;
+      skos:definition "碳数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:cas
       a owl:DatatypeProperty ;
       rdfs:label "cas" ;
-      skos:inScheme <https://example.org/refinery-demo> .
-
-  rfd:chebi_xref
-      a owl:ObjectProperty ;
-      rdfs:label "chebi_xref" ;
+      skos:definition "显式分子的 CAS 号，chemicals 库按 InChIKey 查到" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:code_version
       a owl:DatatypeProperty ;
       rdfs:label "code_version" ;
+      skos:definition "运行时管线代码的 git 短哈希" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:comparison_tolerance
       a owl:DatatypeProperty ;
       rdfs:label "comparison_tolerance" ;
       rdfs:range xsd:double ;
+      skos:definition "计算值和实测值的允许偏差，绝对值，单位同性质本身（R6、CQ4）" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:conversion
       a owl:DatatypeProperty ;
       rdfs:label "conversion" ;
       rdfs:range [ a rdfs:Datatype ; owl:intersectionOf [ rdf:first xsd:double ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:minInclusive 0 ] ; rdf:rest rdf:nil ] ] ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:maxInclusive 1 ] ; rdf:rest rdf:nil ] ] ; rdf:rest rdf:nil ] ] ] ] ;
+      skos:definition "转化率（0–1），合成参数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:cut
       a owl:ObjectProperty ;
       rdfs:label "cut" ;
       rdfs:range rfd:Cut ;
+      skos:definition "切割方案的各段" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:cut_end
       a owl:DatatypeProperty ;
       rdfs:label "cut_end" ;
       rdfs:range xsd:double ;
+      skos:definition "本段终止沸点，°C，不含；末段为空" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:cut_start
       a owl:DatatypeProperty ;
       rdfs:label "cut_start" ;
       rdfs:range xsd:double ;
+      skos:definition "本段起始沸点，°C，含；首段为空" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:date
       a owl:DatatypeProperty ;
       rdfs:label "date" ;
       rdfs:range xsd:date ;
+      skos:definition "测定日期" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:entry
       a owl:ObjectProperty ;
       rdfs:label "entry" ;
       rdfs:range rfd:CompositionEntry ;
+      skos:definition "组成里的各条" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:formula
       a owl:DatatypeProperty ;
       rdfs:label "formula" ;
+      skos:definition "分子式，RDKit 从 SMILES 算出" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:fraction_type
@@ -402,105 +443,123 @@
       a owl:ObjectProperty ;
       rdfs:label "from_sample" ;
       rdfs:range rfd:CrudeSample ;
+      skos:definition "原油物流来自的样品" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:h2_nu
       a owl:DatatypeProperty ;
       rdfs:label "h2_nu" ;
       rdfs:range xsd:integer ;
+      skos:definition "每个反应物分子消耗的氢气分子数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:id
       a owl:ObjectProperty ;
       rdfs:label "id" ;
+      skos:definition "对象标识；IRI 是 rfd 命名空间加 id" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:illustrative
       a owl:DatatypeProperty ;
       rdfs:label "illustrative" ;
       rdfs:range xsd:boolean ;
+      skos:definition "参数是否为示意值" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:inchikey
       a owl:DatatypeProperty ;
       rdfs:label "inchikey" ;
+      skos:definition "显式分子的 InChIKey，RDKit 从 SMILES 算出" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:inlet
       a owl:ObjectProperty ;
       rdfs:label "inlet" ;
       rdfs:range rfd:Stream ;
+      skos:definition "进装置的物流" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:is_current
       a owl:DatatypeProperty ;
       rdfs:label "is_current" ;
       rdfs:range xsd:boolean ;
+      skos:definition "是否当前版本：没有更新的版本修订它" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:kind
       a owl:ObjectProperty ;
       rdfs:label "kind" ;
       rdfs:range rfd:RunKindEnum ;
+      skos:definition "运行类型" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:lab
       a owl:DatatypeProperty ;
       rdfs:label "lab" ;
+      skos:definition "实验室（角色名）" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:mass_fraction
       a owl:DatatypeProperty ;
       rdfs:label "mass_fraction" ;
       rdfs:range [ a rdfs:Datatype ; owl:intersectionOf [ rdf:first xsd:double ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:minInclusive 0 ] ; rdf:rest rdf:nil ] ] ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:maxInclusive 1 ] ; rdf:rest rdf:nil ] ] ; rdf:rest rdf:nil ] ] ] ] ;
+      skos:definition "质量分数（0–1）" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:molar_mass
       a owl:DatatypeProperty ;
       rdfs:label "molar_mass" ;
       rdfs:range xsd:double ;
+      skos:definition "摩尔质量，RDKit 从 SMILES 算出" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:nu
       a owl:DatatypeProperty ;
       rdfs:label "nu" ;
       rdfs:range xsd:integer ;
+      skos:definition "化学计量数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:of_stream
       a owl:ObjectProperty ;
       rdfs:label "of_stream" ;
       rdfs:range rfd:Stream ;
+      skos:definition "这版组成所属的物流" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:origin
       a owl:ObjectProperty ;
       rdfs:label "origin" ;
       rdfs:range rfd:OriginEnum ;
+      skos:definition "值从哪来：实测、计算、查表或估算" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:outlet
       a owl:ObjectProperty ;
       rdfs:label "outlet" ;
       rdfs:range rfd:Stream ;
+      skos:definition "出装置的物流" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:product
       a owl:ObjectProperty ;
       rdfs:label "product" ;
       rdfs:range rfd:ReactionProduct ;
+      skos:definition "反应产物：组分和化学计量数" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:reactant
       a owl:ObjectProperty ;
       rdfs:label "reactant" ;
       rdfs:range rfd:Species ;
+      skos:definition "反应物组分" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:received_on
       a owl:DatatypeProperty ;
       rdfs:label "received_on" ;
       rdfs:range xsd:date ;
+      skos:definition "收样日期" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:representation
@@ -512,6 +571,7 @@
   rfd:representative_smiles
       a owl:DatatypeProperty ;
       rdfs:label "representative_smiles" ;
+      skos:definition "集总代表分子的 SMILES" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:series
@@ -523,53 +583,62 @@
   rfd:smiles
       a owl:DatatypeProperty ;
       rdfs:label "smiles" ;
+      skos:definition "显式分子的 SMILES" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:source
       a owl:DatatypeProperty ;
       rdfs:label "source" ;
+      skos:definition "核对这条方法版本的一手来源和核对日期" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:species
       a owl:ObjectProperty ;
       rdfs:label "species" ;
       rdfs:range rfd:Species ;
+      skos:definition "组分" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:status
       a owl:ObjectProperty ;
       rdfs:label "status" ;
       rdfs:range rfd:EditionStatusEnum ;
+      skos:definition "方法版本的状态" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:sulfur_mass_fraction
       a owl:DatatypeProperty ;
       rdfs:label "sulfur_mass_fraction" ;
       rdfs:range [ a rdfs:Datatype ; owl:intersectionOf [ rdf:first xsd:double ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:minInclusive 0 ] ; rdf:rest rdf:nil ] ] ; rdf:rest [ rdf:first [ a rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions [ rdf:first [ xsd:maxInclusive 1 ] ; rdf:rest rdf:nil ] ] ; rdf:rest rdf:nil ] ] ] ] ;
+      skos:definition "硫质量分数（0–1），由分子式算出" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:supersedes
       a owl:ObjectProperty ;
       rdfs:label "supersedes" ;
       rdfs:range rfd:MethodEdition ;
+      skos:definition "这一版全部代替的旧版本" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:unit_type
       a owl:ObjectProperty ;
       rdfs:label "unit_type" ;
       rdfs:range rfd:UnitTypeEnum ;
+      skos:definition "装置类型" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   rfd:version
       a owl:DatatypeProperty ;
       rdfs:label "version" ;
       rdfs:range xsd:integer ;
+      skos:definition "版本号，从 1 起" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   sosa:ObservableProperty
       a owl:Class ;
       rdfs:label "ObservableProperty" ;
       rdfs:subClassOf [ a owl:Restriction ; owl:allValuesFrom xsd:string ; owl:onProperty qudt:unit ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty qudt:unit ] , [ a owl:Restriction ; owl:maxCardinality 1 ; owl:onProperty rfd:comparison_tolerance ] , rfd:Thing ;
+      skos:definition "可观测性质（硫含量、收率、正常沸点、脱除硫）；R6 的对照阈值挂在这里" ;
       skos:exactMatch rfd:ObservableProperty ;
       skos:inScheme <https://example.org/refinery-demo> .
 
@@ -585,24 +654,28 @@
       a owl:ObjectProperty ;
       rdfs:label "subject" ;
       rdfs:range rfd:Thing ;
+      skos:definition "性质值描述的对象：物流或组分" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   sosa:hasSimpleResult
       a owl:DatatypeProperty ;
       rdfs:label "value" ;
       rdfs:range xsd:double ;
+      skos:definition "数值，单位见 unit" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   sosa:observedProperty
       a owl:ObjectProperty ;
       rdfs:label "property" ;
       rdfs:range sosa:ObservableProperty ;
+      skos:definition "性质值对应的可观测性质" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
   sosa:usedProcedure
       a owl:ObjectProperty ;
       rdfs:label "procedure" ;
       rdfs:range rfd:Procedure ;
+      skos:definition "实测值用的方法版本；查表或估算值的数据源" ;
       skos:inScheme <https://example.org/refinery-demo> .
 
 }
@@ -610,9 +683,10 @@
 <https://example.org/refinery-demo/graph/shapes> {
   prov:SoftwareAgent
       a sh:NodeShape ;
+      rdfs:comment "执行计算运行的软件代理" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
+      sh:property [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
       sh:targetClass prov:SoftwareAgent .
 
   rfd:CalculationRun
@@ -620,7 +694,7 @@
       rdfs:comment "一次计算运行（prov:Activity）" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class prov:SoftwareAgent ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path prov:wasAssociatedWith ] , [ sh:class rfd:Thing ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path prov:used ] , [ sh:class rfd:Thing ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path prov:generated ] , [ sh:datatype xsd:dateTime ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path prov:startedAtTime ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:code_version ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 7 ; sh:path rdfs:label ] , [ sh:in [ rdf:first "cut" ; rdf:rest [ rdf:first "hds" ; rdf:rest [ rdf:first "blend" ; rdf:rest [ rdf:first "correction" ; rdf:rest rdf:nil ] ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:kind ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:id ] ;
+      sh:property [ sh:class prov:SoftwareAgent ; sh:description "执行运行的软件代理" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path prov:wasAssociatedWith ] , [ sh:class rfd:Thing ; sh:description "运行生成的组成和性质值" ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path prov:generated ] , [ sh:class rfd:Thing ; sh:description "运行用到的输入：组成、规则、实测值等" ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path prov:used ] , [ sh:datatype xsd:dateTime ; sh:description "运行开始时间，取自配置，保证可复现" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path prov:startedAtTime ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 7 ; sh:path rdfs:label ] , [ sh:datatype xsd:string ; sh:description "运行时管线代码的 git 短哈希" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:code_version ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:id ] , [ sh:description "运行类型" ; sh:in [ rdf:first "cut" ; rdf:rest [ rdf:first "hds" ; rdf:rest [ rdf:first "blend" ; rdf:rest [ rdf:first "correction" ; rdf:rest rdf:nil ] ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:kind ] ;
       sh:targetClass rfd:CalculationRun .
 
   rfd:Composition
@@ -628,35 +702,39 @@
       rdfs:comment "某物流某一版的组成；按版本存，不覆盖" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:CalculationRun ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 5 ; sh:path prov:wasGeneratedBy ] , [ sh:class rfd:Composition ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path prov:wasRevisionOf ] , [ sh:class rfd:CompositionEntry ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:entry ] , [ sh:class rfd:Stream ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:of_stream ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:is_current ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rfd:basis_mass_kg ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:CalculationRun ; sh:description "生成它的计算运行" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 5 ; sh:path prov:wasGeneratedBy ] , [ sh:class rfd:Composition ; sh:description "这版组成修订的上一版" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path prov:wasRevisionOf ] , [ sh:class rfd:CompositionEntry ; sh:description "组成里的各条" ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:entry ] , [ sh:class rfd:Stream ; sh:description "这版组成所属的物流" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:of_stream ] , [ sh:datatype xsd:boolean ; sh:description "是否当前版本：没有更新的版本修订它" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:is_current ] , [ sh:datatype xsd:double ; sh:description "质量，kg，以每加工 100 kg 原油为基准" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rfd:basis_mass_kg ] , [ sh:datatype xsd:integer ; sh:description "版本号，从 1 起" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:id ] ;
       sh:targetClass rfd:Composition .
 
   rfd:CompositionEntry
       a sh:NodeShape ;
+      rdfs:comment "组成里的一条：一个组分和它的质量分数" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:Species ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:species ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:mass_fraction ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:Species ; sh:description "组分" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:species ] , [ sh:datatype xsd:double ; sh:description "质量分数（0–1）" ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:mass_fraction ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:id ] ;
       sh:targetClass rfd:CompositionEntry .
 
   rfd:CrudeSample
       a sh:NodeShape ;
+      rdfs:comment "原油样品（合成），记收样日期、实验室和分析员；实验室和分析员只用角色名" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:datatype xsd:date ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:received_on ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:lab ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:analyst ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
+      sh:property [ sh:datatype xsd:date ; sh:description "收样日期" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:received_on ] , [ sh:datatype xsd:string ; sh:description "分析员（角色名）" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:analyst ] , [ sh:datatype xsd:string ; sh:description "实验室（角色名）" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:lab ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
       sh:targetClass rfd:CrudeSample .
 
   rfd:Cut
       a sh:NodeShape ;
+      rdfs:comment "切割方案里的一段：馏分类型和起止沸点（°C，左闭右开）" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:cut_start ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:cut_end ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:fraction_type ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
+      sh:property [ sh:datatype xsd:double ; sh:description "本段终止沸点，°C，不含；末段为空" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:cut_end ] , [ sh:datatype xsd:double ; sh:description "本段起始沸点，°C，含；首段为空" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:cut_start ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] , [ sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:fraction_type ] ;
       sh:targetClass rfd:Cut .
 
   rfd:CutScheme
       a sh:NodeShape ;
+      rdfs:comment "切割方案：按正常沸点把组分分到各馏分；切割点是示意值" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:Cut ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:cut ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:illustrative ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:Cut ; sh:description "切割方案的各段" ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:cut ] , [ sh:datatype xsd:boolean ; sh:description "参数是否为示意值" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:illustrative ] , [ sh:datatype xsd:integer ; sh:description "版本号，从 1 起" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
       sh:targetClass rfd:CutScheme .
 
   rfd:DataSource
@@ -664,7 +742,7 @@
       rdfs:comment "查表或估算物性的数据源（chemicals 库的方法名、JOBACK、系列内插值）" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
+      sh:property [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
       sh:targetClass rfd:DataSource .
 
   rfd:DefinedMolecule
@@ -672,7 +750,7 @@
       rdfs:comment "显式分子" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class sosa:Observation ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 11 ; sh:path rfd:boiling_point ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 9 ; sh:path rfd:approximate ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 6 ; sh:path rfd:sulfur_mass_fraction ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:molar_mass ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rfd:carbon_number ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:smiles ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:inchikey ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 13 ; sh:path rdfs:label ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:cas ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rfd:formula ] , [ sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 10 ; sh:path rfd:representation ] , [ sh:description "同系物，SKOS 概念 rfd:series-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:series ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 12 ; sh:path rfd:id ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:chebi_xref ] ;
+      sh:property [ sh:class sosa:Observation ; sh:description "正常沸点的性质值" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 11 ; sh:path rfd:boiling_point ] , [ sh:datatype xsd:boolean ; sh:description "物性是否近似：集总的物性取自代表分子，为真" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 9 ; sh:path rfd:approximate ] , [ sh:datatype xsd:double ; sh:description "摩尔质量，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:molar_mass ] , [ sh:datatype xsd:double ; sh:description "硫质量分数（0–1），由分子式算出" ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 6 ; sh:path rfd:sulfur_mass_fraction ] , [ sh:datatype xsd:integer ; sh:description "碳数" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rfd:carbon_number ] , [ sh:datatype xsd:string ; sh:description "分子式，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rfd:formula ] , [ sh:datatype xsd:string ; sh:description "显式分子的 CAS 号，chemicals 库按 InChIKey 查到" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:cas ] , [ sh:datatype xsd:string ; sh:description "显式分子的 InChIKey，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:inchikey ] , [ sh:datatype xsd:string ; sh:description "显式分子的 SMILES" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:smiles ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 13 ; sh:path rdfs:label ] , [ sh:description "ChEBI 里 InChIKey 相同的条目（obo:CHEBI_<编号>），只作交叉引用。谓词用 oboInOwl:hasDbXref 而不用 skos:exactMatch：显式分子是个体、ChEBI 条目是类，SKOS 映射属性会把两边都推成 skos:Concept" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path oboInOwl:hasDbXref ] , [ sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 10 ; sh:path rfd:representation ] , [ sh:description "同系物，SKOS 概念 rfd:series-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:series ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 12 ; sh:path rfd:id ] ;
       sh:targetClass rfd:DefinedMolecule .
 
   rfd:MethodEdition
@@ -680,7 +758,7 @@
       rdfs:comment "测试方法的一个版本" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:MethodEdition ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:supersedes ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:source ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:in [ rdf:first "current" ; rdf:rest [ rdf:first "superseded" ; rdf:rest [ rdf:first "withdrawn" ; rdf:rest rdf:nil ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:status ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:MethodEdition ; sh:description "这一版全部代替的旧版本" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:supersedes ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:datatype xsd:string ; sh:description "核对这条方法版本的一手来源和核对日期" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:source ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] , [ sh:description "方法版本的状态" ; sh:in [ rdf:first "current" ; rdf:rest [ rdf:first "superseded" ; rdf:rest [ rdf:first "withdrawn" ; rdf:rest rdf:nil ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:status ] ;
       sh:targetClass rfd:MethodEdition .
 
   rfd:MolecularLump
@@ -688,21 +766,23 @@
       rdfs:comment "集总：同系物 × 碳数的一格；物性取自代表分子，近似" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class sosa:Observation ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 8 ; sh:path rfd:boiling_point ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 6 ; sh:path rfd:approximate ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rfd:sulfur_mass_fraction ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:molar_mass ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:carbon_number ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:representative_smiles ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:formula ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 10 ; sh:path rdfs:label ] , [ sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:representation ] , [ sh:description "同系物，SKOS 概念 rfd:series-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path rfd:series ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 9 ; sh:path rfd:id ] ;
+      sh:property [ sh:class sosa:Observation ; sh:description "正常沸点的性质值" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 8 ; sh:path rfd:boiling_point ] , [ sh:datatype xsd:boolean ; sh:description "物性是否近似：集总的物性取自代表分子，为真" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 6 ; sh:path rfd:approximate ] , [ sh:datatype xsd:double ; sh:description "摩尔质量，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:molar_mass ] , [ sh:datatype xsd:double ; sh:description "硫质量分数（0–1），由分子式算出" ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rfd:sulfur_mass_fraction ] , [ sh:datatype xsd:integer ; sh:description "碳数" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:carbon_number ] , [ sh:datatype xsd:string ; sh:description "分子式，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:formula ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 10 ; sh:path rdfs:label ] , [ sh:datatype xsd:string ; sh:description "集总代表分子的 SMILES" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:representative_smiles ] , [ sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:representation ] , [ sh:description "同系物，SKOS 概念 rfd:series-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path rfd:series ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 9 ; sh:path rfd:id ] ;
       sh:targetClass rfd:MolecularLump .
 
   rfd:Procedure
       a sh:NodeShape ;
+      rdfs:comment "性质值依据的流程：测试方法版本或数据源" ;
       sh:closed false ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest [ rdf:first rfd:source ; rdf:rest [ rdf:first rfd:status ; rdf:rest [ rdf:first rfd:supersedes ; rdf:rest rdf:nil ] ] ] ] ;
-      sh:property [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
+      sh:property [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
       sh:targetClass rfd:Procedure .
 
   rfd:ProcessUnit
       a sh:NodeShape ;
+      rdfs:comment "装置：进出它的物流" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:Stream ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:inlet ] , [ sh:class rfd:Stream ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:outlet ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:in [ rdf:first "CDU" ; rdf:rest [ rdf:first "HDS" ; rdf:rest [ rdf:first "BLENDER" ; rdf:rest rdf:nil ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:unit_type ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:Stream ; sh:description "出装置的物流" ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:outlet ] , [ sh:class rfd:Stream ; sh:description "进装置的物流" ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:inlet ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:id ] , [ sh:description "装置类型" ; sh:in [ rdf:first "CDU" ; rdf:rest [ rdf:first "HDS" ; rdf:rest [ rdf:first "BLENDER" ; rdf:rest rdf:nil ] ] ] ; sh:maxCount 1 ; sh:order 0 ; sh:path rfd:unit_type ] ;
       sh:targetClass rfd:ProcessUnit .
 
   rfd:R1-UnitMatchesProperty
@@ -806,9 +886,10 @@ WHERE {
 
   rfd:ReactionProduct
       a sh:NodeShape ;
+      rdfs:comment "反应式右边的一项：产物组分和化学计量数" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:Species ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:species ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:nu ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:Species ; sh:description "组分" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:species ] , [ sh:datatype xsd:integer ; sh:description "化学计量数" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:nu ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:id ] ;
       sh:targetClass rfd:ReactionProduct .
 
   rfd:ReactionRule
@@ -816,29 +897,31 @@ WHERE {
       rdfs:comment "示意转化规则（直接脱硫路径）；转化率是合成参数" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:ReactionProduct ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:product ] , [ sh:class rfd:Species ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:reactant ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 6 ; sh:path rfd:illustrative ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:conversion ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:version ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rfd:h2_nu ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rdfs:label ] , [ sh:description "系列概念（rfd:series-<代码>）或组分" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:applies_to ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:ReactionProduct ; sh:description "反应产物：组分和化学计量数" ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:product ] , [ sh:class rfd:Species ; sh:description "反应物组分" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:reactant ] , [ sh:datatype xsd:boolean ; sh:description "参数是否为示意值" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 6 ; sh:path rfd:illustrative ] , [ sh:datatype xsd:double ; sh:description "转化率（0–1），合成参数" ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:conversion ] , [ sh:datatype xsd:integer ; sh:description "每个反应物分子消耗的氢气分子数" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rfd:h2_nu ] , [ sh:datatype xsd:integer ; sh:description "版本号，从 1 起" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:version ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:id ] , [ sh:description "系列概念（rfd:series-<代码>）或组分" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path rfd:applies_to ] ;
       sh:targetClass rfd:ReactionRule .
 
   rfd:Species
       a sh:NodeShape ;
       rdfs:comment "组分。分子式、摩尔质量、硫质量分数由 RDKit 从 SMILES 算出；沸点走 PropertyValue。" ;
       sh:closed false ;
-      sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest [ rdf:first rfd:cas ; rdf:rest [ rdf:first rfd:chebi_xref ; rdf:rest [ rdf:first rfd:inchikey ; rdf:rest [ rdf:first rfd:representative_smiles ; rdf:rest [ rdf:first rfd:smiles ; rdf:rest rdf:nil ] ] ] ] ] ] ;
-      sh:property [ sh:class sosa:Observation ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:boiling_point ] , [ sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:approximate ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:sulfur_mass_fraction ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:molar_mass ] , [ sh:datatype xsd:integer ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rfd:carbon_number ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:formula ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 9 ; sh:path rdfs:label ] , [ sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:representation ] , [ sh:description "同系物，SKOS 概念 rfd:series-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:series ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 8 ; sh:path rfd:id ] ;
+      sh:ignoredProperties [ rdf:first oboInOwl:hasDbXref ; rdf:rest [ rdf:first rdf:type ; rdf:rest [ rdf:first rfd:cas ; rdf:rest [ rdf:first rfd:inchikey ; rdf:rest [ rdf:first rfd:representative_smiles ; rdf:rest [ rdf:first rfd:smiles ; rdf:rest rdf:nil ] ] ] ] ] ] ;
+      sh:property [ sh:class sosa:Observation ; sh:description "正常沸点的性质值" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 7 ; sh:path rfd:boiling_point ] , [ sh:datatype xsd:boolean ; sh:description "物性是否近似：集总的物性取自代表分子，为真" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rfd:approximate ] , [ sh:datatype xsd:double ; sh:description "摩尔质量，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:molar_mass ] , [ sh:datatype xsd:double ; sh:description "硫质量分数（0–1），由分子式算出" ; sh:maxCount 1 ; sh:maxInclusive 1 ; sh:minInclusive 0 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path rfd:sulfur_mass_fraction ] , [ sh:datatype xsd:integer ; sh:description "碳数" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 4 ; sh:path rfd:carbon_number ] , [ sh:datatype xsd:string ; sh:description "分子式，RDKit 从 SMILES 算出" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 0 ; sh:path rfd:formula ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 9 ; sh:path rdfs:label ] , [ sh:description "分子表示方法，SKOS 概念 rfd:representation-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path rfd:representation ] , [ sh:description "同系物，SKOS 概念 rfd:series-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path rfd:series ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 8 ; sh:path rfd:id ] ;
       sh:targetClass rfd:Species .
 
   rfd:Stream
       a sh:NodeShape ;
+      rdfs:comment "物流：一股物料，质量按每加工 100 kg 原油计；质量和生成它的运行取当前组成版本" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:CalculationRun ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path prov:wasGeneratedBy ] , [ sh:class rfd:CrudeSample ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:from_sample ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:basis_mass_kg ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rdfs:label ] , [ sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:fraction_type ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:CalculationRun ; sh:description "生成它的计算运行" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path prov:wasGeneratedBy ] , [ sh:class rfd:CrudeSample ; sh:description "原油物流来自的样品" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:from_sample ] , [ sh:datatype xsd:double ; sh:description "质量，kg，以每加工 100 kg 原油为基准" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:basis_mass_kg ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 5 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 4 ; sh:path rfd:id ] , [ sh:description "馏分类型，SKOS 概念 rfd:fraction-<代码>" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:fraction_type ] ;
       sh:targetClass rfd:Stream .
 
   rfd:Thing
       a sh:NodeShape ;
+      rdfs:comment "所有对象的抽象基类：id 和 label" ;
       sh:closed false ;
-      sh:ignoredProperties [ rdf:first qudt:unit ; rdf:rest [ rdf:first rdf:type ; rdf:rest [ rdf:first prov:generated ; rdf:rest [ rdf:first prov:startedAtTime ; rdf:rest [ rdf:first prov:used ; rdf:rest [ rdf:first prov:wasAssociatedWith ; rdf:rest [ rdf:first prov:wasGeneratedBy ; rdf:rest [ rdf:first prov:wasInformedBy ; rdf:rest [ rdf:first prov:wasRevisionOf ; rdf:rest [ rdf:first sosa:hasFeatureOfInterest ; rdf:rest [ rdf:first sosa:hasSimpleResult ; rdf:rest [ rdf:first sosa:observedProperty ; rdf:rest [ rdf:first sosa:usedProcedure ; rdf:rest [ rdf:first rfd:analyst ; rdf:rest [ rdf:first rfd:applies_to ; rdf:rest [ rdf:first rfd:approximate ; rdf:rest [ rdf:first rfd:basis_mass_kg ; rdf:rest [ rdf:first rfd:boiling_point ; rdf:rest [ rdf:first rfd:carbon_number ; rdf:rest [ rdf:first rfd:cas ; rdf:rest [ rdf:first rfd:chebi_xref ; rdf:rest [ rdf:first rfd:code_version ; rdf:rest [ rdf:first rfd:comparison_tolerance ; rdf:rest [ rdf:first rfd:conversion ; rdf:rest [ rdf:first rfd:cut ; rdf:rest [ rdf:first rfd:cut_end ; rdf:rest [ rdf:first rfd:cut_start ; rdf:rest [ rdf:first rfd:date ; rdf:rest [ rdf:first rfd:entry ; rdf:rest [ rdf:first rfd:formula ; rdf:rest [ rdf:first rfd:fraction_type ; rdf:rest [ rdf:first rfd:from_sample ; rdf:rest [ rdf:first rfd:h2_nu ; rdf:rest [ rdf:first rfd:illustrative ; rdf:rest [ rdf:first rfd:inchikey ; rdf:rest [ rdf:first rfd:inlet ; rdf:rest [ rdf:first rfd:is_current ; rdf:rest [ rdf:first rfd:kind ; rdf:rest [ rdf:first rfd:lab ; rdf:rest [ rdf:first rfd:mass_fraction ; rdf:rest [ rdf:first rfd:molar_mass ; rdf:rest [ rdf:first rfd:nu ; rdf:rest [ rdf:first rfd:of_stream ; rdf:rest [ rdf:first rfd:origin ; rdf:rest [ rdf:first rfd:outlet ; rdf:rest [ rdf:first rfd:product ; rdf:rest [ rdf:first rfd:reactant ; rdf:rest [ rdf:first rfd:received_on ; rdf:rest [ rdf:first rfd:representation ; rdf:rest [ rdf:first rfd:representative_smiles ; rdf:rest [ rdf:first rfd:series ; rdf:rest [ rdf:first rfd:smiles ; rdf:rest [ rdf:first rfd:source ; rdf:rest [ rdf:first rfd:species ; rdf:rest [ rdf:first rfd:status ; rdf:rest [ rdf:first rfd:sulfur_mass_fraction ; rdf:rest [ rdf:first rfd:supersedes ; rdf:rest [ rdf:first rfd:unit_type ; rdf:rest [ rdf:first rfd:version ; rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ;
-      sh:property [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
+      sh:ignoredProperties [ rdf:first qudt:unit ; rdf:rest [ rdf:first oboInOwl:hasDbXref ; rdf:rest [ rdf:first rdf:type ; rdf:rest [ rdf:first prov:generated ; rdf:rest [ rdf:first prov:startedAtTime ; rdf:rest [ rdf:first prov:used ; rdf:rest [ rdf:first prov:wasAssociatedWith ; rdf:rest [ rdf:first prov:wasGeneratedBy ; rdf:rest [ rdf:first prov:wasInformedBy ; rdf:rest [ rdf:first prov:wasRevisionOf ; rdf:rest [ rdf:first sosa:hasFeatureOfInterest ; rdf:rest [ rdf:first sosa:hasSimpleResult ; rdf:rest [ rdf:first sosa:observedProperty ; rdf:rest [ rdf:first sosa:usedProcedure ; rdf:rest [ rdf:first rfd:analyst ; rdf:rest [ rdf:first rfd:applies_to ; rdf:rest [ rdf:first rfd:approximate ; rdf:rest [ rdf:first rfd:basis_mass_kg ; rdf:rest [ rdf:first rfd:boiling_point ; rdf:rest [ rdf:first rfd:carbon_number ; rdf:rest [ rdf:first rfd:cas ; rdf:rest [ rdf:first rfd:code_version ; rdf:rest [ rdf:first rfd:comparison_tolerance ; rdf:rest [ rdf:first rfd:conversion ; rdf:rest [ rdf:first rfd:cut ; rdf:rest [ rdf:first rfd:cut_end ; rdf:rest [ rdf:first rfd:cut_start ; rdf:rest [ rdf:first rfd:date ; rdf:rest [ rdf:first rfd:entry ; rdf:rest [ rdf:first rfd:formula ; rdf:rest [ rdf:first rfd:fraction_type ; rdf:rest [ rdf:first rfd:from_sample ; rdf:rest [ rdf:first rfd:h2_nu ; rdf:rest [ rdf:first rfd:illustrative ; rdf:rest [ rdf:first rfd:inchikey ; rdf:rest [ rdf:first rfd:inlet ; rdf:rest [ rdf:first rfd:is_current ; rdf:rest [ rdf:first rfd:kind ; rdf:rest [ rdf:first rfd:lab ; rdf:rest [ rdf:first rfd:mass_fraction ; rdf:rest [ rdf:first rfd:molar_mass ; rdf:rest [ rdf:first rfd:nu ; rdf:rest [ rdf:first rfd:of_stream ; rdf:rest [ rdf:first rfd:origin ; rdf:rest [ rdf:first rfd:outlet ; rdf:rest [ rdf:first rfd:product ; rdf:rest [ rdf:first rfd:reactant ; rdf:rest [ rdf:first rfd:received_on ; rdf:rest [ rdf:first rfd:representation ; rdf:rest [ rdf:first rfd:representative_smiles ; rdf:rest [ rdf:first rfd:series ; rdf:rest [ rdf:first rfd:smiles ; rdf:rest [ rdf:first rfd:source ; rdf:rest [ rdf:first rfd:species ; rdf:rest [ rdf:first rfd:status ; rdf:rest [ rdf:first rfd:sulfur_mass_fraction ; rdf:rest [ rdf:first rfd:supersedes ; rdf:rest [ rdf:first rfd:unit_type ; rdf:rest [ rdf:first rfd:version ; rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ] ;
+      sh:property [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rdfs:label ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path rfd:id ] ;
       sh:targetClass rfd:Thing .
 
   rfd:prefixes
@@ -847,9 +930,10 @@ WHERE {
 
   sosa:ObservableProperty
       a sh:NodeShape ;
+      rdfs:comment "可观测性质（硫含量、收率、正常沸点、脱除硫）；R6 的对照阈值挂在这里" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:comparison_tolerance ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rdfs:label ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path qudt:unit ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:id ] ;
+      sh:property [ sh:datatype xsd:double ; sh:description "计算值和实测值的允许偏差，绝对值，单位同性质本身（R6、CQ4）" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 1 ; sh:path rfd:comparison_tolerance ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 3 ; sh:path rdfs:label ] , [ sh:description "QUDT 单位（unit:PERCENT 或 unit:DEG_C）" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path qudt:unit ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 2 ; sh:path rfd:id ] ;
       sh:targetClass sosa:ObservableProperty .
 
   sosa:Observation
@@ -857,7 +941,7 @@ WHERE {
       rdfs:comment "一个性质值：实测、计算、查表或估算，用 origin 区分" ;
       sh:closed true ;
       sh:ignoredProperties [ rdf:first rdf:type ; rdf:rest rdf:nil ] ;
-      sh:property [ sh:class rfd:CalculationRun ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path prov:wasInformedBy ] , [ sh:class rfd:Procedure ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 5 ; sh:path sosa:usedProcedure ] , [ sh:class rfd:Thing ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path sosa:hasFeatureOfInterest ] , [ sh:class sosa:ObservableProperty ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path sosa:observedProperty ] , [ sh:datatype xsd:date ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rfd:date ] , [ sh:datatype xsd:double ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path sosa:hasSimpleResult ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 10 ; sh:path rdfs:label ] , [ sh:datatype xsd:string ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 7 ; sh:path rfd:lab ] , [ sh:in [ rdf:first "measured" ; rdf:rest [ rdf:first "calculated" ; rdf:rest [ rdf:first "reference" ; rdf:rest [ rdf:first "estimated" ; rdf:rest rdf:nil ] ] ] ] ; sh:maxCount 1 ; sh:order 4 ; sh:path rfd:origin ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path qudt:unit ] , [ sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 9 ; sh:path rfd:id ] ;
+      sh:property [ sh:class rfd:CalculationRun ; sh:description "计算值所在的计算运行" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 6 ; sh:path prov:wasInformedBy ] , [ sh:class rfd:Procedure ; sh:description "实测值用的方法版本；查表或估算值的数据源" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 5 ; sh:path sosa:usedProcedure ] , [ sh:class rfd:Thing ; sh:description "性质值描述的对象：物流或组分" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 0 ; sh:path sosa:hasFeatureOfInterest ] , [ sh:class sosa:ObservableProperty ; sh:description "性质值对应的可观测性质" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 1 ; sh:path sosa:observedProperty ] , [ sh:datatype xsd:date ; sh:description "测定日期" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 8 ; sh:path rfd:date ] , [ sh:datatype xsd:double ; sh:description "数值，单位见 unit" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 2 ; sh:path sosa:hasSimpleResult ] , [ sh:datatype xsd:string ; sh:description "实验室（角色名）" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 7 ; sh:path rfd:lab ] , [ sh:datatype xsd:string ; sh:description "显示名称" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:order 10 ; sh:path rdfs:label ] , [ sh:description "QUDT 单位（unit:PERCENT 或 unit:DEG_C）" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 3 ; sh:path qudt:unit ] , [ sh:description "值从哪来：实测、计算、查表或估算" ; sh:in [ rdf:first "measured" ; rdf:rest [ rdf:first "calculated" ; rdf:rest [ rdf:first "reference" ; rdf:rest [ rdf:first "estimated" ; rdf:rest rdf:nil ] ] ] ] ; sh:maxCount 1 ; sh:order 4 ; sh:path rfd:origin ] , [ sh:description "对象标识；IRI 是 rfd 命名空间加 id" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:order 9 ; sh:path rfd:id ] ;
       sh:targetClass sosa:Observation .
 
 }
@@ -1067,7 +1151,7 @@ WHERE {
 
   rfd:mapping-6
       a sssom:Mapping ;
-      rdfs:comment "官方发布包（OntoCAPE_domain+ontology.zip）里 MaterialStream 只以 behavior.owl#MaterialStream 被引用（chemical_process_system.owl 第 49 行等），没有任何文件声明这个类，所以不填 IRI"@zh ;
+      rdfs:comment "2026-12-14 复查官方发布包 OntoCAPE_domain+ontology.zip（sha256 6e0a1f8e…，64 个 .owl 文件）和 meta_model.zip（17 个）：behavior.owl#MaterialStream 只被引用、没有声明。chemical_process_system.owl 第 49 行在模块注释里把它列为外部类，第 255 行起在限制里引用；CPS_behavior/behavior.owl 就在包里，但不声明 MaterialStream。包里声明的只有它的子类，都按相态或装置限定，比物流窄：distillation_system.owl 第 112、115 行 GaseousMaterialStream、LiquidMaterialStream，mixing_unit.owl 第 225 行 MixedMaterialStream，splitting_unit.owl 第 198 行 SplitMaterialStream。network_system.owl 第 50 行 DirectedConnection 是设备之间的有向连接，文件没写 MaterialStream 是它的子类；behavior.owl 第 939 行 MaterialAmountConnection 没有定义文字。EMMO 1.0.1 只有 MassFlow（物理量），CHAMEO 1.0.1 没有物流类。没有一个类能如实 closeMatch 物流，所以不填 IRI"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
       sssom:object_id "TODO-verify:OntoCAPE MaterialStream" ;
       sssom:object_label "MaterialStream" ;
@@ -1087,7 +1171,7 @@ WHERE {
       a sssom:Mapping ;
       rdfs:comment "OLS 与 ChEBI 公共 API（ebi.ac.uk/chebi）名称一致：molecular entity，未废弃"@zh ;
       sssom:mapping_justification semapv:ManualMappingCuration ;
-      sssom:object_id <http://purl.obolibrary.org/obo/CHEBI_23367> ;
+      sssom:object_id CHEBI:23367 ;
       sssom:object_label "molecular entity" ;
       sssom:predicate_id skos:broadMatch ;
       sssom:subject_id rfd:DefinedMolecule .
@@ -1109,8 +1193,41 @@ WHERE {
   rfd:astm-d2892-24
       a rfd:MethodEdition ;
       rdfs:label "ASTM D2892-24 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)" ;
-      rfd:source "ndls.org.cn 的关联标准记录（2024-05-01）；与 GB/T 17280 的采用关系未查到，留空" ;
-      rfd:status "current" .
+      rfd:source "ASTM https://store.astm.org/d2892-24.html（2026-12-14 核对：Historical，版本列表里 D2892-25 为 Active）" ;
+      rfd:status "superseded" .
+
+  rfd:astm-d2892-25
+      a rfd:MethodEdition ;
+      rdfs:label "ASTM D2892-25 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)" ;
+      rfd:source "ASTM https://store.astm.org/d2892-25.html（2026-12-14 核对：Active）" ;
+      rfd:status "current" ;
+      rfd:supersedes rfd:astm-d2892-24 .
+
+  rfd:astm-d4294-21
+      a rfd:MethodEdition ;
+      rdfs:label "ASTM D4294-21 Standard Test Method for Sulfur in Petroleum and Petroleum Products by Energy Dispersive X-ray Fluorescence Spectrometry" ;
+      rfd:source "ASTM https://store.astm.org/d4294-21.html（2026-12-14 核对：Historical，版本列表里 D4294-24 为 Active）" ;
+      rfd:status "superseded" .
+
+  rfd:astm-d4294-24
+      a rfd:MethodEdition ;
+      rdfs:label "ASTM D4294-24 Standard Test Method for Sulfur in Petroleum and Petroleum Products by Energy Dispersive X-ray Fluorescence Spectrometry" ;
+      rfd:source "ASTM https://store.astm.org/d4294-24.html（2026-12-14 核对：Active）" ;
+      rfd:status "current" ;
+      rfd:supersedes rfd:astm-d4294-21 .
+
+  rfd:astm-d86-23ae1
+      a rfd:MethodEdition ;
+      rdfs:label "ASTM D86-23ae1 Standard Test Method for Distillation of Petroleum Products and Liquid Fuels at Atmospheric Pressure" ;
+      rfd:source "ASTM https://store.astm.org/d0086-23ae01.html（2026-12-14 核对：Historical，版本列表里 D86-23ae2 为 Active）" ;
+      rfd:status "superseded" .
+
+  rfd:astm-d86-23ae2
+      a rfd:MethodEdition ;
+      rdfs:label "ASTM D86-23ae2 Standard Test Method for Distillation of Petroleum Products and Liquid Fuels at Atmospheric Pressure" ;
+      rfd:source "ASTM https://store.astm.org/d0086-23ae02.html（2026-12-14 核对：Active）" ;
+      rfd:status "current" ;
+      rfd:supersedes rfd:astm-d86-23ae1 .
 
   rfd:atm_residue
       a rfd:Stream ;
@@ -1121,6 +1238,7 @@ WHERE {
 
   rfd:benzothiophene
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:35858 ;
       rdfs:label "苯并噻吩" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-benzothiophene-tb ;
@@ -1136,6 +1254,7 @@ WHERE {
 
   rfd:biphenyl
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:17097 ;
       rdfs:label "联苯" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-biphenyl-tb ;
@@ -3054,6 +3173,7 @@ WHERE {
 
   rfd:dbt
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:23681 ;
       rdfs:label "二苯并噻吩（DBT）" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-dbt-tb ;
@@ -3076,6 +3196,7 @@ WHERE {
 
   rfd:dihydrogen
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:18276 ;
       rdfs:label "氢气" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-dihydrogen-tb ;
@@ -3119,6 +3240,7 @@ WHERE {
 
   rfd:ethylbenzene
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:16101 ;
       rdfs:label "乙苯" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-ethylbenzene-tb ;
@@ -3134,36 +3256,49 @@ WHERE {
 
   rfd:gbt-17040-2008
       a rfd:MethodEdition ;
-      rdfs:label "GB/T 17040-2008" ;
-      rfd:source "全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）" ;
+      rdfs:label "GB/T 17040-2008 石油和石油产品硫含量的测定 能量色散X射线荧光光谱法" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D75A48D3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；2008-08-25 发布，2009-02-01 实施；GB/T 17040-2019 的详情页写明全部代替本标准）" ;
       rfd:status "superseded" .
 
   rfd:gbt-17040-2019
       a rfd:MethodEdition ;
-      rdfs:label "GB/T 17040-2019" ;
-      rfd:source "全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）" ;
+      rdfs:label "GB/T 17040-2019 石油和石油产品中硫含量的测定 能量色散X射线荧光光谱法" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=8531C702DBBC6551E05397BE0A0ACD16（2026-12-14 核对：现行；2019-03-25 发布，2019-10-01 实施；2025-05-30 复审继续有效；全部代替 GB/T 17040-2008）" ;
       rfd:status "current" ;
       rfd:supersedes rfd:gbt-17040-2008 .
 
   rfd:gbt-17280-1998
       a rfd:MethodEdition ;
-      rdfs:label "GB/T 17280-1998" ;
-      rfd:source "ndls.org.cn（2009-11-01 废止）" ;
-      rfd:status "withdrawn" .
+      rdfs:label "GB/T 17280-1998 原油蒸馏标准试验方法" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A13AD3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；1998-03-20 发布，1998-09-01 实施；GB/T 17280-2009 的详情页写明全部代替本标准）" ;
+      rfd:status "superseded" .
 
   rfd:gbt-17280-2009
       a rfd:MethodEdition ;
-      rdfs:label "GB/T 17280-2009" ;
-      rfd:source "chinesestandard.net（已作废，现行为 2017 版）" ;
+      rdfs:label "GB/T 17280-2009 原油蒸馏标准试验方法 15-理论板蒸馏柱" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7CA57D3A7E05397BE0A0AB82A（2026-12-14 核对：废止于 2018-07-01，被 GB/T 17280-2017 全部代替；本身全部代替 GB/T 17280-1998；修改采用 ASTM D2892:2005）" ;
       rfd:status "superseded" ;
       rfd:supersedes rfd:gbt-17280-1998 .
 
   rfd:gbt-17280-2017
       a rfd:MethodEdition ;
       rdfs:label "GB/T 17280-2017 原油蒸馏标准试验方法 15-理论塔板蒸馏柱" ;
-      rfd:source "ndls.org.cn；chinesestandard.net（2017-12-29 发布，2018-07-01 实施）" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D8231FD3A7E05397BE0A0AB82A（2026-12-14 核对：现行；2017-12-29 发布，2018-07-01 实施；2025-03-27 复审继续有效；全部代替 GB/T 17280-2009）" ;
       rfd:status "current" ;
       rfd:supersedes rfd:gbt-17280-2009 .
+
+  rfd:gbt-6536-1997
+      a rfd:MethodEdition ;
+      rdfs:label "GB/T 6536-1997 石油产品蒸馏测定法" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D79CEED3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；1997-06-16 发布，1997-12-01 实施；GB/T 6536-2010 的详情页写明全部代替本标准）" ;
+      rfd:status "superseded" .
+
+  rfd:gbt-6536-2010
+      a rfd:MethodEdition ;
+      rdfs:label "GB/T 6536-2010 石油产品常压蒸馏特性测定法" ;
+      rfd:source "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7F0A1D3A7E05397BE0A0AB82A（2026-12-14 核对：现行；2011-01-10 发布，2011-05-01 实施；2025-05-30 复审继续有效；全部代替 GB/T 6536-1997；修改采用 ASTM D86:2007a）" ;
+      rfd:status "current" ;
+      rfd:supersedes rfd:gbt-6536-1997 .
 
   rfd:h2s
       a rfd:Stream ;
@@ -3271,6 +3406,7 @@ WHERE {
 
   rfd:hydrogen-sulfide
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:16136 ;
       rdfs:label "硫化氢" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-hydrogen-sulfide-tb ;
@@ -4168,6 +4304,7 @@ WHERE {
 
   rfd:n-butane
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:37808 ;
       rdfs:label "正丁烷" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-n-butane-tb ;
@@ -5263,7 +5400,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:10:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-blendstock-v1 , rfd:comp-treated_diesel-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "blend" .
 
   rfd:run-blend-v2
@@ -5272,7 +5409,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:15:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-blendstock-v1 , rfd:comp-treated_diesel-v2 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "blend" .
 
   rfd:run-correct-v2
@@ -5281,7 +5418,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 , rfd:obs-diesel-S-calc-v1 , rfd:obs-diesel-S-meas ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "correction" .
 
   rfd:run-cut-v1
@@ -5290,7 +5427,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "cut" .
 
   rfd:run-cut-v2
@@ -5299,7 +5436,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v2 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "cut" .
 
   rfd:run-hds-v1
@@ -5308,7 +5445,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v1 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "hds" .
 
   rfd:run-hds-v2
@@ -5317,7 +5454,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:10:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v2 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:kind "hds" .
 
   rfd:series_interpolation
@@ -5337,6 +5474,7 @@ WHERE {
 
   rfd:thiophene
       a rfd:DefinedMolecule ;
+      oboInOwl:hasDbXref CHEBI:30856 ;
       rdfs:label "噻吩" ;
       rfd:approximate false ;
       rfd:boiling_point rfd:obs-thiophene-tb ;
@@ -5375,7 +5513,7 @@ WHERE {
       dct:issued "2026-12-02"^^xsd:date ;
       dct:license <https://creativecommons.org/licenses/by/4.0/> ;
       dct:title "合成原油 C-01 炼油场景 demo 数据（合成数据）"@zh ;
-      rfd:code_version "b4662fe" ;
+      rfd:code_version "34814e0" ;
       rfd:seed 20261213 ;
       rfd:synthetic true .
 

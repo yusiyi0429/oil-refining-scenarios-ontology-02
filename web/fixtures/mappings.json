@@ -78,7 +78,7 @@
    "mapping_justification": "semapv:ManualMappingCuration",
    "object_source": "https://www.avt.rwth-aachen.de/OntoCAPE/",
    "object_source_version": "OntoCAPE 2.0",
-   "comment": "官方发布包（OntoCAPE_domain+ontology.zip）里 MaterialStream 只以 behavior.owl#MaterialStream 被引用（chemical_process_system.owl 第 49 行等），没有任何文件声明这个类，所以不填 IRI"
+   "comment": "2026-12-14 复查官方发布包 OntoCAPE_domain+ontology.zip（sha256 6e0a1f8e…，64 个 .owl 文件）和 meta_model.zip（17 个）：behavior.owl#MaterialStream 只被引用、没有声明。chemical_process_system.owl 第 49 行在模块注释里把它列为外部类，第 255 行起在限制里引用；CPS_behavior/behavior.owl 就在包里，但不声明 MaterialStream。包里声明的只有它的子类，都按相态或装置限定，比物流窄：distillation_system.owl 第 112、115 行 GaseousMaterialStream、LiquidMaterialStream，mixing_unit.owl 第 225 行 MixedMaterialStream，splitting_unit.owl 第 198 行 SplitMaterialStream。network_system.owl 第 50 行 DirectedConnection 是设备之间的有向连接，文件没写 MaterialStream 是它的子类；behavior.owl 第 939 行 MaterialAmountConnection 没有定义文字。EMMO 1.0.1 只有 MassFlow（物理量），CHAMEO 1.0.1 没有物流类。没有一个类能如实 closeMatch 物流，所以不填 IRI"
   },
   {
    "subject_id": "rfd:ProcessUnit",

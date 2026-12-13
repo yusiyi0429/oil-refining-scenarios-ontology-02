@@ -2,7 +2,7 @@
  "meta": {
   "synthetic": true,
   "seed": 20261213,
-  "code_version": "b4662fe",
+  "code_version": "34814e0",
   "generated_at": "2026-12-02T12:00:00+08:00",
   "namespace": "https://example.org/refinery-demo/",
   "disclaimers": [
@@ -25,6 +25,7 @@
    "boiling_point": "obs-benzothiophene-tb",
    "inchikey": "FCEHBMOGCRZNNI-UHFFFAOYSA-N",
    "cas": "95-15-8",
+   "chebi_xref": "CHEBI:35858",
    "series": "BT",
    "carbon_number": 8
   },
@@ -40,6 +41,7 @@
    "boiling_point": "obs-biphenyl-tb",
    "inchikey": "ZUOUZKKEUPVFJK-UHFFFAOYSA-N",
    "cas": "92-52-4",
+   "chebi_xref": "CHEBI:17097",
    "series": "DBT_HDS",
    "carbon_number": 12
   },
@@ -55,6 +57,7 @@
    "boiling_point": "obs-dbt-tb",
    "inchikey": "IYYZUPMFVPLQIF-UHFFFAOYSA-N",
    "cas": "132-65-0",
+   "chebi_xref": "CHEBI:23681",
    "series": "DBT",
    "carbon_number": 12
   },
@@ -69,7 +72,8 @@
    "approximate": false,
    "boiling_point": "obs-dihydrogen-tb",
    "inchikey": "UFHFLCQGNIYNRP-UHFFFAOYSA-N",
-   "cas": "1333-74-0"
+   "cas": "1333-74-0",
+   "chebi_xref": "CHEBI:18276"
   },
   {
    "id": "dmbp33",
@@ -113,6 +117,7 @@
    "boiling_point": "obs-ethylbenzene-tb",
    "inchikey": "YNQLUTRBYVCPMQ-UHFFFAOYSA-N",
    "cas": "100-41-4",
+   "chebi_xref": "CHEBI:16101",
    "series": "BT_HDS",
    "carbon_number": 8
   },
@@ -127,7 +132,8 @@
    "approximate": false,
    "boiling_point": "obs-hydrogen-sulfide-tb",
    "inchikey": "RWSOTUBLDIXVET-UHFFFAOYSA-N",
-   "cas": "7783-06-4"
+   "cas": "7783-06-4",
+   "chebi_xref": "CHEBI:16136"
   },
   {
    "id": "lump-A1-C10",
@@ -1093,6 +1099,7 @@
    "boiling_point": "obs-n-butane-tb",
    "inchikey": "IJDNQMDRQITEOD-UHFFFAOYSA-N",
    "cas": "106-97-8",
+   "chebi_xref": "CHEBI:37808",
    "series": "T_HDS",
    "carbon_number": 4
   },
@@ -1108,6 +1115,7 @@
    "boiling_point": "obs-thiophene-tb",
    "inchikey": "YTPLMLYBLZKORZ-UHFFFAOYSA-N",
    "cas": "110-02-1",
+   "chebi_xref": "CHEBI:30856",
    "series": "T",
    "carbon_number": 4
   }
@@ -3766,7 +3774,7 @@
    ],
    "started_at": "2026-12-01T09:10:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   },
   {
    "id": "run-blend-v2",
@@ -3781,7 +3789,7 @@
    ],
    "started_at": "2026-12-02T10:15:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   },
   {
    "id": "run-correct-v2",
@@ -3797,7 +3805,7 @@
    ],
    "started_at": "2026-12-02T10:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   },
   {
    "id": "run-cut-v1",
@@ -3819,7 +3827,7 @@
    ],
    "started_at": "2026-12-01T09:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   },
   {
    "id": "run-cut-v2",
@@ -3841,7 +3849,7 @@
    ],
    "started_at": "2026-12-02T10:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   },
   {
    "id": "run-hds-v1",
@@ -3868,7 +3876,7 @@
    ],
    "started_at": "2026-12-01T09:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   },
   {
    "id": "run-hds-v2",
@@ -3895,7 +3903,7 @@
    ],
    "started_at": "2026-12-02T10:10:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "b4662fe"
+   "code_version": "34814e0"
   }
  ],
  "units": [
@@ -4041,41 +4049,87 @@
   {
    "id": "astm-d2892-24",
    "label": "ASTM D2892-24 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)",
+   "status": "superseded",
+   "source": "ASTM https://store.astm.org/d2892-24.html（2026-12-14 核对：Historical，版本列表里 D2892-25 为 Active）"
+  },
+  {
+   "id": "astm-d2892-25",
+   "label": "ASTM D2892-25 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)",
    "status": "current",
-   "source": "ndls.org.cn 的关联标准记录（2024-05-01）；与 GB/T 17280 的采用关系未查到，留空"
+   "source": "ASTM https://store.astm.org/d2892-25.html（2026-12-14 核对：Active）",
+   "supersedes": "astm-d2892-24"
+  },
+  {
+   "id": "astm-d4294-21",
+   "label": "ASTM D4294-21 Standard Test Method for Sulfur in Petroleum and Petroleum Products by Energy Dispersive X-ray Fluorescence Spectrometry",
+   "status": "superseded",
+   "source": "ASTM https://store.astm.org/d4294-21.html（2026-12-14 核对：Historical，版本列表里 D4294-24 为 Active）"
+  },
+  {
+   "id": "astm-d4294-24",
+   "label": "ASTM D4294-24 Standard Test Method for Sulfur in Petroleum and Petroleum Products by Energy Dispersive X-ray Fluorescence Spectrometry",
+   "status": "current",
+   "source": "ASTM https://store.astm.org/d4294-24.html（2026-12-14 核对：Active）",
+   "supersedes": "astm-d4294-21"
+  },
+  {
+   "id": "astm-d86-23ae1",
+   "label": "ASTM D86-23ae1 Standard Test Method for Distillation of Petroleum Products and Liquid Fuels at Atmospheric Pressure",
+   "status": "superseded",
+   "source": "ASTM https://store.astm.org/d0086-23ae01.html（2026-12-14 核对：Historical，版本列表里 D86-23ae2 为 Active）"
+  },
+  {
+   "id": "astm-d86-23ae2",
+   "label": "ASTM D86-23ae2 Standard Test Method for Distillation of Petroleum Products and Liquid Fuels at Atmospheric Pressure",
+   "status": "current",
+   "source": "ASTM https://store.astm.org/d0086-23ae02.html（2026-12-14 核对：Active）",
+   "supersedes": "astm-d86-23ae1"
   },
   {
    "id": "gbt-17040-2008",
-   "label": "GB/T 17040-2008",
+   "label": "GB/T 17040-2008 石油和石油产品硫含量的测定 能量色散X射线荧光光谱法",
    "status": "superseded",
-   "source": "全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）"
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D75A48D3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；2008-08-25 发布，2009-02-01 实施；GB/T 17040-2019 的详情页写明全部代替本标准）"
   },
   {
    "id": "gbt-17040-2019",
-   "label": "GB/T 17040-2019",
+   "label": "GB/T 17040-2019 石油和石油产品中硫含量的测定 能量色散X射线荧光光谱法",
    "status": "current",
-   "source": "全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）",
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=8531C702DBBC6551E05397BE0A0ACD16（2026-12-14 核对：现行；2019-03-25 发布，2019-10-01 实施；2025-05-30 复审继续有效；全部代替 GB/T 17040-2008）",
    "supersedes": "gbt-17040-2008"
   },
   {
    "id": "gbt-17280-1998",
-   "label": "GB/T 17280-1998",
-   "status": "withdrawn",
-   "source": "ndls.org.cn（2009-11-01 废止）"
+   "label": "GB/T 17280-1998 原油蒸馏标准试验方法",
+   "status": "superseded",
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A13AD3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；1998-03-20 发布，1998-09-01 实施；GB/T 17280-2009 的详情页写明全部代替本标准）"
   },
   {
    "id": "gbt-17280-2009",
-   "label": "GB/T 17280-2009",
+   "label": "GB/T 17280-2009 原油蒸馏标准试验方法 15-理论板蒸馏柱",
    "status": "superseded",
-   "source": "chinesestandard.net（已作废，现行为 2017 版）",
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7CA57D3A7E05397BE0A0AB82A（2026-12-14 核对：废止于 2018-07-01，被 GB/T 17280-2017 全部代替；本身全部代替 GB/T 17280-1998；修改采用 ASTM D2892:2005）",
    "supersedes": "gbt-17280-1998"
   },
   {
    "id": "gbt-17280-2017",
    "label": "GB/T 17280-2017 原油蒸馏标准试验方法 15-理论塔板蒸馏柱",
    "status": "current",
-   "source": "ndls.org.cn；chinesestandard.net（2017-12-29 发布，2018-07-01 实施）",
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D8231FD3A7E05397BE0A0AB82A（2026-12-14 核对：现行；2017-12-29 发布，2018-07-01 实施；2025-03-27 复审继续有效；全部代替 GB/T 17280-2009）",
    "supersedes": "gbt-17280-2009"
+  },
+  {
+   "id": "gbt-6536-1997",
+   "label": "GB/T 6536-1997 石油产品蒸馏测定法",
+   "status": "superseded",
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D79CEED3A7E05397BE0A0AB82A（2026-12-14 经平台检索核对：废止；1997-06-16 发布，1997-12-01 实施；GB/T 6536-2010 的详情页写明全部代替本标准）"
+  },
+  {
+   "id": "gbt-6536-2010",
+   "label": "GB/T 6536-2010 石油产品常压蒸馏特性测定法",
+   "status": "current",
+   "source": "全国标准信息公共服务平台 https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7F0A1D3A7E05397BE0A0AB82A（2026-12-14 核对：现行；2011-01-10 发布，2011-05-01 实施；2025-05-30 复审继续有效；全部代替 GB/T 6536-1997；修改采用 ASTM D86:2007a）",
+   "supersedes": "gbt-6536-1997"
   }
  ],
  "samples": [
