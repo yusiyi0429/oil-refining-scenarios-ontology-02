@@ -65,6 +65,12 @@ const MIN_LABEL_PX = 12;
 /** Text width inside a node; an origin marker takes the left edge. */
 const textWidth = (marked: boolean) => NODE_W - 16 - (marked ? 14 : 0);
 
+/**
+ * Cytoscape wraps a label only at whitespace or a zero-width space, so a long Chinese name would run
+ * past its node: let it break after any CJK character, and keep Latin and number runs whole.
+ */
+const breakable = (label: string) => label.replace(/([\u2e80-\u9fff\uff00-\uffef])(?=[^\n])/g, '$1\u200b');
+
 /** Node height for a label: each line is one row of text, and a line too wide for the node wraps. */
 function nodeHeight(label: string, marked: boolean): number {
   const room = textWidth(marked);
@@ -249,7 +255,7 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
           group: 'nodes' as const,
           data: {
             id,
-            label: d.label,
+            label: breakable(d.label),
             h: nodeHeight(d.label, d.origin !== undefined),
             tw: `${textWidth(d.origin !== undefined)}px`,
             ...(d.origin ? { marker: markerUri(d.origin, theme.ink) } : {}),
