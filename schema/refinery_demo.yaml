@@ -23,6 +23,7 @@ imports:
 
 classes:
   Thing:
+    description: 所有对象的抽象基类：id 和 label
     abstract: true
     slots: [id, label]
 
@@ -44,9 +45,11 @@ classes:
   # ---- 样品、物流与组成 ----
   CrudeSample:
     is_a: Thing
+    description: 原油样品（合成），记收样日期、实验室和分析员；实验室和分析员只用角色名
     slots: [received_on, lab, analyst]
   Stream:
     is_a: Thing
+    description: 物流：一股物料，质量按每加工 100 kg 原油计；质量和生成它的运行取当前组成版本
     slots: [fraction_type, basis_mass_kg, from_sample, generated_by]
   Composition:
     is_a: Thing
@@ -54,11 +57,13 @@ classes:
     slots: [of_stream, version, is_current, basis_mass_kg, was_revision_of, generated_by, entry]
   CompositionEntry:
     is_a: Thing
+    description: 组成里的一条：一个组分和它的质量分数
     slots: [species, mass_fraction]
 
   # ---- 性质与测量 ----
   ObservableProperty:
     is_a: Thing
+    description: 可观测性质（硫含量、收率、正常沸点、脱除硫）；R6 的对照阈值挂在这里
     class_uri: sosa:ObservableProperty
     slots: [unit, comparison_tolerance]
   PropertyValue:
@@ -75,6 +80,7 @@ classes:
             procedure: {required: true}
   Procedure:
     is_a: Thing
+    description: 性质值依据的流程：测试方法版本或数据源
     abstract: true
   MethodEdition:
     is_a: Procedure
@@ -87,12 +93,15 @@ classes:
   # ---- 工艺 ----
   ProcessUnit:
     is_a: Thing
+    description: 装置：进出它的物流
     slots: [unit_type, inlet, outlet]
   CutScheme:
     is_a: Thing
+    description: 切割方案：按正常沸点把组分分到各馏分；切割点是示意值
     slots: [version, illustrative, cut]
   Cut:
     is_a: Thing
+    description: 切割方案里的一段：馏分类型和起止沸点（°C，左闭右开）
     slots: [fraction_type, cut_start, cut_end]
   ReactionRule:
     is_a: Thing
@@ -100,11 +109,13 @@ classes:
     slots: [version, applies_to, reactant, product, h2_nu, conversion, illustrative]
   ReactionProduct:
     is_a: Thing
+    description: 反应式右边的一项：产物组分和化学计量数
     slots: [species, nu]
 
   # ---- 出处 ----
   Agent:
     is_a: Thing
+    description: 执行计算运行的软件代理
     class_uri: prov:SoftwareAgent
   CalculationRun:
     is_a: Thing
@@ -113,22 +124,31 @@ classes:
 
 slots:
   id:
+    description: 对象标识；IRI 是 rfd 命名空间加 id
     identifier: true
     range: uriorcurie
   label:
     slot_uri: rdfs:label
-  formula: {}
+    description: 显示名称
+  formula:
+    description: 分子式，RDKit 从 SMILES 算出
   molar_mass:
+    description: 摩尔质量，RDKit 从 SMILES 算出
     range: double
     unit: {ucum_code: g/mol}
   sulfur_mass_fraction:
+    description: 硫质量分数（0–1），由分子式算出
     range: double
     minimum_value: 0
     maximum_value: 1
-  smiles: {}
-  representative_smiles: {}
-  inchikey: {}
-  cas: {}
+  smiles:
+    description: 显式分子的 SMILES
+  representative_smiles:
+    description: 集总代表分子的 SMILES
+  inchikey:
+    description: 显式分子的 InChIKey，RDKit 从 SMILES 算出
+  cas:
+    description: 显式分子的 CAS 号，chemicals 库按 InChIKey 查到
   chebi_xref:
     slot_uri: oboInOwl:hasDbXref
     range: uriorcurie
@@ -137,147 +157,197 @@ slots:
     range: uriorcurie
     description: 同系物，SKOS 概念 rfd:series-<代码>
   carbon_number:
+    description: 碳数
     range: integer
   representation:
     range: uriorcurie
     description: 分子表示方法，SKOS 概念 rfd:representation-<代码>
   approximate:
+    description: 物性是否近似：集总的物性取自代表分子，为真
     range: boolean
   boiling_point:
+    description: 正常沸点的性质值
     range: PropertyValue
   received_on:
+    description: 收样日期
     range: date
-  lab: {}
-  analyst: {}
+  lab:
+    description: 实验室（角色名）
+  analyst:
+    description: 分析员（角色名）
   fraction_type:
     range: uriorcurie
     description: 馏分类型，SKOS 概念 rfd:fraction-<代码>
   basis_mass_kg:
+    description: 质量，kg，以每加工 100 kg 原油为基准
     range: double
   from_sample:
+    description: 原油物流来自的样品
     range: CrudeSample
   generated_by:
     slot_uri: prov:wasGeneratedBy
+    description: 生成它的计算运行
     range: CalculationRun
   of_stream:
+    description: 这版组成所属的物流
     range: Stream
   version:
+    description: 版本号，从 1 起
     range: integer
   is_current:
+    description: 是否当前版本：没有更新的版本修订它
     range: boolean
   was_revision_of:
     slot_uri: prov:wasRevisionOf
+    description: 这版组成修订的上一版
     range: Composition
   entry:
+    description: 组成里的各条
     range: CompositionEntry
     multivalued: true
     inlined: false
   species:
+    description: 组分
     range: Species
   mass_fraction:
+    description: 质量分数（0–1）
     range: double
     minimum_value: 0
     maximum_value: 1
   subject:
     slot_uri: sosa:hasFeatureOfInterest
+    description: 性质值描述的对象：物流或组分
     range: Thing
   property:
     slot_uri: sosa:observedProperty
+    description: 性质值对应的可观测性质
     range: ObservableProperty
   value:
     slot_uri: sosa:hasSimpleResult
+    description: 数值，单位见 unit
     range: double
   unit:
     slot_uri: qudt:unit
+    description: QUDT 单位（unit:PERCENT 或 unit:DEG_C）
     range: uriorcurie
   origin:
+    description: 值从哪来：实测、计算、查表或估算
     range: OriginEnum
   procedure:
     slot_uri: sosa:usedProcedure
+    description: 实测值用的方法版本；查表或估算值的数据源
     range: Procedure
   run:
     slot_uri: prov:wasInformedBy
+    description: 计算值所在的计算运行
     range: CalculationRun
   date:
+    description: 测定日期
     range: date
   comparison_tolerance:
+    description: 计算值和实测值的允许偏差，绝对值，单位同性质本身（R6、CQ4）
     range: double
   status:
+    description: 方法版本的状态
     range: EditionStatusEnum
   supersedes:
+    description: 这一版全部代替的旧版本
     range: MethodEdition
-  source: {}
+  source:
+    description: 核对这条方法版本的一手来源和核对日期
   unit_type:
+    description: 装置类型
     range: UnitTypeEnum
   inlet:
+    description: 进装置的物流
     range: Stream
     multivalued: true
   outlet:
+    description: 出装置的物流
     range: Stream
     multivalued: true
   illustrative:
+    description: 参数是否为示意值
     range: boolean
   cut:
+    description: 切割方案的各段
     range: Cut
     multivalued: true
     inlined: false
   cut_start:
+    description: 本段起始沸点，°C，含；首段为空
     range: double
   cut_end:
+    description: 本段终止沸点，°C，不含；末段为空
     range: double
   applies_to:
     range: uriorcurie
     description: 系列概念（rfd:series-<代码>）或组分
   reactant:
+    description: 反应物组分
     range: Species
   product:
+    description: 反应产物：组分和化学计量数
     range: ReactionProduct
     multivalued: true
     inlined: false
   h2_nu:
+    description: 每个反应物分子消耗的氢气分子数
     range: integer
   nu:
+    description: 化学计量数
     range: integer
   conversion:
+    description: 转化率（0–1），合成参数
     range: double
     minimum_value: 0
     maximum_value: 1
   kind:
+    description: 运行类型
     range: RunKindEnum
   used:
     slot_uri: prov:used
+    description: 运行用到的输入：组成、规则、实测值等
     range: Thing
     multivalued: true
   generated:
     slot_uri: prov:generated
+    description: 运行生成的组成和性质值
     range: Thing
     multivalued: true
   started_at:
     slot_uri: prov:startedAtTime
+    description: 运行开始时间，取自配置，保证可复现
     range: datetime
   agent:
     slot_uri: prov:wasAssociatedWith
+    description: 执行运行的软件代理
     range: Agent
-  code_version: {}
+  code_version:
+    description: 运行时管线代码的 git 短哈希
 
 enums:
   OriginEnum:
+    description: 性质值的来源：measured 实测，calculated 计算，reference 查表，estimated 估算
     permissible_values:
       measured: {}
       calculated: {}
       reference: {}
       estimated: {}
   EditionStatusEnum:
+    description: 方法版本状态：current 现行，superseded 被新版全部代替，withdrawn 废止且没有新版
     permissible_values:
       current: {}
       superseded: {}
       withdrawn: {}
   UnitTypeEnum:
+    description: 装置类型：CDU 常压蒸馏，HDS 加氢脱硫，BLENDER 调和
     permissible_values:
       CDU: {}
       HDS: {}
       BLENDER: {}
   RunKindEnum:
+    description: 计算运行类型：cut 切割，hds 加氢脱硫，blend 调和，correction 校正
     permissible_values:
       cut: {}
       hds: {}

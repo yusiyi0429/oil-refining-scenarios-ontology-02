@@ -96,6 +96,9 @@ linkml_meta = LinkMLMeta({'default_prefix': 'rfd',
      'title': '炼油场景本体 demo（分子层面 · 工艺流程 · 出处）'} )
 
 class OriginEnum(str, Enum):
+    """
+    性质值的来源：measured 实测，calculated 计算，reference 查表，estimated 估算
+    """
     measured = "measured"
     calculated = "calculated"
     reference = "reference"
@@ -103,18 +106,27 @@ class OriginEnum(str, Enum):
 
 
 class EditionStatusEnum(str, Enum):
+    """
+    方法版本状态：current 现行，superseded 被新版全部代替，withdrawn 废止且没有新版
+    """
     current = "current"
     superseded = "superseded"
     withdrawn = "withdrawn"
 
 
 class UnitTypeEnum(str, Enum):
+    """
+    装置类型：CDU 常压蒸馏，HDS 加氢脱硫，BLENDER 调和
+    """
     CDU = "CDU"
     HDS = "HDS"
     BLENDER = "BLENDER"
 
 
 class RunKindEnum(str, Enum):
+    """
+    计算运行类型：cut 切割，hds 加氢脱硫，blend 调和，correction 校正
+    """
     cut = "cut"
     hds = "hds"
     blend = "blend"
@@ -123,10 +135,13 @@ class RunKindEnum(str, Enum):
 
 
 class Thing(ConfiguredBaseModel):
+    """
+    所有对象的抽象基类：id 和 label
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True, 'from_schema': 'https://example.org/refinery-demo'})
 
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class Species(Thing):
@@ -135,16 +150,16 @@ class Species(Thing):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True, 'from_schema': 'https://example.org/refinery-demo'})
 
-    formula: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    molar_mass: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
-    sulfur_mass_fraction: Optional[float] = Field(default=None, ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    formula: Optional[str] = Field(default=None, description="""分子式，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    molar_mass: Optional[float] = Field(default=None, description="""摩尔质量，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
+    sulfur_mass_fraction: Optional[float] = Field(default=None, description="""硫质量分数（0–1），由分子式算出""", ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     series: Optional[str] = Field(default=None, description="""同系物，SKOS 概念 rfd:series-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    carbon_number: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    approximate: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    carbon_number: Optional[int] = Field(default=None, description="""碳数""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    approximate: Optional[bool] = Field(default=None, description="""物性是否近似：集总的物性取自代表分子，为真""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     representation: Optional[str] = Field(default=None, description="""分子表示方法，SKOS 概念 rfd:representation-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    boiling_point: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    boiling_point: Optional[str] = Field(default=None, description="""正常沸点的性质值""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class DefinedMolecule(Species):
@@ -153,20 +168,20 @@ class DefinedMolecule(Species):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    smiles: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
-    inchikey: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
-    cas: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
+    smiles: Optional[str] = Field(default=None, description="""显式分子的 SMILES""", json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
+    inchikey: Optional[str] = Field(default=None, description="""显式分子的 InChIKey，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
+    cas: Optional[str] = Field(default=None, description="""显式分子的 CAS 号，chemicals 库按 InChIKey 查到""", json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule']} })
     chebi_xref: Optional[str] = Field(default=None, description="""ChEBI 里 InChIKey 相同的条目（obo:CHEBI_<编号>），只作交叉引用。谓词用 oboInOwl:hasDbXref 而不用 skos:exactMatch：显式分子是个体、ChEBI 条目是类，SKOS 映射属性会把两边都推成 skos:Concept""", json_schema_extra = { "linkml_meta": {'domain_of': ['DefinedMolecule'], 'slot_uri': 'oboInOwl:hasDbXref'} })
-    formula: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    molar_mass: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
-    sulfur_mass_fraction: Optional[float] = Field(default=None, ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    formula: Optional[str] = Field(default=None, description="""分子式，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    molar_mass: Optional[float] = Field(default=None, description="""摩尔质量，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
+    sulfur_mass_fraction: Optional[float] = Field(default=None, description="""硫质量分数（0–1），由分子式算出""", ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     series: Optional[str] = Field(default=None, description="""同系物，SKOS 概念 rfd:series-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    carbon_number: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    approximate: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    carbon_number: Optional[int] = Field(default=None, description="""碳数""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    approximate: Optional[bool] = Field(default=None, description="""物性是否近似：集总的物性取自代表分子，为真""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     representation: Optional[str] = Field(default=None, description="""分子表示方法，SKOS 概念 rfd:representation-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    boiling_point: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    boiling_point: Optional[str] = Field(default=None, description="""正常沸点的性质值""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class MolecularLump(Species):
@@ -175,38 +190,44 @@ class MolecularLump(Species):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    representative_smiles: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['MolecularLump']} })
-    formula: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    molar_mass: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
-    sulfur_mass_fraction: Optional[float] = Field(default=None, ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    representative_smiles: Optional[str] = Field(default=None, description="""集总代表分子的 SMILES""", json_schema_extra = { "linkml_meta": {'domain_of': ['MolecularLump']} })
+    formula: Optional[str] = Field(default=None, description="""分子式，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    molar_mass: Optional[float] = Field(default=None, description="""摩尔质量，RDKit 从 SMILES 算出""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species'], 'unit': {'ucum_code': 'g/mol'}} })
+    sulfur_mass_fraction: Optional[float] = Field(default=None, description="""硫质量分数（0–1），由分子式算出""", ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     series: Optional[str] = Field(default=None, description="""同系物，SKOS 概念 rfd:series-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    carbon_number: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    approximate: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    carbon_number: Optional[int] = Field(default=None, description="""碳数""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    approximate: Optional[bool] = Field(default=None, description="""物性是否近似：集总的物性取自代表分子，为真""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
     representation: Optional[str] = Field(default=None, description="""分子表示方法，SKOS 概念 rfd:representation-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    boiling_point: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    boiling_point: Optional[str] = Field(default=None, description="""正常沸点的性质值""", json_schema_extra = { "linkml_meta": {'domain_of': ['Species']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class CrudeSample(Thing):
+    """
+    原油样品（合成），记收样日期、实验室和分析员；实验室和分析员只用角色名
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    received_on: Optional[date] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample']} })
-    lab: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample', 'PropertyValue']} })
-    analyst: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    received_on: Optional[date] = Field(default=None, description="""收样日期""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample']} })
+    lab: Optional[str] = Field(default=None, description="""实验室（角色名）""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample', 'PropertyValue']} })
+    analyst: Optional[str] = Field(default=None, description="""分析员（角色名）""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class Stream(Thing):
+    """
+    物流：一股物料，质量按每加工 100 kg 原油计；质量和生成它的运行取当前组成版本
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
     fraction_type: Optional[str] = Field(default=None, description="""馏分类型，SKOS 概念 rfd:fraction-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Cut']} })
-    basis_mass_kg: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition']} })
-    from_sample: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream']} })
-    generated_by: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition'], 'slot_uri': 'prov:wasGeneratedBy'} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    basis_mass_kg: Optional[float] = Field(default=None, description="""质量，kg，以每加工 100 kg 原油为基准""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition']} })
+    from_sample: Optional[str] = Field(default=None, description="""原油物流来自的样品""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream']} })
+    generated_by: Optional[str] = Field(default=None, description="""生成它的计算运行""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition'], 'slot_uri': 'prov:wasGeneratedBy'} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class Composition(Thing):
@@ -215,34 +236,40 @@ class Composition(Thing):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    of_stream: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
-    version: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
-    is_current: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
-    basis_mass_kg: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition']} })
-    was_revision_of: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition'], 'slot_uri': 'prov:wasRevisionOf'} })
-    generated_by: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition'], 'slot_uri': 'prov:wasGeneratedBy'} })
-    entry: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    of_stream: Optional[str] = Field(default=None, description="""这版组成所属的物流""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
+    version: Optional[int] = Field(default=None, description="""版本号，从 1 起""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
+    is_current: Optional[bool] = Field(default=None, description="""是否当前版本：没有更新的版本修订它""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
+    basis_mass_kg: Optional[float] = Field(default=None, description="""质量，kg，以每加工 100 kg 原油为基准""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition']} })
+    was_revision_of: Optional[str] = Field(default=None, description="""这版组成修订的上一版""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition'], 'slot_uri': 'prov:wasRevisionOf'} })
+    generated_by: Optional[str] = Field(default=None, description="""生成它的计算运行""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Composition'], 'slot_uri': 'prov:wasGeneratedBy'} })
+    entry: Optional[list[str]] = Field(default=None, description="""组成里的各条""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class CompositionEntry(Thing):
+    """
+    组成里的一条：一个组分和它的质量分数
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    species: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CompositionEntry', 'ReactionProduct']} })
-    mass_fraction: Optional[float] = Field(default=None, ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['CompositionEntry']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    species: Optional[str] = Field(default=None, description="""组分""", json_schema_extra = { "linkml_meta": {'domain_of': ['CompositionEntry', 'ReactionProduct']} })
+    mass_fraction: Optional[float] = Field(default=None, description="""质量分数（0–1）""", ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['CompositionEntry']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class ObservableProperty(Thing):
+    """
+    可观测性质（硫含量、收率、正常沸点、脱除硫）；R6 的对照阈值挂在这里
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'sosa:ObservableProperty',
          'from_schema': 'https://example.org/refinery-demo'})
 
-    unit: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ObservableProperty', 'PropertyValue'], 'slot_uri': 'qudt:unit'} })
-    comparison_tolerance: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ObservableProperty']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    unit: Optional[str] = Field(default=None, description="""QUDT 单位（unit:PERCENT 或 unit:DEG_C）""", json_schema_extra = { "linkml_meta": {'domain_of': ['ObservableProperty', 'PropertyValue'], 'slot_uri': 'qudt:unit'} })
+    comparison_tolerance: Optional[float] = Field(default=None, description="""计算值和实测值的允许偏差，绝对值，单位同性质本身（R6、CQ4）""", json_schema_extra = { "linkml_meta": {'domain_of': ['ObservableProperty']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class PropertyValue(Thing):
@@ -256,24 +283,27 @@ class PropertyValue(Thing):
                     'preconditions': {'slot_conditions': {'origin': {'equals_string': 'measured',
                                                                      'name': 'origin'}}}}]})
 
-    subject: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:hasFeatureOfInterest'} })
-    property: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:observedProperty'} })
-    value: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:hasSimpleResult'} })
-    unit: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ObservableProperty', 'PropertyValue'], 'slot_uri': 'qudt:unit'} })
-    origin: Optional[OriginEnum] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue']} })
-    procedure: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:usedProcedure'} })
-    run: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'prov:wasInformedBy'} })
-    lab: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample', 'PropertyValue']} })
-    date: Optional[date] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    subject: Optional[str] = Field(default=None, description="""性质值描述的对象：物流或组分""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:hasFeatureOfInterest'} })
+    property: Optional[str] = Field(default=None, description="""性质值对应的可观测性质""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:observedProperty'} })
+    value: Optional[float] = Field(default=None, description="""数值，单位见 unit""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:hasSimpleResult'} })
+    unit: Optional[str] = Field(default=None, description="""QUDT 单位（unit:PERCENT 或 unit:DEG_C）""", json_schema_extra = { "linkml_meta": {'domain_of': ['ObservableProperty', 'PropertyValue'], 'slot_uri': 'qudt:unit'} })
+    origin: Optional[OriginEnum] = Field(default=None, description="""值从哪来：实测、计算、查表或估算""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue']} })
+    procedure: Optional[str] = Field(default=None, description="""实测值用的方法版本；查表或估算值的数据源""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'sosa:usedProcedure'} })
+    run: Optional[str] = Field(default=None, description="""计算值所在的计算运行""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue'], 'slot_uri': 'prov:wasInformedBy'} })
+    lab: Optional[str] = Field(default=None, description="""实验室（角色名）""", json_schema_extra = { "linkml_meta": {'domain_of': ['CrudeSample', 'PropertyValue']} })
+    date: Optional[date] = Field(default=None, description="""测定日期""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertyValue']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class Procedure(Thing):
+    """
+    性质值依据的流程：测试方法版本或数据源
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'abstract': True, 'from_schema': 'https://example.org/refinery-demo'})
 
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class MethodEdition(Procedure):
@@ -282,11 +312,11 @@ class MethodEdition(Procedure):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    status: Optional[EditionStatusEnum] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['MethodEdition']} })
-    supersedes: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['MethodEdition']} })
-    source: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['MethodEdition']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    status: Optional[EditionStatusEnum] = Field(default=None, description="""方法版本的状态""", json_schema_extra = { "linkml_meta": {'domain_of': ['MethodEdition']} })
+    supersedes: Optional[str] = Field(default=None, description="""这一版全部代替的旧版本""", json_schema_extra = { "linkml_meta": {'domain_of': ['MethodEdition']} })
+    source: Optional[str] = Field(default=None, description="""核对这条方法版本的一手来源和核对日期""", json_schema_extra = { "linkml_meta": {'domain_of': ['MethodEdition']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class DataSource(Procedure):
@@ -295,38 +325,47 @@ class DataSource(Procedure):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class ProcessUnit(Thing):
+    """
+    装置：进出它的物流
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    unit_type: Optional[UnitTypeEnum] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ProcessUnit']} })
-    inlet: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ProcessUnit']} })
-    outlet: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ProcessUnit']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    unit_type: Optional[UnitTypeEnum] = Field(default=None, description="""装置类型""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProcessUnit']} })
+    inlet: Optional[list[str]] = Field(default=None, description="""进装置的物流""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProcessUnit']} })
+    outlet: Optional[list[str]] = Field(default=None, description="""出装置的物流""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProcessUnit']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class CutScheme(Thing):
+    """
+    切割方案：按正常沸点把组分分到各馏分；切割点是示意值
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    version: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
-    illustrative: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CutScheme', 'ReactionRule']} })
-    cut: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CutScheme']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    version: Optional[int] = Field(default=None, description="""版本号，从 1 起""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
+    illustrative: Optional[bool] = Field(default=None, description="""参数是否为示意值""", json_schema_extra = { "linkml_meta": {'domain_of': ['CutScheme', 'ReactionRule']} })
+    cut: Optional[list[str]] = Field(default=None, description="""切割方案的各段""", json_schema_extra = { "linkml_meta": {'domain_of': ['CutScheme']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class Cut(Thing):
+    """
+    切割方案里的一段：馏分类型和起止沸点（°C，左闭右开）
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
     fraction_type: Optional[str] = Field(default=None, description="""馏分类型，SKOS 概念 rfd:fraction-<代码>""", json_schema_extra = { "linkml_meta": {'domain_of': ['Stream', 'Cut']} })
-    cut_start: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Cut']} })
-    cut_end: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Cut']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    cut_start: Optional[float] = Field(default=None, description="""本段起始沸点，°C，含；首段为空""", json_schema_extra = { "linkml_meta": {'domain_of': ['Cut']} })
+    cut_end: Optional[float] = Field(default=None, description="""本段终止沸点，°C，不含；末段为空""", json_schema_extra = { "linkml_meta": {'domain_of': ['Cut']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class ReactionRule(Thing):
@@ -335,32 +374,38 @@ class ReactionRule(Thing):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    version: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
+    version: Optional[int] = Field(default=None, description="""版本号，从 1 起""", json_schema_extra = { "linkml_meta": {'domain_of': ['Composition', 'CutScheme', 'ReactionRule']} })
     applies_to: Optional[str] = Field(default=None, description="""系列概念（rfd:series-<代码>）或组分""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
-    reactant: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
-    product: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
-    h2_nu: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
-    conversion: Optional[float] = Field(default=None, ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
-    illustrative: Optional[bool] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CutScheme', 'ReactionRule']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    reactant: Optional[str] = Field(default=None, description="""反应物组分""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
+    product: Optional[list[str]] = Field(default=None, description="""反应产物：组分和化学计量数""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
+    h2_nu: Optional[int] = Field(default=None, description="""每个反应物分子消耗的氢气分子数""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
+    conversion: Optional[float] = Field(default=None, description="""转化率（0–1），合成参数""", ge=0, le=1, json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionRule']} })
+    illustrative: Optional[bool] = Field(default=None, description="""参数是否为示意值""", json_schema_extra = { "linkml_meta": {'domain_of': ['CutScheme', 'ReactionRule']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class ReactionProduct(Thing):
+    """
+    反应式右边的一项：产物组分和化学计量数
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    species: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CompositionEntry', 'ReactionProduct']} })
-    nu: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionProduct']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    species: Optional[str] = Field(default=None, description="""组分""", json_schema_extra = { "linkml_meta": {'domain_of': ['CompositionEntry', 'ReactionProduct']} })
+    nu: Optional[int] = Field(default=None, description="""化学计量数""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReactionProduct']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class Agent(Thing):
+    """
+    执行计算运行的软件代理
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'prov:SoftwareAgent',
          'from_schema': 'https://example.org/refinery-demo'})
 
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 class CalculationRun(Thing):
@@ -369,14 +414,14 @@ class CalculationRun(Thing):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://example.org/refinery-demo'})
 
-    kind: Optional[RunKindEnum] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun']} })
-    used: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:used'} })
-    generated: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:generated'} })
-    started_at: Optional[datetime ] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:startedAtTime'} })
-    agent: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:wasAssociatedWith'} })
-    code_version: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun']} })
-    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
+    kind: Optional[RunKindEnum] = Field(default=None, description="""运行类型""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun']} })
+    used: Optional[list[str]] = Field(default=None, description="""运行用到的输入：组成、规则、实测值等""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:used'} })
+    generated: Optional[list[str]] = Field(default=None, description="""运行生成的组成和性质值""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:generated'} })
+    started_at: Optional[datetime ] = Field(default=None, description="""运行开始时间，取自配置，保证可复现""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:startedAtTime'} })
+    agent: Optional[str] = Field(default=None, description="""执行运行的软件代理""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun'], 'slot_uri': 'prov:wasAssociatedWith'} })
+    code_version: Optional[str] = Field(default=None, description="""运行时管线代码的 git 短哈希""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalculationRun']} })
+    id: str = Field(default=..., description="""对象标识；IRI 是 rfd 命名空间加 id""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing']} })
+    label: Optional[str] = Field(default=None, description="""显示名称""", json_schema_extra = { "linkml_meta": {'domain_of': ['Thing'], 'slot_uri': 'rdfs:label'} })
 
 
 # Model rebuild

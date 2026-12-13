@@ -2,12 +2,14 @@
     "$defs": {
         "Agent": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u6267\u884c\u8ba1\u7b97\u8fd0\u884c\u7684\u8f6f\u4ef6\u4ee3\u7406",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -25,18 +27,21 @@
             "description": "\u4e00\u6b21\u8ba1\u7b97\u8fd0\u884c\uff08prov:Activity\uff09",
             "properties": {
                 "agent": {
+                    "description": "\u6267\u884c\u8fd0\u884c\u7684\u8f6f\u4ef6\u4ee3\u7406",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "code_version": {
+                    "description": "\u8fd0\u884c\u65f6\u7ba1\u7ebf\u4ee3\u7801\u7684 git \u77ed\u54c8\u5e0c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "generated": {
+                    "description": "\u8fd0\u884c\u751f\u6210\u7684\u7ec4\u6210\u548c\u6027\u8d28\u503c",
                     "items": {
                         "type": "string"
                     },
@@ -46,6 +51,7 @@
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "kind": {
@@ -56,15 +62,18 @@
                         {
                             "type": "null"
                         }
-                    ]
+                    ],
+                    "description": "\u8fd0\u884c\u7c7b\u578b"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "started_at": {
+                    "description": "\u8fd0\u884c\u5f00\u59cb\u65f6\u95f4\uff0c\u53d6\u81ea\u914d\u7f6e\uff0c\u4fdd\u8bc1\u53ef\u590d\u73b0",
                     "format": "date-time",
                     "type": [
                         "string",
@@ -72,6 +81,7 @@
                     ]
                 },
                 "used": {
+                    "description": "\u8fd0\u884c\u7528\u5230\u7684\u8f93\u5165\uff1a\u7ec4\u6210\u3001\u89c4\u5219\u3001\u5b9e\u6d4b\u503c\u7b49",
                     "items": {
                         "type": "string"
                     },
@@ -92,12 +102,14 @@
             "description": "\u67d0\u7269\u6d41\u67d0\u4e00\u7248\u7684\u7ec4\u6210\uff1b\u6309\u7248\u672c\u5b58\uff0c\u4e0d\u8986\u76d6",
             "properties": {
                 "basis_mass_kg": {
+                    "description": "\u8d28\u91cf\uff0ckg\uff0c\u4ee5\u6bcf\u52a0\u5de5 100 kg \u539f\u6cb9\u4e3a\u57fa\u51c6",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
                 "entry": {
+                    "description": "\u7ec4\u6210\u91cc\u7684\u5404\u6761",
                     "items": {
                         "type": "string"
                     },
@@ -107,39 +119,46 @@
                     ]
                 },
                 "generated_by": {
+                    "description": "\u751f\u6210\u5b83\u7684\u8ba1\u7b97\u8fd0\u884c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "is_current": {
+                    "description": "\u662f\u5426\u5f53\u524d\u7248\u672c\uff1a\u6ca1\u6709\u66f4\u65b0\u7684\u7248\u672c\u4fee\u8ba2\u5b83",
                     "type": [
                         "boolean",
                         "null"
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "of_stream": {
+                    "description": "\u8fd9\u7248\u7ec4\u6210\u6240\u5c5e\u7684\u7269\u6d41",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "version": {
+                    "description": "\u7248\u672c\u53f7\uff0c\u4ece 1 \u8d77",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "was_revision_of": {
+                    "description": "\u8fd9\u7248\u7ec4\u6210\u4fee\u8ba2\u7684\u4e0a\u4e00\u7248",
                     "type": [
                         "string",
                         "null"
@@ -154,18 +173,21 @@
         },
         "CompositionEntry": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u7ec4\u6210\u91cc\u7684\u4e00\u6761\uff1a\u4e00\u4e2a\u7ec4\u5206\u548c\u5b83\u7684\u8d28\u91cf\u5206\u6570",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "mass_fraction": {
+                    "description": "\u8d28\u91cf\u5206\u6570\uff080\u20131\uff09",
                     "maximum": 1,
                     "minimum": 0,
                     "type": [
@@ -174,6 +196,7 @@
                     ]
                 },
                 "species": {
+                    "description": "\u7ec4\u5206",
                     "type": [
                         "string",
                         "null"
@@ -188,30 +211,35 @@
         },
         "CrudeSample": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u539f\u6cb9\u6837\u54c1\uff08\u5408\u6210\uff09\uff0c\u8bb0\u6536\u6837\u65e5\u671f\u3001\u5b9e\u9a8c\u5ba4\u548c\u5206\u6790\u5458\uff1b\u5b9e\u9a8c\u5ba4\u548c\u5206\u6790\u5458\u53ea\u7528\u89d2\u8272\u540d",
             "properties": {
                 "analyst": {
+                    "description": "\u5206\u6790\u5458\uff08\u89d2\u8272\u540d\uff09",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "lab": {
+                    "description": "\u5b9e\u9a8c\u5ba4\uff08\u89d2\u8272\u540d\uff09",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "received_on": {
+                    "description": "\u6536\u6837\u65e5\u671f",
                     "format": "date",
                     "type": [
                         "string",
@@ -227,15 +255,17 @@
         },
         "Cut": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u5207\u5272\u65b9\u6848\u91cc\u7684\u4e00\u6bb5\uff1a\u998f\u5206\u7c7b\u578b\u548c\u8d77\u6b62\u6cb8\u70b9\uff08\u00b0C\uff0c\u5de6\u95ed\u53f3\u5f00\uff09",
             "properties": {
                 "cut_end": {
+                    "description": "\u672c\u6bb5\u7ec8\u6b62\u6cb8\u70b9\uff0c\u00b0C\uff0c\u4e0d\u542b\uff1b\u672b\u6bb5\u4e3a\u7a7a",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
                 "cut_start": {
+                    "description": "\u672c\u6bb5\u8d77\u59cb\u6cb8\u70b9\uff0c\u00b0C\uff0c\u542b\uff1b\u9996\u6bb5\u4e3a\u7a7a",
                     "type": [
                         "number",
                         "null"
@@ -249,9 +279,11 @@
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -266,9 +298,10 @@
         },
         "CutScheme": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u5207\u5272\u65b9\u6848\uff1a\u6309\u6b63\u5e38\u6cb8\u70b9\u628a\u7ec4\u5206\u5206\u5230\u5404\u998f\u5206\uff1b\u5207\u5272\u70b9\u662f\u793a\u610f\u503c",
             "properties": {
                 "cut": {
+                    "description": "\u5207\u5272\u65b9\u6848\u7684\u5404\u6bb5",
                     "items": {
                         "type": "string"
                     },
@@ -278,21 +311,25 @@
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "illustrative": {
+                    "description": "\u53c2\u6570\u662f\u5426\u4e3a\u793a\u610f\u503c",
                     "type": [
                         "boolean",
                         "null"
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "version": {
+                    "description": "\u7248\u672c\u53f7\uff0c\u4ece 1 \u8d77",
                     "type": [
                         "integer",
                         "null"
@@ -310,9 +347,11 @@
             "description": "\u67e5\u8868\u6216\u4f30\u7b97\u7269\u6027\u7684\u6570\u636e\u6e90\uff08chemicals \u5e93\u7684\u65b9\u6cd5\u540d\u3001JOBACK\u3001\u7cfb\u5217\u5185\u63d2\u503c\uff09",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -330,24 +369,28 @@
             "description": "\u663e\u5f0f\u5206\u5b50",
             "properties": {
                 "approximate": {
+                    "description": "\u7269\u6027\u662f\u5426\u8fd1\u4f3c\uff1a\u96c6\u603b\u7684\u7269\u6027\u53d6\u81ea\u4ee3\u8868\u5206\u5b50\uff0c\u4e3a\u771f",
                     "type": [
                         "boolean",
                         "null"
                     ]
                 },
                 "boiling_point": {
+                    "description": "\u6b63\u5e38\u6cb8\u70b9\u7684\u6027\u8d28\u503c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "carbon_number": {
+                    "description": "\u78b3\u6570",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "cas": {
+                    "description": "\u663e\u5f0f\u5206\u5b50\u7684 CAS \u53f7\uff0cchemicals \u5e93\u6309 InChIKey \u67e5\u5230",
                     "type": [
                         "string",
                         "null"
@@ -361,27 +404,32 @@
                     ]
                 },
                 "formula": {
+                    "description": "\u5206\u5b50\u5f0f\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "inchikey": {
+                    "description": "\u663e\u5f0f\u5206\u5b50\u7684 InChIKey\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "molar_mass": {
+                    "description": "\u6469\u5c14\u8d28\u91cf\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "number",
                         "null"
@@ -402,12 +450,14 @@
                     ]
                 },
                 "smiles": {
+                    "description": "\u663e\u5f0f\u5206\u5b50\u7684 SMILES",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "sulfur_mass_fraction": {
+                    "description": "\u786b\u8d28\u91cf\u5206\u6570\uff080\u20131\uff09\uff0c\u7531\u5206\u5b50\u5f0f\u7b97\u51fa",
                     "maximum": 1,
                     "minimum": 0,
                     "type": [
@@ -423,7 +473,7 @@
             "type": "object"
         },
         "EditionStatusEnum": {
-            "description": "",
+            "description": "\u65b9\u6cd5\u7248\u672c\u72b6\u6001\uff1acurrent \u73b0\u884c\uff0csuperseded \u88ab\u65b0\u7248\u5168\u90e8\u4ee3\u66ff\uff0cwithdrawn \u5e9f\u6b62\u4e14\u6ca1\u6709\u65b0\u7248",
             "enum": [
                 "current",
                 "superseded",
@@ -437,15 +487,18 @@
             "description": "\u6d4b\u8bd5\u65b9\u6cd5\u7684\u4e00\u4e2a\u7248\u672c",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "source": {
+                    "description": "\u6838\u5bf9\u8fd9\u6761\u65b9\u6cd5\u7248\u672c\u7684\u4e00\u624b\u6765\u6e90\u548c\u6838\u5bf9\u65e5\u671f",
                     "type": [
                         "string",
                         "null"
@@ -459,9 +512,11 @@
                         {
                             "type": "null"
                         }
-                    ]
+                    ],
+                    "description": "\u65b9\u6cd5\u7248\u672c\u7684\u72b6\u6001"
                 },
                 "supersedes": {
+                    "description": "\u8fd9\u4e00\u7248\u5168\u90e8\u4ee3\u66ff\u7684\u65e7\u7248\u672c",
                     "type": [
                         "string",
                         "null"
@@ -479,39 +534,46 @@
             "description": "\u96c6\u603b\uff1a\u540c\u7cfb\u7269 \u00d7 \u78b3\u6570\u7684\u4e00\u683c\uff1b\u7269\u6027\u53d6\u81ea\u4ee3\u8868\u5206\u5b50\uff0c\u8fd1\u4f3c",
             "properties": {
                 "approximate": {
+                    "description": "\u7269\u6027\u662f\u5426\u8fd1\u4f3c\uff1a\u96c6\u603b\u7684\u7269\u6027\u53d6\u81ea\u4ee3\u8868\u5206\u5b50\uff0c\u4e3a\u771f",
                     "type": [
                         "boolean",
                         "null"
                     ]
                 },
                 "boiling_point": {
+                    "description": "\u6b63\u5e38\u6cb8\u70b9\u7684\u6027\u8d28\u503c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "carbon_number": {
+                    "description": "\u78b3\u6570",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "formula": {
+                    "description": "\u5206\u5b50\u5f0f\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "molar_mass": {
+                    "description": "\u6469\u5c14\u8d28\u91cf\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "number",
                         "null"
@@ -525,6 +587,7 @@
                     ]
                 },
                 "representative_smiles": {
+                    "description": "\u96c6\u603b\u4ee3\u8868\u5206\u5b50\u7684 SMILES",
                     "type": [
                         "string",
                         "null"
@@ -538,6 +601,7 @@
                     ]
                 },
                 "sulfur_mass_fraction": {
+                    "description": "\u786b\u8d28\u91cf\u5206\u6570\uff080\u20131\uff09\uff0c\u7531\u5206\u5b50\u5f0f\u7b97\u51fa",
                     "maximum": 1,
                     "minimum": 0,
                     "type": [
@@ -554,24 +618,28 @@
         },
         "ObservableProperty": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u53ef\u89c2\u6d4b\u6027\u8d28\uff08\u786b\u542b\u91cf\u3001\u6536\u7387\u3001\u6b63\u5e38\u6cb8\u70b9\u3001\u8131\u9664\u786b\uff09\uff1bR6 \u7684\u5bf9\u7167\u9608\u503c\u6302\u5728\u8fd9\u91cc",
             "properties": {
                 "comparison_tolerance": {
+                    "description": "\u8ba1\u7b97\u503c\u548c\u5b9e\u6d4b\u503c\u7684\u5141\u8bb8\u504f\u5dee\uff0c\u7edd\u5bf9\u503c\uff0c\u5355\u4f4d\u540c\u6027\u8d28\u672c\u8eab\uff08R6\u3001CQ4\uff09",
                     "type": [
                         "number",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "unit": {
+                    "description": "QUDT \u5355\u4f4d\uff08unit:PERCENT \u6216 unit:DEG_C\uff09",
                     "type": [
                         "string",
                         "null"
@@ -585,7 +653,7 @@
             "type": "object"
         },
         "OriginEnum": {
-            "description": "",
+            "description": "\u6027\u8d28\u503c\u7684\u6765\u6e90\uff1ameasured \u5b9e\u6d4b\uff0ccalculated \u8ba1\u7b97\uff0creference \u67e5\u8868\uff0cestimated \u4f30\u7b97",
             "enum": [
                 "measured",
                 "calculated",
@@ -597,12 +665,14 @@
         },
         "Procedure": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u6027\u8d28\u503c\u4f9d\u636e\u7684\u6d41\u7a0b\uff1a\u6d4b\u8bd5\u65b9\u6cd5\u7248\u672c\u6216\u6570\u636e\u6e90",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -617,12 +687,14 @@
         },
         "ProcessUnit": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u88c5\u7f6e\uff1a\u8fdb\u51fa\u5b83\u7684\u7269\u6d41",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "inlet": {
+                    "description": "\u8fdb\u88c5\u7f6e\u7684\u7269\u6d41",
                     "items": {
                         "type": "string"
                     },
@@ -632,12 +704,14 @@
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "outlet": {
+                    "description": "\u51fa\u88c5\u7f6e\u7684\u7269\u6d41",
                     "items": {
                         "type": "string"
                     },
@@ -654,7 +728,8 @@
                         {
                             "type": "null"
                         }
-                    ]
+                    ],
+                    "description": "\u88c5\u7f6e\u7c7b\u578b"
                 }
             },
             "required": [
@@ -678,6 +753,7 @@
             },
             "properties": {
                 "date": {
+                    "description": "\u6d4b\u5b9a\u65e5\u671f",
                     "format": "date",
                     "type": [
                         "string",
@@ -685,15 +761,18 @@
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "lab": {
+                    "description": "\u5b9e\u9a8c\u5ba4\uff08\u89d2\u8272\u540d\uff09",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -707,39 +786,46 @@
                         {
                             "type": "null"
                         }
-                    ]
+                    ],
+                    "description": "\u503c\u4ece\u54ea\u6765\uff1a\u5b9e\u6d4b\u3001\u8ba1\u7b97\u3001\u67e5\u8868\u6216\u4f30\u7b97"
                 },
                 "procedure": {
+                    "description": "\u5b9e\u6d4b\u503c\u7528\u7684\u65b9\u6cd5\u7248\u672c\uff1b\u67e5\u8868\u6216\u4f30\u7b97\u503c\u7684\u6570\u636e\u6e90",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "property": {
+                    "description": "\u6027\u8d28\u503c\u5bf9\u5e94\u7684\u53ef\u89c2\u6d4b\u6027\u8d28",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "run": {
+                    "description": "\u8ba1\u7b97\u503c\u6240\u5728\u7684\u8ba1\u7b97\u8fd0\u884c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "subject": {
+                    "description": "\u6027\u8d28\u503c\u63cf\u8ff0\u7684\u5bf9\u8c61\uff1a\u7269\u6d41\u6216\u7ec4\u5206",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "unit": {
+                    "description": "QUDT \u5355\u4f4d\uff08unit:PERCENT \u6216 unit:DEG_C\uff09",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "value": {
+                    "description": "\u6570\u503c\uff0c\u5355\u4f4d\u89c1 unit",
                     "type": [
                         "number",
                         "null"
@@ -762,24 +848,28 @@
         },
         "ReactionProduct": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u53cd\u5e94\u5f0f\u53f3\u8fb9\u7684\u4e00\u9879\uff1a\u4ea7\u7269\u7ec4\u5206\u548c\u5316\u5b66\u8ba1\u91cf\u6570",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "nu": {
+                    "description": "\u5316\u5b66\u8ba1\u91cf\u6570",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "species": {
+                    "description": "\u7ec4\u5206",
                     "type": [
                         "string",
                         "null"
@@ -804,6 +894,7 @@
                     ]
                 },
                 "conversion": {
+                    "description": "\u8f6c\u5316\u7387\uff080\u20131\uff09\uff0c\u5408\u6210\u53c2\u6570",
                     "maximum": 1,
                     "minimum": 0,
                     "type": [
@@ -812,27 +903,32 @@
                     ]
                 },
                 "h2_nu": {
+                    "description": "\u6bcf\u4e2a\u53cd\u5e94\u7269\u5206\u5b50\u6d88\u8017\u7684\u6c22\u6c14\u5206\u5b50\u6570",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "illustrative": {
+                    "description": "\u53c2\u6570\u662f\u5426\u4e3a\u793a\u610f\u503c",
                     "type": [
                         "boolean",
                         "null"
                     ]
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "product": {
+                    "description": "\u53cd\u5e94\u4ea7\u7269\uff1a\u7ec4\u5206\u548c\u5316\u5b66\u8ba1\u91cf\u6570",
                     "items": {
                         "type": "string"
                     },
@@ -842,12 +938,14 @@
                     ]
                 },
                 "reactant": {
+                    "description": "\u53cd\u5e94\u7269\u7ec4\u5206",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "version": {
+                    "description": "\u7248\u672c\u53f7\uff0c\u4ece 1 \u8d77",
                     "type": [
                         "integer",
                         "null"
@@ -861,7 +959,7 @@
             "type": "object"
         },
         "RunKindEnum": {
-            "description": "",
+            "description": "\u8ba1\u7b97\u8fd0\u884c\u7c7b\u578b\uff1acut \u5207\u5272\uff0chds \u52a0\u6c22\u8131\u786b\uff0cblend \u8c03\u548c\uff0ccorrection \u6821\u6b63",
             "enum": [
                 "cut",
                 "hds",
@@ -876,39 +974,46 @@
             "description": "\u7ec4\u5206\u3002\u5206\u5b50\u5f0f\u3001\u6469\u5c14\u8d28\u91cf\u3001\u786b\u8d28\u91cf\u5206\u6570\u7531 RDKit \u4ece SMILES \u7b97\u51fa\uff1b\u6cb8\u70b9\u8d70 PropertyValue\u3002",
             "properties": {
                 "approximate": {
+                    "description": "\u7269\u6027\u662f\u5426\u8fd1\u4f3c\uff1a\u96c6\u603b\u7684\u7269\u6027\u53d6\u81ea\u4ee3\u8868\u5206\u5b50\uff0c\u4e3a\u771f",
                     "type": [
                         "boolean",
                         "null"
                     ]
                 },
                 "boiling_point": {
+                    "description": "\u6b63\u5e38\u6cb8\u70b9\u7684\u6027\u8d28\u503c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "carbon_number": {
+                    "description": "\u78b3\u6570",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "formula": {
+                    "description": "\u5206\u5b50\u5f0f\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "molar_mass": {
+                    "description": "\u6469\u5c14\u8d28\u91cf\uff0cRDKit \u4ece SMILES \u7b97\u51fa",
                     "type": [
                         "number",
                         "null"
@@ -929,6 +1034,7 @@
                     ]
                 },
                 "sulfur_mass_fraction": {
+                    "description": "\u786b\u8d28\u91cf\u5206\u6570\uff080\u20131\uff09\uff0c\u7531\u5206\u5b50\u5f0f\u7b97\u51fa",
                     "maximum": 1,
                     "minimum": 0,
                     "type": [
@@ -945,9 +1051,10 @@
         },
         "Stream": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u7269\u6d41\uff1a\u4e00\u80a1\u7269\u6599\uff0c\u8d28\u91cf\u6309\u6bcf\u52a0\u5de5 100 kg \u539f\u6cb9\u8ba1\uff1b\u8d28\u91cf\u548c\u751f\u6210\u5b83\u7684\u8fd0\u884c\u53d6\u5f53\u524d\u7ec4\u6210\u7248\u672c",
             "properties": {
                 "basis_mass_kg": {
+                    "description": "\u8d28\u91cf\uff0ckg\uff0c\u4ee5\u6bcf\u52a0\u5de5 100 kg \u539f\u6cb9\u4e3a\u57fa\u51c6",
                     "type": [
                         "number",
                         "null"
@@ -961,21 +1068,25 @@
                     ]
                 },
                 "from_sample": {
+                    "description": "\u539f\u6cb9\u7269\u6d41\u6765\u81ea\u7684\u6837\u54c1",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "generated_by": {
+                    "description": "\u751f\u6210\u5b83\u7684\u8ba1\u7b97\u8fd0\u884c",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -990,12 +1101,14 @@
         },
         "Thing": {
             "additionalProperties": false,
-            "description": "",
+            "description": "\u6240\u6709\u5bf9\u8c61\u7684\u62bd\u8c61\u57fa\u7c7b\uff1aid \u548c label",
             "properties": {
                 "id": {
+                    "description": "\u5bf9\u8c61\u6807\u8bc6\uff1bIRI \u662f rfd \u547d\u540d\u7a7a\u95f4\u52a0 id",
                     "type": "string"
                 },
                 "label": {
+                    "description": "\u663e\u793a\u540d\u79f0",
                     "type": [
                         "string",
                         "null"
@@ -1009,7 +1122,7 @@
             "type": "object"
         },
         "UnitTypeEnum": {
-            "description": "",
+            "description": "\u88c5\u7f6e\u7c7b\u578b\uff1aCDU \u5e38\u538b\u84b8\u998f\uff0cHDS \u52a0\u6c22\u8131\u786b\uff0cBLENDER \u8c03\u548c",
             "enum": [
                 "CDU",
                 "HDS",

@@ -13,6 +13,7 @@
 @prefix pav: <http://purl.org/pav/> .
 qudt:unit a owl:ObjectProperty ;
 	rdfs:label "unit" ;
+	skos:definition "QUDT 单位（unit:PERCENT 或 unit:DEG_C）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 oboInOwl:hasDbXref a owl:ObjectProperty ;
 	rdfs:label "chebi_xref" ;
@@ -20,43 +21,53 @@ oboInOwl:hasDbXref a owl:ObjectProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rdfs:label a owl:DatatypeProperty ;
 	rdfs:label "label" ;
+	skos:definition "显示名称" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:SoftwareAgent a owl:Class ;
 	rdfs:label "Agent" ;
 	rdfs:subClassOf rfd:Thing ;
+	skos:definition "执行计算运行的软件代理" ;
 	skos:exactMatch rfd:Agent ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:generated a owl:ObjectProperty ;
 	rdfs:label "generated" ;
 	rdfs:range rfd:Thing ;
+	skos:definition "运行生成的组成和性质值" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:startedAtTime a owl:DatatypeProperty ;
 	rdfs:label "started_at" ;
 	rdfs:range xsd:dateTime ;
+	skos:definition "运行开始时间，取自配置，保证可复现" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:used a owl:ObjectProperty ;
 	rdfs:label "used" ;
 	rdfs:range rfd:Thing ;
+	skos:definition "运行用到的输入：组成、规则、实测值等" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:wasAssociatedWith a owl:ObjectProperty ;
 	rdfs:label "agent" ;
 	rdfs:range prov:SoftwareAgent ;
+	skos:definition "执行运行的软件代理" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:wasGeneratedBy a owl:ObjectProperty ;
 	rdfs:label "generated_by" ;
 	rdfs:range rfd:CalculationRun ;
+	skos:definition "生成它的计算运行" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:wasInformedBy a owl:ObjectProperty ;
 	rdfs:label "run" ;
 	rdfs:range rfd:CalculationRun ;
+	skos:definition "计算值所在的计算运行" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 prov:wasRevisionOf a owl:ObjectProperty ;
 	rdfs:label "was_revision_of" ;
 	rdfs:range rfd:Composition ;
+	skos:definition "这版组成修订的上一版" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:ObservableProperty a owl:Class ;
 	rdfs:label "ObservableProperty" ;
 	rdfs:subClassOf rfd:Thing , _:c14n20 , _:c14n38 , _:c14n40 ;
+	skos:definition "可观测性质（硫含量、收率、正常沸点、脱除硫）；R6 的对照阈值挂在这里" ;
 	skos:exactMatch rfd:ObservableProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:Observation a owl:Class ;
@@ -68,18 +79,22 @@ sosa:Observation a owl:Class ;
 sosa:hasFeatureOfInterest a owl:ObjectProperty ;
 	rdfs:label "subject" ;
 	rdfs:range rfd:Thing ;
+	skos:definition "性质值描述的对象：物流或组分" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:hasSimpleResult a owl:DatatypeProperty ;
 	rdfs:label "value" ;
 	rdfs:range xsd:double ;
+	skos:definition "数值，单位见 unit" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:observedProperty a owl:ObjectProperty ;
 	rdfs:label "property" ;
 	rdfs:range sosa:ObservableProperty ;
+	skos:definition "性质值对应的可观测性质" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 sosa:usedProcedure a owl:ObjectProperty ;
 	rdfs:label "procedure" ;
 	rdfs:range rfd:Procedure ;
+	skos:definition "实测值用的方法版本；查表或估算值的数据源" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 <https://example.org/refinery-demo.owl.ttl> dcterms:license "CC-BY-4.0" ;
 	dcterms:title "炼油场景本体 demo（分子层面 · 工艺流程 · 出处）" ;
@@ -100,18 +115,22 @@ rfd:Composition a owl:Class ;
 rfd:CompositionEntry a owl:Class ;
 	rdfs:label "CompositionEntry" ;
 	rdfs:subClassOf rfd:Thing , _:c14n112 , _:c14n52 , _:c14n91 ;
+	skos:definition "组成里的一条：一个组分和它的质量分数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:CrudeSample a owl:Class ;
 	rdfs:label "CrudeSample" ;
 	rdfs:subClassOf rfd:Thing , _:c14n19 , _:c14n3 , _:c14n79 ;
+	skos:definition "原油样品（合成），记收样日期、实验室和分析员；实验室和分析员只用角色名" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:Cut a owl:Class ;
 	rdfs:label "Cut" ;
 	rdfs:subClassOf rfd:Thing , _:c14n104 , _:c14n43 , _:c14n6 , _:c14n74 ;
+	skos:definition "切割方案里的一段：馏分类型和起止沸点（°C，左闭右开）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:CutScheme a owl:Class ;
 	rdfs:label "CutScheme" ;
 	rdfs:subClassOf rfd:Thing , _:c14n101 , _:c14n109 ;
+	skos:definition "切割方案：按正常沸点把组分分到各馏分；切割点是示意值" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:DataSource a owl:Class ;
 	rdfs:label "DataSource" ;
@@ -135,6 +154,7 @@ rfd:EditionStatusEnum\#withdrawn a owl:Class ;
 rfd:EditionStatusEnum a owl:Class ;
 	rdfs:label "EditionStatusEnum" ;
 	owl:unionOf _:c14n26 ;
+	skos:definition "方法版本状态：current 现行，superseded 被新版全部代替，withdrawn 废止且没有新版" ;
 	skos:inScheme <https://example.org/refinery-demo> ;
 	linkml:permissible_values rfd:EditionStatusEnum\#current , rfd:EditionStatusEnum\#superseded , rfd:EditionStatusEnum\#withdrawn .
 rfd:MethodEdition a owl:Class ;
@@ -162,19 +182,23 @@ rfd:OriginEnum\#reference a owl:Class ;
 rfd:OriginEnum a owl:Class ;
 	rdfs:label "OriginEnum" ;
 	owl:unionOf _:c14n32 ;
+	skos:definition "性质值的来源：measured 实测，calculated 计算，reference 查表，estimated 估算" ;
 	skos:inScheme <https://example.org/refinery-demo> ;
 	linkml:permissible_values rfd:OriginEnum\#calculated , rfd:OriginEnum\#estimated , rfd:OriginEnum\#measured , rfd:OriginEnum\#reference .
 rfd:Procedure a owl:Class ;
 	rdfs:label "Procedure" ;
 	rdfs:subClassOf rfd:Thing , _:c14n58 ;
+	skos:definition "性质值依据的流程：测试方法版本或数据源" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:ProcessUnit a owl:Class ;
 	rdfs:label "ProcessUnit" ;
 	rdfs:subClassOf rfd:Thing , _:c14n1 ;
+	skos:definition "装置：进出它的物流" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:ReactionProduct a owl:Class ;
 	rdfs:label "ReactionProduct" ;
 	rdfs:subClassOf rfd:Thing , _:c14n15 , _:c14n27 ;
+	skos:definition "反应式右边的一项：产物组分和化学计量数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:ReactionRule a owl:Class ;
 	rdfs:label "ReactionRule" ;
@@ -196,6 +220,7 @@ rfd:RunKindEnum\#hds a owl:Class ;
 rfd:RunKindEnum a owl:Class ;
 	rdfs:label "RunKindEnum" ;
 	owl:unionOf _:c14n39 ;
+	skos:definition "计算运行类型：cut 切割，hds 加氢脱硫，blend 调和，correction 校正" ;
 	skos:inScheme <https://example.org/refinery-demo> ;
 	linkml:permissible_values rfd:RunKindEnum\#blend , rfd:RunKindEnum\#correction , rfd:RunKindEnum\#cut , rfd:RunKindEnum\#hds .
 rfd:Species a owl:Class ;
@@ -206,10 +231,12 @@ rfd:Species a owl:Class ;
 rfd:Stream a owl:Class ;
 	rdfs:label "Stream" ;
 	rdfs:subClassOf rfd:Thing , _:c14n105 , _:c14n11 , _:c14n119 , _:c14n21 , _:c14n73 ;
+	skos:definition "物流：一股物料，质量按每加工 100 kg 原油计；质量和生成它的运行取当前组成版本" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:Thing a owl:Class ;
 	rdfs:label "Thing" ;
 	rdfs:subClassOf _:c14n106 , _:c14n13 , _:c14n28 , _:c14n37 ;
+	skos:definition "所有对象的抽象基类：id 和 label" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:UnitTypeEnum\#BLENDER a owl:Class ;
 	rdfs:label "BLENDER" ;
@@ -223,10 +250,12 @@ rfd:UnitTypeEnum\#HDS a owl:Class ;
 rfd:UnitTypeEnum a owl:Class ;
 	rdfs:label "UnitTypeEnum" ;
 	owl:unionOf _:c14n60 ;
+	skos:definition "装置类型：CDU 常压蒸馏，HDS 加氢脱硫，BLENDER 调和" ;
 	skos:inScheme <https://example.org/refinery-demo> ;
 	linkml:permissible_values rfd:UnitTypeEnum\#BLENDER , rfd:UnitTypeEnum\#CDU , rfd:UnitTypeEnum\#HDS .
 rfd:analyst a owl:DatatypeProperty ;
 	rdfs:label "analyst" ;
+	skos:definition "分析员（角色名）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:applies_to a owl:ObjectProperty ;
 	rdfs:label "applies_to" ;
@@ -235,55 +264,69 @@ rfd:applies_to a owl:ObjectProperty ;
 rfd:approximate a owl:DatatypeProperty ;
 	rdfs:label "approximate" ;
 	rdfs:range xsd:boolean ;
+	skos:definition "物性是否近似：集总的物性取自代表分子，为真" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:basis_mass_kg a owl:DatatypeProperty ;
 	rdfs:label "basis_mass_kg" ;
 	rdfs:range xsd:double ;
+	skos:definition "质量，kg，以每加工 100 kg 原油为基准" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:boiling_point a owl:ObjectProperty ;
 	rdfs:label "boiling_point" ;
 	rdfs:range sosa:Observation ;
+	skos:definition "正常沸点的性质值" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:carbon_number a owl:DatatypeProperty ;
 	rdfs:label "carbon_number" ;
 	rdfs:range xsd:integer ;
+	skos:definition "碳数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:cas a owl:DatatypeProperty ;
 	rdfs:label "cas" ;
+	skos:definition "显式分子的 CAS 号，chemicals 库按 InChIKey 查到" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:code_version a owl:DatatypeProperty ;
 	rdfs:label "code_version" ;
+	skos:definition "运行时管线代码的 git 短哈希" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:comparison_tolerance a owl:DatatypeProperty ;
 	rdfs:label "comparison_tolerance" ;
 	rdfs:range xsd:double ;
+	skos:definition "计算值和实测值的允许偏差，绝对值，单位同性质本身（R6、CQ4）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:conversion a owl:DatatypeProperty ;
 	rdfs:label "conversion" ;
 	rdfs:range _:c14n70 ;
+	skos:definition "转化率（0–1），合成参数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:cut a owl:ObjectProperty ;
 	rdfs:label "cut" ;
 	rdfs:range rfd:Cut ;
+	skos:definition "切割方案的各段" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:cut_end a owl:DatatypeProperty ;
 	rdfs:label "cut_end" ;
 	rdfs:range xsd:double ;
+	skos:definition "本段终止沸点，°C，不含；末段为空" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:cut_start a owl:DatatypeProperty ;
 	rdfs:label "cut_start" ;
 	rdfs:range xsd:double ;
+	skos:definition "本段起始沸点，°C，含；首段为空" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:date a owl:DatatypeProperty ;
 	rdfs:label "date" ;
 	rdfs:range xsd:date ;
+	skos:definition "测定日期" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:entry a owl:ObjectProperty ;
 	rdfs:label "entry" ;
 	rdfs:range rfd:CompositionEntry ;
+	skos:definition "组成里的各条" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:formula a owl:DatatypeProperty ;
 	rdfs:label "formula" ;
+	skos:definition "分子式，RDKit 从 SMILES 算出" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:fraction_type a owl:ObjectProperty ;
 	rdfs:label "fraction_type" ;
@@ -292,71 +335,89 @@ rfd:fraction_type a owl:ObjectProperty ;
 rfd:from_sample a owl:ObjectProperty ;
 	rdfs:label "from_sample" ;
 	rdfs:range rfd:CrudeSample ;
+	skos:definition "原油物流来自的样品" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:h2_nu a owl:DatatypeProperty ;
 	rdfs:label "h2_nu" ;
 	rdfs:range xsd:integer ;
+	skos:definition "每个反应物分子消耗的氢气分子数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:id a owl:ObjectProperty ;
 	rdfs:label "id" ;
+	skos:definition "对象标识；IRI 是 rfd 命名空间加 id" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:illustrative a owl:DatatypeProperty ;
 	rdfs:label "illustrative" ;
 	rdfs:range xsd:boolean ;
+	skos:definition "参数是否为示意值" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:inchikey a owl:DatatypeProperty ;
 	rdfs:label "inchikey" ;
+	skos:definition "显式分子的 InChIKey，RDKit 从 SMILES 算出" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:inlet a owl:ObjectProperty ;
 	rdfs:label "inlet" ;
 	rdfs:range rfd:Stream ;
+	skos:definition "进装置的物流" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:is_current a owl:DatatypeProperty ;
 	rdfs:label "is_current" ;
 	rdfs:range xsd:boolean ;
+	skos:definition "是否当前版本：没有更新的版本修订它" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:kind a owl:ObjectProperty ;
 	rdfs:label "kind" ;
 	rdfs:range rfd:RunKindEnum ;
+	skos:definition "运行类型" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:lab a owl:DatatypeProperty ;
 	rdfs:label "lab" ;
+	skos:definition "实验室（角色名）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:mass_fraction a owl:DatatypeProperty ;
 	rdfs:label "mass_fraction" ;
 	rdfs:range _:c14n12 ;
+	skos:definition "质量分数（0–1）" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:molar_mass a owl:DatatypeProperty ;
 	rdfs:label "molar_mass" ;
 	rdfs:range xsd:double ;
+	skos:definition "摩尔质量，RDKit 从 SMILES 算出" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:nu a owl:DatatypeProperty ;
 	rdfs:label "nu" ;
 	rdfs:range xsd:integer ;
+	skos:definition "化学计量数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:of_stream a owl:ObjectProperty ;
 	rdfs:label "of_stream" ;
 	rdfs:range rfd:Stream ;
+	skos:definition "这版组成所属的物流" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:origin a owl:ObjectProperty ;
 	rdfs:label "origin" ;
 	rdfs:range rfd:OriginEnum ;
+	skos:definition "值从哪来：实测、计算、查表或估算" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:outlet a owl:ObjectProperty ;
 	rdfs:label "outlet" ;
 	rdfs:range rfd:Stream ;
+	skos:definition "出装置的物流" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:product a owl:ObjectProperty ;
 	rdfs:label "product" ;
 	rdfs:range rfd:ReactionProduct ;
+	skos:definition "反应产物：组分和化学计量数" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:reactant a owl:ObjectProperty ;
 	rdfs:label "reactant" ;
 	rdfs:range rfd:Species ;
+	skos:definition "反应物组分" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:received_on a owl:DatatypeProperty ;
 	rdfs:label "received_on" ;
 	rdfs:range xsd:date ;
+	skos:definition "收样日期" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:representation a owl:ObjectProperty ;
 	rdfs:label "representation" ;
@@ -364,6 +425,7 @@ rfd:representation a owl:ObjectProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:representative_smiles a owl:DatatypeProperty ;
 	rdfs:label "representative_smiles" ;
+	skos:definition "集总代表分子的 SMILES" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:series a owl:ObjectProperty ;
 	rdfs:label "series" ;
@@ -371,33 +433,41 @@ rfd:series a owl:ObjectProperty ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:smiles a owl:DatatypeProperty ;
 	rdfs:label "smiles" ;
+	skos:definition "显式分子的 SMILES" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:source a owl:DatatypeProperty ;
 	rdfs:label "source" ;
+	skos:definition "核对这条方法版本的一手来源和核对日期" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:species a owl:ObjectProperty ;
 	rdfs:label "species" ;
 	rdfs:range rfd:Species ;
+	skos:definition "组分" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:status a owl:ObjectProperty ;
 	rdfs:label "status" ;
 	rdfs:range rfd:EditionStatusEnum ;
+	skos:definition "方法版本的状态" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:sulfur_mass_fraction a owl:DatatypeProperty ;
 	rdfs:label "sulfur_mass_fraction" ;
 	rdfs:range _:c14n113 ;
+	skos:definition "硫质量分数（0–1），由分子式算出" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:supersedes a owl:ObjectProperty ;
 	rdfs:label "supersedes" ;
 	rdfs:range rfd:MethodEdition ;
+	skos:definition "这一版全部代替的旧版本" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:unit_type a owl:ObjectProperty ;
 	rdfs:label "unit_type" ;
 	rdfs:range rfd:UnitTypeEnum ;
+	skos:definition "装置类型" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 rfd:version a owl:DatatypeProperty ;
 	rdfs:label "version" ;
 	rdfs:range xsd:integer ;
+	skos:definition "版本号，从 1 起" ;
 	skos:inScheme <https://example.org/refinery-demo> .
 _:c14n0 rdf:first rfd:EditionStatusEnum\#superseded ;
 	rdf:rest _:c14n59 .
