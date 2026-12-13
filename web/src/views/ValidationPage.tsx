@@ -1,25 +1,64 @@
-import { useMemo } from 'react';
-import type { ValidationDataset } from '../contract';
+import { Fragment, useMemo } from 'react';
+import type { ValidationDataset, ValidationRule } from '../contract';
 import { labelOf } from '../data';
-import { issuesOf } from '../issues';
+import { changesOf, issuesOf } from '../issues';
 import { useApp } from '../state';
 import { SEVERITY_LABEL, SeverityMark } from '../ui';
-import { IssueDetail } from './IssueCallouts';
+import { ChangeLine, IssueDetail } from './IssueCallouts';
 
 /** "bad-R6" → "R6"; good data is the baseline every bad dataset is read against */
 const columnLabel = (d: ValidationDataset) => (d.id === 'good' ? '好数据' : d.id.replace(/^bad-/, ''));
 const count = (d: ValidationDataset | undefined, rule: string) => d?.results.filter((r) => r.rule === rule).length ?? 0;
 
+const SHOWN_CONSTRAINTS = 4;
+
+/** How a rule checks: "sh:or · sh:hasValue", "SHACL-SPARQL · 复用 CQ4"; past four parameters the rest go to the tooltip. */
+function Check({ rule }: { rule: ValidationRule }) {
+  const names = rule.constraints.map((c) => (c === 'sh:sparql' ? 'SHACL-SPARQL' : c));
+  const parts = [...names.slice(0, SHOWN_CONSTRAINTS), ...(rule.reuses ? [`复用 ${rule.reuses.toUpperCase()}`] : [])];
+  const more = names.length - SHOWN_CONSTRAINTS;
+  return (
+    <span className="check" title={more > 0 ? names.join(' · ') : undefined}>
+      {parts.map((p, i) => (
+        <Fragment key={p}>
+          {i > 0 ? ' · ' : null}
+          <span className="token">{p}</span>
+        </Fragment>
+      ))}
+      {more > 0 ? <span className="muted"> +{more}</span> : null}
+    </span>
+  );
+}
+
+/** What a dataset changed against good data, read from its exported diff: the object, then the field's old → new. */
+function DiffCell({ dataset }: { dataset: ValidationDataset }) {
+  const { views, state } = useApp();
+  const ix = views(dataset.id, state.version).ix;
+  const changes = useMemo(() => changesOf(ix, dataset.diff), [ix, dataset.diff]);
+  if (changes.length === 0) return <span className="muted">—</span>;
+  return (
+    <span className="diff">
+      {changes.map((c, i) => (
+        <span key={i}>
+          {c.object !== undefined ? <span className="obj">{labelOf(ix, c.object)}</span> : null}
+          <ChangeLine change={c} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** Rules × datasets: what each dataset reports, and which of it is new against good data. */
 function Matrix() {
   const { validation, state, dispatch } = useApp();
   const good = validation.datasets.find((d) => d.id === 'good');
+  const on = (d: ValidationDataset) => (d.id === state.dataset ? 'on' : undefined);
   return (
     <div className="table-scroll">
       <table className="matrix">
         <thead>
           <tr>
-            <th scope="col">规则</th>
+            <th scope="col">规则 · 检查方式</th>
             {validation.datasets.map((d) => (
               <th key={d.id} scope="col" className={d.id === state.dataset ? 'on' : undefined}>
                 <button type="button" aria-pressed={d.id === state.dataset} title={d.label} onClick={() => dispatch({ type: 'dataset', id: d.id })}>
@@ -28,14 +67,25 @@ function Matrix() {
               </th>
             ))}
           </tr>
+          <tr className="changes">
+            <th scope="row">变更</th>
+            {validation.datasets.map((d) => (
+              <td key={d.id} className={on(d)}>
+                <DiffCell dataset={d} />
+              </td>
+            ))}
+          </tr>
         </thead>
         <tbody>
           {validation.rules.map((r) => (
             <tr key={r.id}>
               <th scope="row">
-                <SeverityMark severity={r.severity} />
-                <code className="rule-id">{r.id}</code>
-                <span>{r.title}</span>
+                <span className="rule-line">
+                  <SeverityMark severity={r.severity} />
+                  <code className="rule-id">{r.id}</code>
+                  <span className="rule-title">{r.title}</span>
+                </span>
+                <Check rule={r} />
               </th>
               {validation.datasets.map((d) => {
                 const n = count(d, r.id);

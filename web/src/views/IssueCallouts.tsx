@@ -15,8 +15,11 @@ export function ChangeLine({ change: c }: { change: Change }) {
         <span className="num">
           <span className="was">{c.before ?? '无'}</span>
           <span className="arrow" aria-label="改为">→</span>
-          <span className="now">{c.after ?? '无'}</span>
-          {c.unit ? <span className="was">{c.unit}</span> : null}
+          {/* the new value keeps its unit on its line */}
+          <span>
+            <span className="now">{c.after ?? '无'}</span>
+            {c.unit ? <span className="was">{`\u00a0${c.unit}`}</span> : null}
+          </span>
         </span>
       )}
     </span>

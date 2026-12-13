@@ -197,6 +197,10 @@ export interface ValidationRule {
   id: string;
   title: string;
   severity: Severity;
+  /** the SHACL constraint parameters its shapes use, outermost first: `sh:hasValue`, `sh:sparql`… */
+  constraints: string[];
+  /** the CQ whose query the rule's SPARQL constraint splices in */
+  reuses?: string;
 }
 
 export interface ValidationResult {
@@ -549,7 +553,13 @@ export function parseValidation(v: unknown): Validation {
   return {
     rules: list(o['rules'], `${p}.rules`, (x, xp) => {
       const r = record(x, xp);
-      return { id: str(r, 'id', xp), title: str(r, 'title', xp), severity: severity(r, 'severity', xp) };
+      return {
+        id: str(r, 'id', xp),
+        title: str(r, 'title', xp),
+        severity: severity(r, 'severity', xp),
+        constraints: strings(r, 'constraints', xp),
+        ...opt(r, 'reuses', (y, key) => str(y, key, xp)),
+      };
     }),
     datasets: list(o['datasets'], `${p}.datasets`, (x, xp) => {
       const d = record(x, xp);

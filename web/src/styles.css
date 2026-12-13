@@ -344,13 +344,24 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .matrix thead button:hover { border-color: var(--y-line); color: var(--y-ink); transition-duration: var(--m-in); }
 .matrix thead button[aria-pressed="true"] { border-color: var(--y-ink); color: var(--y-ink); }
 .matrix tbody th { font-weight: 400; }
-.matrix tbody th > * + * { margin-left: 8px; }
 .matrix td { text-align: center; }
 .matrix td.zero { color: var(--y-line); }
 .matrix td.base { color: var(--y-muted); }
 .matrix td.new { font-weight: 600; }
 .matrix td.new .sev-mark { margin-right: 6px; }
 .matrix .on { background: var(--y-surface-200); }
+/* under each rule, how it checks; under each dataset, what it changed. Short, mono for the SHACL terms */
+.matrix tbody th { height: auto; padding-top: 8px; padding-bottom: 8px; }
+.rule-line { display: flex; align-items: center; gap: 8px; }
+.check { display: block; padding-left: 16px; color: var(--y-muted); font: 400 var(--t-xs)/1.5 var(--font-mono); white-space: normal; }
+.matrix .changes > * { height: auto; padding: 8px; vertical-align: top; text-align: left; white-space: normal; }
+.matrix .changes > th { padding-left: 16px; font-weight: 400; }
+.diff { display: grid; gap: 6px; min-width: 7em; font: 400 var(--t-xs)/1.45 var(--font-text); }
+.diff > span { display: grid; }
+.diff .obj { color: var(--y-muted); }
+.diff .change { gap: 0 6px; }
+.diff .change .num { flex-wrap: wrap; gap: 0 4px; white-space: normal; }
+.diff .change .num > * { white-space: nowrap; }
 .issue-list { display: grid; margin: 0; padding: 0 16px; list-style: none; }
 .issue-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; padding: 12px 0; }
 .issue-list li + li { border-top: 1px solid var(--y-line); }
@@ -515,7 +526,8 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   /* the matrix scrolls sideways under its rule ids */
   .matrix tbody th { position: sticky; left: 0; z-index: 1; background: var(--y-surface-100); }
   .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--y-surface-100); }
-  .matrix tbody th > span:last-child { display: none; }
+  .matrix .rule-title { display: none; }
+  .matrix .check { max-width: 8.5em; padding-left: 0; }
   .issue-list li { grid-template-columns: minmax(0, 1fr); }
   .issue-list li .btn { justify-self: start; }
 }
