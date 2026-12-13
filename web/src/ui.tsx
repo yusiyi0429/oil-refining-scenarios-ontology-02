@@ -125,6 +125,23 @@ export function IdRow({ id }: { id: string }) {
   );
 }
 
+let focusNext: string | undefined;
+
+/** After a page switch, keyboard focus goes to the element with this id once it mounts, not back to the top of the page. */
+export function focusOnMount(id: string): void {
+  focusNext = id;
+}
+
+/** Takes the focus `focusOnMount` asked for, when this component mounts the element with that id. */
+export function useFocusOnMount(id: string): void {
+  useEffect(() => {
+    const el = focusNext === id ? document.getElementById(id) : null;
+    if (!el) return;
+    focusNext = undefined;
+    el.focus({ preventScroll: true });
+  }, [id]);
+}
+
 /** Brings a panel into view after a click elsewhere asked for it (a source link opening the provenance). */
 export function reveal(id: string): void {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

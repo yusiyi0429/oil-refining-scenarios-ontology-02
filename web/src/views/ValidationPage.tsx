@@ -3,7 +3,7 @@ import type { ValidationDataset, ValidationRule } from '../contract';
 import { labelOf } from '../data';
 import { changesOf, issuesOf } from '../issues';
 import { useApp } from '../state';
-import { SEVERITY_LABEL, SeverityMark } from '../ui';
+import { focusOnMount, SEVERITY_LABEL, SeverityMark } from '../ui';
 import { ChangeLine, IssueDetail } from './IssueCallouts';
 
 /** "bad-R6" → "R6"; good data is the baseline every bad dataset is read against */
@@ -152,6 +152,7 @@ function Issues({ dataset }: { dataset: ValidationDataset }) {
                 disabled={i.node === undefined}
                 onClick={() => {
                   dispatch({ type: 'issue', dataset: dataset.id, index: i.index, focus: i.result.focus });
+                  focusOnMount('inspector-title');
                   location.hash = '';
                   window.scrollTo({ top: 0 });
                 }}

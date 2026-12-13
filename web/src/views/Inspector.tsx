@@ -1,12 +1,14 @@
 import { cutOf, cutRange, currentComposition, fmt, UNIT_LABEL } from '../data';
 import { useApp } from '../state';
-import { IdRow } from '../ui';
+import { IdRow, useFocusOnMount } from '../ui';
 import { Properties } from './Properties';
 import { UnitPanel } from './UnitPanel';
 
 /** The selected stream's or unit's own facts; its composition and provenance have their own panels. */
 export function Inspector() {
   const { ix, state } = useApp();
+  // 定位 on the 校验 page lands here
+  useFocusOnMount('inspector-title');
   const t = state.target;
   const stream = t.kind === 'stream' ? ix.streams.get(t.id) : undefined;
   const unit = t.kind === 'unit' ? ix.scenario.units.find((u) => u.id === t.id) : undefined;
