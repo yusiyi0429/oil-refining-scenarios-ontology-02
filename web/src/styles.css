@@ -234,6 +234,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .reading .big { font: 600 var(--t-2xl)/32px var(--font-display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .reading .src { display: inline; justify-self: start; max-width: 100%; color: var(--y-muted); font-size: var(--t-xs); word-break: keep-all; overflow-wrap: break-word; }
 .reading .src .missing, .reading .src .stale { font-weight: 500; }
+.token { white-space: nowrap; }
 .mark-ring { box-shadow: inset 0 0 0 1.5px var(--y-ink); }
 .deviation { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: var(--t-sm); }
 .deviation .accent { color: var(--y-accent-text); font-weight: 600; }

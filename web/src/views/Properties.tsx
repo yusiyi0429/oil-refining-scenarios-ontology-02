@@ -54,7 +54,8 @@ function Source({ v }: { v: PropertyValue }) {
       {parts.map((x, i) => (
         <Fragment key={i}>
           {i > 0 ? ' · ' : null}
-          {x}
+          {/* each part is one token; the line breaks only at a separator */}
+          <span className="token">{x}</span>
         </Fragment>
       ))}
     </span>

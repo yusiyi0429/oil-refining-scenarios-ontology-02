@@ -276,7 +276,7 @@ function Legend() {
         <dt>
           <ApproxMark />
         </dt>
-        <dd>近似：集总的物性取自代表分子</dd>
+        <dd title="集总的物性取自代表分子">近似</dd>
       </div>
     </dl>
   );
