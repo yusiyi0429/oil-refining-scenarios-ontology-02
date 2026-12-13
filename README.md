@@ -24,11 +24,11 @@ make impact   # 改了 schema、配置或代码后：重跑整条链，和 data/
 | 目标 | 做什么 | 产物 |
 | --- | --- | --- |
 | `make gen` | LinkML 源生成 OWL、SHACL、JSON Schema、Pydantic | `schema/generated/`、`shapes/generated.ttl` |
-| `make data` | 组分库 → 原油 v1 → 切割 → 加氢 → 合成实测 → 校正出 v2 → 重算 | `data/good/`、`data/bad/`、`data/out/store.trig`、`data/out/scenario.json` |
+| `make data` | 组分库 → 原油 v1 → 切割 → 加氢 → 合成实测 → 校正出 v2 → 重算 | `data/good/`、`data/bad/`、`data/out/store.trig`、`data/out/scenario.json`、`data/out/mappings.json` |
 | `make validate` | pySHACL 跑好数据和 8 份坏数据，打印规则 × 数据矩阵 | `data/out/validation.json` |
 | `make query` | pyoxigraph 跑 CQ1–CQ7 | `data/out/cq/*.json`、`data/out/queries.json` |
 | `make golden` | 把当前结果接受为 golden | `data/golden/` |
-| `make web-data` | 把前端要的四个文件拷到 `web/public/data/` | |
+| `make web-data` | 把前端要的五个文件拷到 `web/public/data/` | |
 
 同一种子跑两次，输出逐字节相同（排序、固定时间戳、浮点统一保留 10 位有效数字）。`code_version` 取 `git rev-parse --short HEAD`，所以换了提交，导出文件里的这一个字段会变；也因为这个，`data/good/`、`data/bad/`、`data/out/` 和 `web/public/data/` 不进 git，跑 `make all` 现生成。进 git 的生成物只有不含版本号的：`schema/generated/`、`shapes/generated.ttl`、`data/golden/`、`data/cache/`。
 
@@ -44,7 +44,7 @@ make impact   # 改了 schema、配置或代码后：重跑整条链，和 data/
 ## 已知缺口
 
 - 设计方案说方法版本字典要复用“LinkML 练习里核过的 7 条记录”（GB/T 6536、ASTM D86、GB/T 17040、ASTM D4294 各版），这些记录不在本机，没有补写。现在只有方案里给出的 6 条（`config/method_editions.yaml`），GB/T 17040 两条的来源标为“未复核”。
-- `mappings/refinery-demo.sssom.tsv` 对 EMMO、CHAMEO、OntoCAPE、ChEBI 的映射，object_id 都是 `TODO-verify:` 占位：本机离线，EMMO 的类 IRI 是不透明编号，OntoCAPE 类名要在源文件里核对，ChEBI 编号要查到再填，没有凭记忆写。
+- `mappings/refinery-demo.sssom.tsv` 的 8 行映射里 7 行在原始文件里核对过 IRI 和标签（EMMO 1.0.1、CHAMEO 1.0.1、OntoCAPE 2.0 官方发布包、ChEBI），核对位置记在每行的 comment 里。物流 → OntoCAPE MaterialStream 没有核验通过：官方 OWL 只引用这个类，没有声明它，所以仍是 `TODO-verify:` 占位。OntoCAPE 的 IRI 照抄官方文件的 `file:/C:/OntoCAPE/` 基 IRI。
 - 混合（run-blend）没有做。
 - JOBACK 估算值有几格明显偏高（如 `lump-A2-C26` 572 °C）。这些格都标了“估算”，而且都在 350 °C 以上，只影响常压渣油内部，不影响切割结果。
 - `gen-owl` 用 `--no-use-native-uris`，让 OWL 里的类 IRI 和数据、SHACL 一致（`sosa:Observation`、`sosa:ObservableProperty`、`prov:SoftwareAgent`）。代价是生成的 OWL 会对这几个外部类写 `rdfs:subClassOf rfd:Thing`，只在本 demo 的图里成立。校验时这份 OWL 作为 `ont_graph` 混进数据图，`sh:class` 才认得子类。

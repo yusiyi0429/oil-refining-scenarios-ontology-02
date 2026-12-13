@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable
 from pathlib import Path
 
+import yaml
 from pyoxigraph import BlankNode, Literal, NamedNode, RdfFormat, parse
 
 from .config import ROOT
@@ -233,18 +234,37 @@ def dataset_triples(sc: Scenario) -> list[Triple]:
     return triples
 
 
-def mapping_triples(path: Path = ROOT / "mappings" / "refinery-demo.sssom.tsv") -> list[Triple]:
+SSSOM = ROOT / "mappings" / "refinery-demo.sssom.tsv"
+UNVERIFIED = "TODO-verify:"
+
+
+def read_sssom(path: Path = SSSOM) -> tuple[dict, list[dict[str, str]]]:
+    """The SSSOM table: its YAML header (lines starting with `#`) and its rows, empty cells dropped."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    header = yaml.safe_load("\n".join(line[2:] for line in lines if line.startswith("#")))
+    body = "\n".join(line for line in lines if not line.startswith("#"))
+    rows = [{k: v for k, v in row.items() if v} for row in csv.DictReader(io.StringIO(body), delimiter="\t")]
+    return header, rows
+
+
+def mapping_triples(path: Path = SSSOM) -> list[Triple]:
     """SSSOM rows as sssom:Mapping records. Unverified object ids stay literals (`TODO-verify:` prefix)."""
-    body = "\n".join(line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("#"))
+    header, rows = read_sssom(path)
+    curies = header["curie_map"]
+
+    def expand(curie: str) -> NamedNode:
+        prefix, local = curie.split(":", 1)
+        return NamedNode(curies[prefix] + local)
+
     out: list[Triple] = []
-    for i, row in enumerate(csv.DictReader(io.StringIO(body), delimiter="\t"), 1):
+    for i, row in enumerate(rows, 1):
         m = iri(f"rfd:mapping-{i}")
         out.append((m, RDF_TYPE, iri("sssom:Mapping")))
-        out.append((m, iri("sssom:subject_id"), iri(row["subject_id"])))
-        out.append((m, iri("sssom:predicate_id"), iri(row["predicate_id"])))
+        out.append((m, iri("sssom:subject_id"), expand(row["subject_id"])))
+        out.append((m, iri("sssom:predicate_id"), expand(row["predicate_id"])))
         obj = row["object_id"]
-        out.append((m, iri("sssom:object_id"), Literal(obj) if obj.startswith("TODO-verify:") else iri(obj)))
-        out.append((m, iri("sssom:mapping_justification"), iri(row["mapping_justification"])))
+        out.append((m, iri("sssom:object_id"), Literal(obj) if obj.startswith(UNVERIFIED) else expand(obj)))
+        out.append((m, iri("sssom:mapping_justification"), expand(row["mapping_justification"])))
         if row.get("object_label"):
             out.append((m, iri("sssom:object_label"), Literal(row["object_label"])))
         if row.get("comment"):

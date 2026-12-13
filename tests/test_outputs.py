@@ -9,7 +9,7 @@ import pytest
 from refinery_demo.cli import (GOLDEN, dataset_diffs, dataset_texts, query_trig, queries_json, same,
                                validate_texts, validation_json)
 from refinery_demo.config import load_config
-from refinery_demo.export import scenario_json
+from refinery_demo.export import mappings_json, scenario_json
 from refinery_demo.pipeline import build_scenario
 from refinery_demo.rdf import all_graphs, to_trig
 from refinery_demo.validate import acceptance, shapes_turtle, validate_turtle
@@ -79,6 +79,18 @@ def test_exports_follow_contract(scenario, validation, diffs):
     conforms(scenario_json(scenario), "scenario")
     conforms(validation_json(validation, diffs), "validation")
     conforms(queries_json(), "queries")
+    conforms(mappings_json(), "mappings")
+
+
+def test_mapping_curies_expand():
+    """Every CURIE the web shows as a link expands through the table's own curie map."""
+    data = mappings_json()
+    for row in data["mappings"]:
+        for key in ("subject_id", "predicate_id", "object_id", "mapping_justification"):
+            if row[key].startswith("TODO-verify:"):
+                assert key == "object_id"
+                continue
+            assert row[key].split(":", 1)[0] in data["curie_map"], row[key]
 
 
 def test_scenario_references_resolve(scenario):

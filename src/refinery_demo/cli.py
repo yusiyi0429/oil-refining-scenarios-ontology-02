@@ -10,7 +10,7 @@ from pathlib import Path
 from pyoxigraph import BlankNode, Literal, NamedNode, RdfFormat, Store
 
 from .config import ROOT, code_version, load_config
-from .export import scenario_json, write_json
+from .export import mappings_json, scenario_json, write_json
 from .pipeline import build_scenario
 from .model import Scenario
 from .rdf import PREFIXES, all_graphs, instance_triples, parse_turtle, round_sig, to_trig, to_turtle
@@ -20,7 +20,7 @@ DATA = ROOT / "data"
 OUT = DATA / "out"
 GOLDEN = DATA / "golden"
 WEB = ROOT / "web" / "public" / "data"
-WEB_FILES = ("scenario.json", "validation.json", "store.trig", "queries.json")
+WEB_FILES = ("scenario.json", "validation.json", "store.trig", "queries.json", "mappings.json")
 CQS = tuple(f"cq{i}" for i in range(1, 8))
 
 
@@ -43,6 +43,7 @@ def cmd_data(refresh_cache: bool = False) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "store.trig").write_text(to_trig(all_graphs(sc), cfg.namespace), encoding="utf-8")
     write_json(OUT / "scenario.json", scenario_json(sc))
+    write_json(OUT / "mappings.json", mappings_json())
     good = instance_triples(sc)
     print(f"data: {len(sc.species)} species, {len(sc.compositions)} compositions, "
           f"{len(sc.properties)} property values, {len(sc.runs)} runs, {len(good)} instance triples")

@@ -7,7 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .model import COLLECTIONS, Composition, CutScheme, Scenario
-from .rdf import round_sig
+from .rdf import read_sssom, round_sig
 
 # (predicate as written in lineage, RDF predicate it mirrors)
 LINEAGE_PREDICATES = {
@@ -87,6 +87,12 @@ def scenario_json(sc: Scenario) -> dict:
             cut.setdefault("cut_start", src.cut_start)
             cut.setdefault("cut_end", src.cut_end)
     return cleaned  # type: ignore[return-value]
+
+
+def mappings_json() -> dict:
+    """The SSSOM table as the web reads it: the header's curie map and the rows, empty cells dropped."""
+    header, rows = read_sssom()
+    return {"curie_map": header["curie_map"], "mappings": rows}
 
 
 def write_json(path: Path, data: object) -> None:

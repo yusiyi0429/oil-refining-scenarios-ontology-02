@@ -48,6 +48,7 @@
 | `validation.json` | `{ rules: [{ id, title, severity }], datasets: [{ id, label, results: [{ rule, severity, focus, message }], diff: { removed: [[s, p, o]], added: [[s, p, o]] } }], matrix: { [dataset]: [rule id] } }`；`id` 为 `good` 或 `bad-R1` … `bad-R8`。`severity` 是不带前缀的 `Violation` / `Warning`。`rules` 里多一条 `schema`，代表 gen-shacl 生成的形状。`matrix.good` = 好数据触发的规则（基线，`["R5"]`）；`matrix["bad-Rn"]` = 减去基线后剩下的规则（应为 `["Rn"]`）。`focus` 是短 id。`diff` 是这份数据和好数据实例图的三元组差（直接对两份 Turtle 做集合差，不按规则写代码）：`removed` 是好数据有、这份没有的，`added` 反之；好数据两边都是空表。`s` 是短 id；`p` 是 CURIE（`qudt:unit`、`sosa:hasSimpleResult`、`rfd:outlet`、`rdf:type`…，`rfd:` 的谓词也写成 CURIE）；`o` 是 `rfd:` 下的短 id、其他命名空间的 CURIE（`unit:DEG_C`）或 JSON 字面量（数、布尔、字符串）。`o` 该怎么读由 `p` 决定。新加的节点（如坏数据 R2 的 `comp-diesel-v2-ebad`）用 `rdf:type` 三元组声明类，再挂到父对象上。前端把 `diff` 应用到 `scenario.json` 上，得到这份数据的场景 |
 | `store.trig` | 上面所有 named graph，前端用 oxigraph WASM `store.load(text, { format: "application/trig" })` 装入 |
 | `queries.json` | `[{ id: "cq1", title, question, sparql }]`，sparql 来自 `queries/cqN.rq` 原文（`#@this` / `#@shape` 注释行是给 R3、R6 拼形状用的，对查询没有影响） |
+| `mappings.json` | `{ curie_map: { prefix: IRI 前缀 }, mappings: [{ subject_id, subject_label, predicate_id, object_id, object_label, mapping_justification, object_source?, object_source_version?, mapping_date?, comment? }] }`，逐行照抄 `mappings/refinery-demo.sssom.tsv`，空格子不出现。`object_id` 以 `TODO-verify:` 开头表示没有核验通过，不是 CURIE；其余 CURIE 用 `curie_map` 展开成 IRI |
 
 ## 5. 校验口径
 
