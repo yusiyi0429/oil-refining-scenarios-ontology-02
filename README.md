@@ -1,0 +1,51 @@
+# 炼油场景本体 demo：分子层面 · 工艺流程 · 出处
+
+**全部是合成数据。** 原油组成、实测值、切割点、转化率、对照阈值都是示意参数，不代表任何真实原油、装置或化验单。
+
+一条 `make` 链从 LinkML 源走到前端要读的数据：合成原油 C-01 → 分子组成 → 常压切割 → 示意加氢脱硫 → 产品。设计见 `docs/design-plan.md`，管线和前端之间的数据约定见 `docs/contract.md`。
+
+## 它证明三件事
+
+1. **分子组成在本体里。** 原油和每股物流都是“显式分子或同系物 × 碳数集总 × 质量分数”，按版本存（`rfd:Composition`）。馏分收率和硫含量由组成算出，再和合成实测值对照。
+2. **每个计算值都能追到出处。** 每次计算是一个 `prov:Activity`，记下用了哪版组成、哪版切割方案或转化规则、开始时间和代码版本。CQ7 从精制柴油的计算硫一路走回样品 C-01、实验室和方法版本。
+3. **规则拦得住错数据。** 8 条手写 SHACL 规则（R1–R8）加上 gen-shacl 生成的形状。好数据零违规，只有一条预期的 R5 警告；`data/bad/` 里每份坏数据只坏一处，只多出它对应的那条规则。
+
+## 怎么复现
+
+需要 [uv](https://docs.astral.sh/uv/)，Python 3.13。
+
+```sh
+uv sync
+make all      # gen -> data -> validate -> query -> web-data
+uv run pytest
+make impact   # 改了 schema、配置或代码后：重跑整条链，和 data/golden 比
+```
+
+| 目标 | 做什么 | 产物 |
+| --- | --- | --- |
+| `make gen` | LinkML 源生成 OWL、SHACL、JSON Schema、Pydantic | `schema/generated/`、`shapes/generated.ttl` |
+| `make data` | 组分库 → 原油 v1 → 切割 → 加氢 → 合成实测 → 校正出 v2 → 重算 | `data/good/`、`data/bad/`、`data/out/store.trig`、`data/out/scenario.json` |
+| `make validate` | pySHACL 跑好数据和 8 份坏数据，打印规则 × 数据矩阵 | `data/out/validation.json` |
+| `make query` | pyoxigraph 跑 CQ1–CQ7 | `data/out/cq/*.json`、`data/out/queries.json` |
+| `make golden` | 把当前结果接受为 golden | `data/golden/` |
+| `make web-data` | 把前端要的四个文件拷到 `web/public/data/` | |
+
+同一种子跑两次，输出逐字节相同（排序、固定时间戳、浮点统一保留 10 位有效数字）。`code_version` 取 `git rev-parse --short HEAD`，所以换了提交，导出文件里的这一个字段会变；也因为这个，`data/good/`、`data/bad/`、`data/out/` 和 `web/public/data/` 不进 git，跑 `make all` 现生成。进 git 的生成物只有不含版本号的：`schema/generated/`、`shapes/generated.ttl`、`data/golden/`、`data/cache/`。
+
+## 简化在哪
+
+- **合成数据**：碳数分布、系列份额、目标总硫都在 `config/crude_C01.yaml`；实测值由组成 v1 加固定种子的噪声生成，柴油硫故意偏 15%，用来演示“对照、校正、出组成 v2”。
+- **示意参数**：切割点 180 / 350 °C、四条加氢转化率、R6 阈值都是示意值。真实场景的阈值应换成方法标准给的再现性。
+- **理想切割**：组分按正常沸点整份分到一段，不考虑相邻馏分的重叠。
+- **不含动力学**：加氢只用“转化率 × 化学计量”的直接脱硫路径；集总格套所属系列的规则，产物记成该系列的“脱硫产物”集总，沸点沿用原料那一格。
+- **集总物性取自代表分子**，标“近似”。沸点优先取 `chemicals` 库的非 JOBACK 数据源，只有 JOBACK 时标“估算”，查不到时同系列按碳数线性插值，也标“估算”（插的是“比同碳数正构烷烃高多少”，这样苯并噻吩系列只有一个已知点也能插，两端取最近的已知差值）。查表结果缓存在 `data/cache/boiling_points.json`。
+- **校正只做一步**：把沸点落在柴油段的含硫组分按比例缩放、再归一化，让柴油计算硫等于实测值。不做分子重构求解。缩放会让原油总硫也跟着变，demo 没有对原油总硫再做约束。
+
+## 已知缺口
+
+- 设计方案说方法版本字典要复用“LinkML 练习里核过的 7 条记录”（GB/T 6536、ASTM D86、GB/T 17040、ASTM D4294 各版），这些记录不在本机，没有补写。现在只有方案里给出的 6 条（`config/method_editions.yaml`），GB/T 17040 两条的来源标为“未复核”。
+- `mappings/refinery-demo.sssom.tsv` 对 EMMO、CHAMEO、OntoCAPE、ChEBI 的映射，object_id 都是 `TODO-verify:` 占位：本机离线，EMMO 的类 IRI 是不透明编号，OntoCAPE 类名要在源文件里核对，ChEBI 编号要查到再填，没有凭记忆写。
+- 混合（run-blend）没有做。
+- JOBACK 估算值有几格明显偏高（如 `lump-A2-C26` 572 °C）。这些格都标了“估算”，而且都在 350 °C 以上，只影响常压渣油内部，不影响切割结果。
+- `gen-owl` 用 `--no-use-native-uris`，让 OWL 里的类 IRI 和数据、SHACL 一致（`sosa:Observation`、`sosa:ObservableProperty`、`prov:SoftwareAgent`）。代价是生成的 OWL 会对这几个外部类写 `rdfs:subClassOf rfd:Thing`，只在本 demo 的图里成立。校验时这份 OWL 作为 `ont_graph` 混进数据图，`sh:class` 才认得子类。
+- 命名空间写在 `config/crude_C01.yaml`、`schema/refinery_demo.yaml` 的 `rfd` 前缀、`queries/*.rq`、`shapes/rules.ttl` 和 `vocab/*.ttl` 里；`tests/test_repo.py` 检查它们一致。换命名空间要一起改。
