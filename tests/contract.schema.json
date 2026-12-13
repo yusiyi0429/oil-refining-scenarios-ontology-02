@@ -239,8 +239,10 @@
       "properties": {
         "rules": {
           "type": "array",
-          "items": {"type": "object", "required": ["id", "title", "severity"], "additionalProperties": false,
-                    "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "severity": {"enum": ["Violation", "Warning"]}}}
+          "items": {"type": "object", "required": ["id", "title", "severity", "constraints"], "additionalProperties": false,
+                    "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "severity": {"enum": ["Violation", "Warning"]},
+                                   "constraints": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^sh:[A-Za-z]+$"}},
+                                   "reuses": {"type": "string", "pattern": "^cq[1-7]$"}}}
         },
         "datasets": {
           "type": "array",

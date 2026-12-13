@@ -8,15 +8,15 @@ removes nothing.
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from pyoxigraph import Literal, NamedNode
+from pyoxigraph import BlankNode, Literal, NamedNode
 
 from .config import ROOT
 from .model import Scenario
-from .rdf import Triple, iri, lit, round_sig, rules_turtle
+from .rdf import PREFIXES, RDF_TYPE, Triple, iri, lit, parse_turtle, round_sig, rules_turtle
 
 RULES = (
     ("R1", "性质和单位对得上", "Violation"),
@@ -104,6 +104,59 @@ BAD: dict[str, tuple[str, Mutation]] = {
 
 def datasets() -> list[tuple[str, str]]:
     return [("good", "好数据")] + [(f"bad-{r}", f"坏数据 {r}：{label}") for r, (label, _) in BAD.items()]
+
+
+# ---------------------------------------------------------------- how each rule checks
+
+# SHACL constraint parameters in the order the spec lists them; sh:property and sh:path are structure, not checks
+CONSTRAINTS = tuple(f"sh:{p}" for p in (
+    "class", "datatype", "nodeKind", "minCount", "maxCount", "minExclusive", "minInclusive", "maxExclusive",
+    "maxInclusive", "minLength", "maxLength", "pattern", "languageIn", "uniqueLang", "equals", "disjoint",
+    "lessThan", "lessThanOrEquals", "not", "and", "or", "xone", "node", "qualifiedValueShape", "closed",
+    "hasValue", "in", "sparql"))
+_SH = PREFIXES["sh"]
+
+
+def _checks(triples: list[Triple], roots: list[NamedNode]) -> dict:
+    """The constraint parameters the shapes `roots` use, outermost first, and the CQ a placeholder select splices in."""
+    edges: dict[object, list[tuple[NamedNode, object]]] = defaultdict(list)
+    for s, p, o in triples:
+        edges[s].append((p, o))
+    depth: dict[str, int] = {}
+    reuses = set()
+    frontier, seen, d = list(roots), set(roots), 0
+    while frontier:
+        d += 1
+        nxt = []
+        for node in frontier:
+            for p, o in edges[node]:
+                name = "sh:" + p.value[len(_SH):] if p.value.startswith(_SH) else ""
+                if name in CONSTRAINTS:
+                    depth.setdefault(name, d)
+                if name == "sh:select" and isinstance(o, Literal):
+                    reuses.update(re.findall(r"^@@(cq\d)@@$", o.value))
+                if isinstance(o, BlankNode) and o not in seen:  # shapes nest through blank nodes and RDF lists
+                    seen.add(o)
+                    nxt.append(o)
+        frontier = nxt
+    out: dict = {"constraints": sorted(depth, key=lambda c: (depth[c], CONSTRAINTS.index(c)))}
+    if reuses:
+        (out["reuses"],) = reuses
+    return out
+
+
+def rule_checks() -> dict[str, dict]:
+    """Per rule id: the SHACL constraint parameters its shapes use and, for R3 / R6, the CQ whose query it reuses."""
+    shape = iri("sh:NodeShape")
+    out = {}
+    hand = parse_turtle((ROOT / "shapes" / "rules.ttl").read_text(encoding="utf-8"))
+    for s, p, o in hand:
+        local = s.value.rsplit("/", 1)[-1] if isinstance(s, NamedNode) else ""
+        if p == RDF_TYPE and o == shape and re.match(r"R\d-", local):
+            out[local.split("-", 1)[0]] = _checks(hand, [s])
+    generated = parse_turtle((ROOT / "shapes" / "generated.ttl").read_text(encoding="utf-8"))
+    out["schema"] = _checks(generated, [s for s, p, o in generated if p == RDF_TYPE and o == shape])
+    return out
 
 
 # ---------------------------------------------------------------- validation

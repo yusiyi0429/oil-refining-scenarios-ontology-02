@@ -14,7 +14,8 @@ from .export import mappings_json, scenario_json, write_json
 from .pipeline import build_scenario
 from .model import Scenario
 from .rdf import PREFIXES, all_graphs, instance_triples, parse_turtle, round_sig, to_trig, to_turtle
-from .validate import BAD, RULES, Result, acceptance, datasets, format_matrix, matrix, shapes_turtle, validate_turtle
+from .validate import (BAD, RULES, Result, acceptance, datasets, format_matrix, matrix, rule_checks, shapes_turtle,
+                       validate_turtle)
 
 DATA = ROOT / "data"
 OUT = DATA / "out"
@@ -75,8 +76,9 @@ def dataset_diffs(texts: dict[str, str], ns: str) -> dict[str, dict[str, list[li
 
 def validation_json(results: dict[str, list[Result]], diffs: dict[str, dict[str, list[list]]]) -> dict:
     labels = dict(datasets())
+    checks = rule_checks()
     return {
-        "rules": [{"id": r, "title": t, "severity": s} for r, t, s in RULES],
+        "rules": [{"id": r, "title": t, "severity": s, **checks[r]} for r, t, s in RULES],
         "datasets": [{"id": ds, "label": labels[ds],
                       "results": [{"rule": r.rule, "severity": r.severity, "focus": r.focus, "message": r.message}
                                   for r in rs],

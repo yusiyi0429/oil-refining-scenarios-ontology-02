@@ -3,47 +3,90 @@
   {
    "id": "R1",
    "title": "性质和单位对得上",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:or",
+    "sh:hasValue"
+   ]
   },
   {
    "id": "R2",
    "title": "组成的质量分数之和为 1",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:sparql"
+   ]
   },
   {
    "id": "R3",
    "title": "装置进出质量平衡（0.1%）",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:sparql"
+   ],
+   "reuses": "cq5"
   },
   {
    "id": "R4",
    "title": "同一切割方案里区间不重叠",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:sparql"
+   ]
   },
   {
    "id": "R5",
    "title": "实测用的方法版本已被代替",
-   "severity": "Warning"
+   "severity": "Warning",
+   "constraints": [
+    "sh:sparql"
+   ]
   },
   {
    "id": "R6",
    "title": "计算值与实测值偏差超过阈值",
-   "severity": "Warning"
+   "severity": "Warning",
+   "constraints": [
+    "sh:sparql"
+   ],
+   "reuses": "cq4"
   },
   {
    "id": "R7",
    "title": "计算值必须指向一个计算运行",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:or",
+    "sh:in",
+    "sh:class",
+    "sh:minCount"
+   ]
   },
   {
    "id": "R8",
    "title": "实测值必须写方法版本",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:or",
+    "sh:in",
+    "sh:class",
+    "sh:minCount"
+   ]
   },
   {
    "id": "schema",
    "title": "gen-shacl 生成的形状（类型、基数、封闭）",
-   "severity": "Violation"
+   "severity": "Violation",
+   "constraints": [
+    "sh:closed",
+    "sh:class",
+    "sh:datatype",
+    "sh:nodeKind",
+    "sh:maxCount",
+    "sh:minInclusive",
+    "sh:maxInclusive",
+    "sh:in"
+   ]
   }
  ],
  "datasets": [

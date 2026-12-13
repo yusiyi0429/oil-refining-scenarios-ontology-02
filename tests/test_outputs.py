@@ -12,7 +12,7 @@ from refinery_demo.config import load_config
 from refinery_demo.export import mappings_json, scenario_json
 from refinery_demo.pipeline import build_scenario
 from refinery_demo.rdf import all_graphs, to_trig
-from refinery_demo.validate import acceptance, shapes_turtle, validate_turtle
+from refinery_demo.validate import RULES, acceptance, rule_checks, shapes_turtle, validate_turtle
 
 SCHEMA = json.loads((Path(__file__).parent / "contract.schema.json").read_text(encoding="utf-8"))
 
@@ -55,6 +55,16 @@ def test_queries_match_golden(trig, scenario, cq):
 def test_validation_matches_golden(validation, diffs):
     golden = json.loads((GOLDEN / "validation.json").read_text(encoding="utf-8"))
     assert same(validation_json(validation, diffs), golden)
+
+
+def test_rule_checks_read_the_shapes():
+    """The 校验 page says how each rule checks: R1 with SHACL Core, R3 / R6 with the CQ5 / CQ4 query spliced in."""
+    checks = rule_checks()
+    assert set(checks) == {r for r, _, _ in RULES}
+    assert checks["R1"] == {"constraints": ["sh:or", "sh:hasValue"]}
+    assert checks["R3"] == {"constraints": ["sh:sparql"], "reuses": "cq5"}
+    assert checks["R6"] == {"constraints": ["sh:sparql"], "reuses": "cq4"}
+    assert "reuses" not in checks["R5"] and "sh:closed" in checks["schema"]["constraints"]
 
 
 def test_each_bad_dataset_differs_from_good(diffs):
