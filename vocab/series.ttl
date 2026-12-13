@@ -1,0 +1,29 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rfd:  <https://example.org/refinery-demo/> .
+
+# 同系物概念方案。T_HDS / BT_HDS / DBT_HDS 是含硫系列的“脱硫产物”集总，只在加氢产物里出现。
+rfd:series a skos:ConceptScheme ;
+  skos:prefLabel "同系物"@zh , "homologous series"@en .
+
+rfd:series-P a skos:Concept ; skos:inScheme rfd:series ; skos:notation "P" ;
+  skos:prefLabel "正构烷烃"@zh , "n-paraffins"@en .
+rfd:series-I a skos:Concept ; skos:inScheme rfd:series ; skos:notation "I" ;
+  skos:prefLabel "异构烷烃"@zh , "isoparaffins"@en .
+rfd:series-N a skos:Concept ; skos:inScheme rfd:series ; skos:notation "N" ;
+  skos:prefLabel "环烷"@zh , "naphthenes"@en .
+rfd:series-A1 a skos:Concept ; skos:inScheme rfd:series ; skos:notation "A1" ;
+  skos:prefLabel "单环芳烃"@zh , "mono-aromatics"@en .
+rfd:series-A2 a skos:Concept ; skos:inScheme rfd:series ; skos:notation "A2" ;
+  skos:prefLabel "双环芳烃"@zh , "di-aromatics"@en .
+rfd:series-T a skos:Concept ; skos:inScheme rfd:series ; skos:notation "T" ;
+  skos:prefLabel "噻吩类"@zh , "thiophenes"@en .
+rfd:series-BT a skos:Concept ; skos:inScheme rfd:series ; skos:notation "BT" ;
+  skos:prefLabel "苯并噻吩类"@zh , "benzothiophenes"@en .
+rfd:series-DBT a skos:Concept ; skos:inScheme rfd:series ; skos:notation "DBT" ;
+  skos:prefLabel "二苯并噻吩类"@zh , "dibenzothiophenes"@en .
+rfd:series-T_HDS a skos:Concept ; skos:inScheme rfd:series ; skos:notation "T_HDS" ;
+  skos:prefLabel "噻吩类脱硫产物"@zh , "desulfurized thiophenes"@en ; skos:related rfd:series-T .
+rfd:series-BT_HDS a skos:Concept ; skos:inScheme rfd:series ; skos:notation "BT_HDS" ;
+  skos:prefLabel "苯并噻吩类脱硫产物"@zh , "desulfurized benzothiophenes"@en ; skos:related rfd:series-BT .
+rfd:series-DBT_HDS a skos:Concept ; skos:inScheme rfd:series ; skos:notation "DBT_HDS" ;
+  skos:prefLabel "二苯并噻吩类脱硫产物"@zh , "desulfurized dibenzothiophenes"@en ; skos:related rfd:series-DBT .

@@ -1,0 +1,80 @@
+"""The serialized artifacts: validation matrix, CQ golden results, export contract, determinism."""
+
+import json
+from pathlib import Path
+
+import jsonschema
+import pytest
+
+from refinery_demo.cli import (GOLDEN, dataset_texts, query_trig, queries_json, same, validate_texts,
+                               validation_json)
+from refinery_demo.config import load_config
+from refinery_demo.export import scenario_json
+from refinery_demo.pipeline import build_scenario
+from refinery_demo.rdf import all_graphs, to_trig
+from refinery_demo.validate import acceptance, shapes_turtle, validate_turtle
+
+SCHEMA = json.loads((Path(__file__).parent / "contract.schema.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def trig(scenario):
+    return to_trig(all_graphs(scenario), scenario.meta.namespace)
+
+
+@pytest.fixture(scope="module")
+def validation(scenario):
+    return validate_texts(dataset_texts(scenario), scenario.meta.namespace)
+
+
+def test_validation_matrix_meets_contract(validation):
+    assert acceptance(validation) == []
+
+
+def test_generated_shapes_are_live(scenario):
+    """The schema column is empty on every dataset; show the gen-shacl shapes would fire if something broke them."""
+    ns = scenario.meta.namespace
+    good = dataset_texts(scenario)["good"]
+    broken = good + f"\n<{ns}diesel> <{ns}not_in_schema> 1 .\n<{ns}obs-diesel-S-meas> <{ns}origin> \"guessed\" .\n"
+    results = validate_turtle(broken, shapes_turtle(), ns)
+    assert {(r.rule, r.focus) for r in results if r.rule == "schema"} == {("schema", "diesel"), ("schema", "obs-diesel-S-meas")}
+
+
+@pytest.mark.parametrize("cq", [f"cq{i}" for i in range(1, 8)])
+def test_queries_match_golden(trig, scenario, cq):
+    result = query_trig(trig, scenario.meta.namespace)[cq]
+    golden = json.loads((GOLDEN / "cq" / f"{cq}.json").read_text(encoding="utf-8"))
+    assert same(result, golden)
+
+
+def test_validation_matches_golden(validation):
+    golden = json.loads((GOLDEN / "validation.json").read_text(encoding="utf-8"))
+    assert same(validation_json(validation), golden)
+
+
+def conforms(instance: object, definition: str) -> None:
+    jsonschema.validate(instance, {**SCHEMA, "$ref": f"#/$defs/{definition}"})
+
+
+def test_exports_follow_contract(scenario, validation):
+    conforms(scenario_json(scenario), "scenario")
+    conforms(validation_json(validation), "validation")
+    conforms(queries_json(), "queries")
+
+
+def test_scenario_references_resolve(scenario):
+    data = scenario_json(scenario)
+    ids = {o["id"] for k, v in data.items() if isinstance(v, list) and k != "lineage" for o in v}
+    for pv in data["properties"]:
+        assert pv["subject"] in ids and pv.get("run", pv["subject"]) in ids
+    for c in data["compositions"]:
+        assert {e["species"] for e in c["entries"]} <= ids
+    measured = [pv for pv in data["properties"] if pv["origin"] == "measured"]
+    assert all(pv["procedure"] in {m["id"] for m in data["method_editions"]} for pv in measured)
+
+
+def test_same_seed_gives_identical_bytes(scenario, trig):
+    again = build_scenario(load_config(), code_version="test")
+    assert to_trig(all_graphs(again), again.meta.namespace) == trig
+    assert json.dumps(scenario_json(again), ensure_ascii=False) == json.dumps(scenario_json(scenario), ensure_ascii=False)
+    assert dataset_texts(again) == dataset_texts(scenario)

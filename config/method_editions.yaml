@@ -1,0 +1,30 @@
+# 方法版本字典：只收设计方案里给出的记录。supersedes 写在较新的版本上。
+# 设计方案提到的“LinkML 练习里核过的 7 条记录”不在本机，没有补写，见 README 的已知缺口。
+method_editions:
+  - id: gbt-17280-2017
+    label: GB/T 17280-2017 原油蒸馏标准试验方法 15-理论塔板蒸馏柱
+    status: current
+    supersedes: gbt-17280-2009
+    source: ndls.org.cn；chinesestandard.net（2017-12-29 发布，2018-07-01 实施）
+  - id: gbt-17280-2009
+    label: GB/T 17280-2009
+    status: superseded
+    supersedes: gbt-17280-1998
+    source: chinesestandard.net（已作废，现行为 2017 版）
+  - id: gbt-17280-1998
+    label: GB/T 17280-1998
+    status: withdrawn
+    source: ndls.org.cn（2009-11-01 废止）
+  - id: astm-d2892-24
+    label: ASTM D2892-24 Standard Test Method for Distillation of Crude Petroleum (15-Theoretical Plate Column)
+    status: current
+    source: ndls.org.cn 的关联标准记录（2024-05-01）；与 GB/T 17280 的采用关系未查到，留空
+  - id: gbt-17040-2019
+    label: GB/T 17040-2019
+    status: current
+    supersedes: gbt-17040-2008
+    source: 全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）
+  - id: gbt-17040-2008
+    label: GB/T 17040-2008
+    status: superseded
+    source: 全国标准信息公共服务平台（经 LinkML 练习核对；原记录不在本机，未复核）

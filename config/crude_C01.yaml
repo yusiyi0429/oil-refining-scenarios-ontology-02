@@ -1,0 +1,80 @@
+# 合成原油 C-01 的全部合成参数。不代表任何真实原油；切割点、转化率、阈值都是示意值。
+# 改这里的任何数字都会改变 data/ 下的输出，跑 `make impact` 看影响。
+
+namespace: https://example.org/refinery-demo/
+seed: 20261213
+basis_mass_kg: 100.0
+generated_at: "2026-12-02T12:00:00+08:00"   # 固定值，保证两次生成逐字节相同
+agent: refinery-demo-pipeline
+
+sample:
+  id: C-01
+  label: 合成原油样品 C-01
+  received_on: "2026-11-27"
+  lab: lab-A
+  analyst: analyst-1
+
+# 碳数分布：w(n) ∝ n^shape · exp(-n / scale)，再乘系列份额
+carbon_number_curve:
+  shape: 2.0
+  scale: 7.0
+
+# 各系列的质量份额（含硫系列之后按目标总硫整体缩放，再归一化）
+series_shares:
+  P: 0.24
+  I: 0.16
+  N: 0.22
+  A1: 0.14
+  A2: 0.10
+  T: 0.03
+  BT: 0.05
+  DBT: 0.06
+
+target_total_sulfur_wt_pct: 2.0
+
+cut_scheme:
+  id: cutscheme-v1
+  version: 1
+  illustrative: true
+  cuts:   # °C，左闭右开；null 表示开放端
+    - {fraction_type: naphtha, cut_start: null, cut_end: 180.0}
+    - {fraction_type: diesel, cut_start: 180.0, cut_end: 350.0}
+    - {fraction_type: atm_residue, cut_start: 350.0, cut_end: null}
+
+# 示意加氢脱硫规则（直接脱硫路径）。化学计量由 RDKit 在测试里核原子守恒；
+# 转化率是合成参数，按 噻吩类 > 苯并噻吩类 > 二苯并噻吩类 > 4,6-DMDBT 排序，不是动力学结果。
+# applies_to 是系列代码或组分 id；组分 id 优先于系列。
+reaction_rules:
+  - {id: hds-thiophene, version: 1, applies_to: T, reactant: thiophene, h2_nu: 4,
+     products: [n-butane, hydrogen-sulfide], conversion: 0.99}
+  - {id: hds-bt, version: 1, applies_to: BT, reactant: benzothiophene, h2_nu: 3,
+     products: [ethylbenzene, hydrogen-sulfide], conversion: 0.95}
+  - {id: hds-dbt, version: 1, applies_to: DBT, reactant: dbt, h2_nu: 2,
+     products: [biphenyl, hydrogen-sulfide], conversion: 0.85}
+  - {id: hds-46dmdbt, version: 1, applies_to: dmdbt46, reactant: dmdbt46, h2_nu: 2,
+     products: [dmbp33, hydrogen-sulfide], conversion: 0.45}
+
+# R6：计算值与实测值的偏差阈值，挂在性质上（rfd:comparison_tolerance），单位同性质。
+# 真实场景应换成方法标准给的再现性。
+properties:
+  sulfur_content: {label: 硫含量, unit: PERCENT, comparison_tolerance: 0.05}
+  yield: {label: 收率（质量，对原油）, unit: PERCENT, comparison_tolerance: 1.0}
+  normal_boiling_point: {label: 正常沸点, unit: DEG_C}
+  sulfur_removed: {label: 加氢脱除的硫（占进料硫）, unit: PERCENT}
+
+# 合成实测值：由组成 v1 算出，再加固定种子的噪声。噪声幅度不超过容差的 noise_fraction 倍。
+measurements:
+  lab: lab-A
+  noise_fraction_of_tolerance: 0.4
+  diesel_sulfur_relative_bias: -0.15   # 故意超出容差，演示“对照、校正、出组成 v2”
+  tbp: {procedure: gbt-17280-2017, date: "2026-11-29"}
+  sulfur: {procedure: gbt-17040-2019, date: "2026-11-30"}
+  historical_crude_sulfur: {procedure: gbt-17040-2008, date: "2018-05-16"}
+
+# 每次计算运行的开始时间（固定值，保证可复现）
+runs:
+  run-cut-v1: "2026-12-01T09:00:00+08:00"
+  run-hds-v1: "2026-12-01T09:05:00+08:00"
+  run-correct-v2: "2026-12-02T10:00:00+08:00"
+  run-cut-v2: "2026-12-02T10:05:00+08:00"
+  run-hds-v2: "2026-12-02T10:10:00+08:00"

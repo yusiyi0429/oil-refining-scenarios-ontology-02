@@ -1,0 +1,18 @@
+# CQ3 加氢后硫降了多少，降低来自哪些组分的转化？（当前组成版本的那次加氢）
+# 每个组分脱除的硫占进料硫的百分比由 Python 把进料、产物两个组成按组分对齐相减算出，写回成 PropertyValue。
+PREFIX rfd:  <https://example.org/refinery-demo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?run ?diesel_sulfur ?treated_sulfur ?species ?removed_share
+FROM <https://example.org/refinery-demo/graph/instances>
+WHERE {
+  ?run rfd:kind "hds" ; prov:used ?feed .
+  ?feed a rfd:Composition ; rfd:is_current true ; prov:wasGeneratedBy ?cut_run .
+  ?d sosa:hasFeatureOfInterest rfd:diesel ; sosa:observedProperty rfd:sulfur_content ;
+     prov:wasInformedBy ?cut_run ; sosa:hasSimpleResult ?diesel_sulfur .
+  ?t sosa:hasFeatureOfInterest rfd:treated_diesel ; sosa:observedProperty rfd:sulfur_content ;
+     prov:wasInformedBy ?run ; sosa:hasSimpleResult ?treated_sulfur .
+  ?r sosa:observedProperty rfd:sulfur_removed ; prov:wasInformedBy ?run ;
+     sosa:hasFeatureOfInterest ?species ; sosa:hasSimpleResult ?removed_share .
+}
+ORDER BY DESC(?removed_share) ?species

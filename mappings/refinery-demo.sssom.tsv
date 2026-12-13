@@ -1,0 +1,17 @@
+# curie_map:
+#   rfd: https://example.org/refinery-demo/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   semapv: https://w3id.org/semapv/vocab/
+# mapping_set_id: https://example.org/refinery-demo/mappings/refinery-demo.sssom.tsv
+# mapping_set_description: demo 概念层对 EMMO 1.0.1、CHAMEO、OntoCAPE、ChEBI 的映射。只写映射，不导入。
+# license: https://creativecommons.org/licenses/by/4.0/
+# comment: object_id 以 TODO-verify: 开头的行都还没核对：EMMO 的类 IRI 是不透明编号，OntoCAPE 类名要在源文件里核对，ChEBI 编号要从 ChEBI 或 OLS 查到再填。本机离线，没有核对，不凭记忆写 IRI。
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+rfd:Species	组分	skos:broadMatch	TODO-verify:EMMO 1.0.1 物质类（按 prefLabel 查 IRI）	Substance (EMMO, 待核对)	semapv:ManualMappingCuration	EMMO 顶层：物质
+rfd:ObservableProperty	可观测性质	skos:closeMatch	TODO-verify:EMMO 1.0.1 性质类（按 prefLabel 查 IRI）	Property (EMMO, 待核对)	semapv:ManualMappingCuration	EMMO 顶层：性质
+rfd:CalculationRun	计算运行	skos:broadMatch	TODO-verify:EMMO 1.0.1 过程类（按 prefLabel 查 IRI）	Process (EMMO, 待核对)	semapv:ManualMappingCuration	EMMO 顶层：过程
+rfd:CrudeSample	原油样品	skos:closeMatch	TODO-verify:CHAMEO 样品类	Sample (CHAMEO, 待核对)	semapv:ManualMappingCuration	CHAMEO：样品
+rfd:MethodEdition	方法版本	skos:broadMatch	TODO-verify:CHAMEO 表征流程类	characterisation procedure (CHAMEO, 待核对)	semapv:ManualMappingCuration	CHAMEO：表征流程
+rfd:Stream	物流	skos:closeMatch	TODO-verify:OntoCAPE 物流类（类名动手前在源文件里核对）	material stream (OntoCAPE, 待核对)	semapv:ManualMappingCuration	OntoCAPE：物流
+rfd:ProcessUnit	装置	skos:closeMatch	TODO-verify:OntoCAPE 装置类（类名动手前在源文件里核对）	process unit (OntoCAPE, 待核对)	semapv:ManualMappingCuration	OntoCAPE：装置
+rfd:DefinedMolecule	显式分子	skos:broadMatch	TODO-verify:ChEBI 分子实体（编号从 ChEBI 或 OLS 查到再填）	molecular entity (ChEBI, 待核对)	semapv:ManualMappingCuration	ChEBI：只记 ID，不导入

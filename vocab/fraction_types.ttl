@@ -1,0 +1,21 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rfd:  <https://example.org/refinery-demo/> .
+
+# 馏分 / 物流类型概念方案
+rfd:fraction a skos:ConceptScheme ;
+  skos:prefLabel "馏分类型"@zh , "fraction type"@en .
+
+rfd:fraction-crude a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "crude" ;
+  skos:prefLabel "原油"@zh , "crude oil"@en .
+rfd:fraction-naphtha a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "naphtha" ;
+  skos:prefLabel "石脑油"@zh , "naphtha"@en .
+rfd:fraction-diesel a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "diesel" ;
+  skos:prefLabel "直馏柴油"@zh , "straight-run diesel"@en .
+rfd:fraction-atm_residue a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "atm_residue" ;
+  skos:prefLabel "常压渣油"@zh , "atmospheric residue"@en .
+rfd:fraction-treated_diesel a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "treated_diesel" ;
+  skos:prefLabel "精制柴油"@zh , "hydrotreated diesel"@en .
+rfd:fraction-hydrogen a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "hydrogen" ;
+  skos:prefLabel "氢气"@zh , "hydrogen"@en .
+rfd:fraction-h2s a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "h2s" ;
+  skos:prefLabel "硫化氢"@zh , "hydrogen sulfide"@en .

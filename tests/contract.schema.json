@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "docs/contract.md §2 and §4 as JSON Schema. Optional fields are absent when unset (never null), except cut_start / cut_end.",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[^\\s]+$"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "number": {"type": "number"},
+    "species": {
+      "type": "object",
+      "required": ["id", "kind", "label", "formula", "molar_mass", "sulfur_mass_fraction", "smiles", "approximate", "boiling_point"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["molecule", "lump"]},
+        "label": {"type": "string"},
+        "formula": {"type": "string"},
+        "molar_mass": {"type": "number", "exclusiveMinimum": 0},
+        "sulfur_mass_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "smiles": {"type": "string"},
+        "inchikey": {"type": "string"},
+        "cas": {"type": "string"},
+        "series": {"type": "string"},
+        "carbon_number": {"type": "integer"},
+        "representative_smiles": {"type": "string"},
+        "approximate": {"type": "boolean"},
+        "boiling_point": {"$ref": "#/$defs/id"}
+      }
+    },
+    "stream": {
+      "type": "object",
+      "required": ["id", "label", "fraction_type", "basis_mass_kg"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"type": "string"},
+        "fraction_type": {"enum": ["crude", "naphtha", "diesel", "atm_residue", "treated_diesel", "hydrogen", "h2s"]},
+        "basis_mass_kg": {"type": "number", "minimum": 0},
+        "generated_by": {"$ref": "#/$defs/id"},
+        "from_sample": {"$ref": "#/$defs/id"}
+      }
+    },
+    "composition": {
+      "type": "object",
+      "required": ["id", "stream", "version", "is_current", "entries"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "stream": {"$ref": "#/$defs/id"},
+        "version": {"type": "integer", "minimum": 1},
+        "is_current": {"type": "boolean"},
+        "was_revision_of": {"$ref": "#/$defs/id"},
+        "generated_by": {"$ref": "#/$defs/id"},
+        "entries": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["species", "mass_fraction"], "additionalProperties": false,
+            "properties": {"species": {"$ref": "#/$defs/id"}, "mass_fraction": {"type": "number", "minimum": 0, "maximum": 1}}
+          }
+        }
+      }
+    },
+    "property": {
+      "type": "object",
+      "required": ["id", "subject", "property", "value", "unit", "origin"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "subject": {"$ref": "#/$defs/id"},
+        "property": {"enum": ["sulfur_content", "yield", "normal_boiling_point", "sulfur_removed"]},
+        "value": {"type": "number"},
+        "unit": {"enum": ["PERCENT", "DEG_C"]},
+        "origin": {"enum": ["measured", "calculated", "reference", "estimated"]},
+        "procedure": {"type": "string"},
+        "run": {"$ref": "#/$defs/id"},
+        "lab": {"type": "string"},
+        "date": {"type": "string", "format": "date"}
+      },
+      "allOf": [
+        {"if": {"properties": {"origin": {"const": "measured"}}}, "then": {"required": ["procedure", "lab", "date"]}},
+        {"if": {"properties": {"origin": {"const": "calculated"}}}, "then": {"required": ["run"]}},
+        {"if": {"properties": {"origin": {"enum": ["reference", "estimated"]}}}, "then": {"required": ["procedure"]}}
+      ]
+    },
+    "run": {
+      "type": "object",
+      "required": ["id", "kind", "used", "generated", "started_at", "agent", "code_version"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["cut", "hds", "blend", "correction"]},
+        "used": {"$ref": "#/$defs/ids"},
+        "generated": {"$ref": "#/$defs/ids"},
+        "started_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"},
+        "agent": {"type": "string"},
+        "code_version": {"type": "string"}
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": ["id", "unit_type", "inlets", "outlets"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "unit_type": {"enum": ["CDU", "HDS"]},
+        "inlets": {"$ref": "#/$defs/ids"},
+        "outlets": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "cut_scheme": {
+      "type": "object",
+      "required": ["id", "version", "illustrative", "cuts"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"type": "integer"},
+        "illustrative": {"const": true},
+        "cuts": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["fraction_type", "cut_start", "cut_end"], "additionalProperties": false,
+            "properties": {
+              "fraction_type": {"type": "string"},
+              "cut_start": {"type": ["number", "null"]},
+              "cut_end": {"type": ["number", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "reaction_rule": {
+      "type": "object",
+      "required": ["id", "version", "applies_to", "reactant", "products", "h2_nu", "conversion", "illustrative"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"type": "integer"},
+        "applies_to": {"type": "string"},
+        "reactant": {"$ref": "#/$defs/id"},
+        "products": {
+          "type": "array",
+          "items": {"type": "object", "required": ["species", "nu"], "additionalProperties": false,
+                    "properties": {"species": {"$ref": "#/$defs/id"}, "nu": {"type": "integer"}}}
+        },
+        "h2_nu": {"type": "integer"},
+        "conversion": {"type": "number", "minimum": 0, "maximum": 1},
+        "illustrative": {"const": true}
+      }
+    },
+    "method_edition": {
+      "type": "object",
+      "required": ["id", "label", "status", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"type": "string"},
+        "status": {"enum": ["current", "superseded", "withdrawn"]},
+        "supersedes": {"$ref": "#/$defs/id"},
+        "source": {"type": "string"}
+      }
+    },
+    "sample": {
+      "type": "object",
+      "required": ["id", "label", "received_on", "lab", "analyst"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "label": {"type": "string"}, "received_on": {"type": "string"},
+        "lab": {"type": "string"}, "analyst": {"type": "string"}
+      }
+    },
+    "observable_property": {
+      "type": "object",
+      "required": ["id", "label", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"}, "label": {"type": "string"}, "unit": {"enum": ["PERCENT", "DEG_C"]},
+        "comparison_tolerance": {"type": "number"}
+      }
+    },
+    "data_source": {
+      "type": "object", "required": ["id", "label"], "additionalProperties": false,
+      "properties": {"id": {"type": "string"}, "label": {"type": "string"}}
+    },
+    "scenario": {
+      "type": "object",
+      "required": ["meta", "species", "streams", "compositions", "properties", "runs", "units", "cut_schemes",
+                   "reaction_rules", "method_editions", "lineage"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "type": "object",
+          "required": ["synthetic", "seed", "code_version", "generated_at", "disclaimers"],
+          "properties": {
+            "synthetic": {"const": true},
+            "seed": {"type": "integer"},
+            "code_version": {"type": "string"},
+            "generated_at": {"type": "string"},
+            "namespace": {"type": "string"},
+            "disclaimers": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+          }
+        },
+        "species": {"type": "array", "items": {"$ref": "#/$defs/species"}},
+        "streams": {"type": "array", "items": {"$ref": "#/$defs/stream"}},
+        "compositions": {"type": "array", "items": {"$ref": "#/$defs/composition"}},
+        "properties": {"type": "array", "items": {"$ref": "#/$defs/property"}},
+        "runs": {"type": "array", "items": {"$ref": "#/$defs/run"}},
+        "units": {"type": "array", "items": {"$ref": "#/$defs/unit"}},
+        "cut_schemes": {"type": "array", "items": {"$ref": "#/$defs/cut_scheme"}},
+        "reaction_rules": {"type": "array", "items": {"$ref": "#/$defs/reaction_rule"}},
+        "method_editions": {"type": "array", "items": {"$ref": "#/$defs/method_edition"}},
+        "samples": {"type": "array", "items": {"$ref": "#/$defs/sample"}},
+        "observable_properties": {"type": "array", "items": {"$ref": "#/$defs/observable_property"}},
+        "data_sources": {"type": "array", "items": {"$ref": "#/$defs/data_source"}},
+        "lineage": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["from", "predicate", "to"], "additionalProperties": false,
+            "properties": {
+              "from": {"$ref": "#/$defs/id"},
+              "predicate": {"enum": ["wasInformedBy", "hasFeatureOfInterest", "usedProcedure", "used", "wasGeneratedBy", "wasRevisionOf", "of_stream", "from_sample"]},
+              "to": {"$ref": "#/$defs/id"}
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["rules", "datasets", "matrix"],
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {"type": "object", "required": ["id", "title", "severity"], "additionalProperties": false,
+                    "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "severity": {"enum": ["Violation", "Warning"]}}}
+        },
+        "datasets": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "label", "results"], "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^(good|bad-R[1-8])$"},
+              "label": {"type": "string"},
+              "results": {
+                "type": "array",
+                "items": {"type": "object", "required": ["rule", "severity", "focus", "message"], "additionalProperties": false,
+                          "properties": {"rule": {"type": "string"}, "severity": {"enum": ["Violation", "Warning", "Info"]},
+                                         "focus": {"type": "string"}, "message": {"type": "string"}}}
+              }
+            }
+          }
+        },
+        "matrix": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+      }
+    },
+    "queries": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {
+        "type": "object", "required": ["id", "title", "question", "sparql"], "additionalProperties": false,
+        "properties": {"id": {"type": "string", "pattern": "^cq[1-7]$"}, "title": {"type": "string"},
+                       "question": {"type": "string"}, "sparql": {"type": "string", "pattern": "SELECT"}}
+      }
+    }
+  }
+}

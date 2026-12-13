@@ -1,0 +1,15 @@
+{
+ "id": "cq6",
+ "vars": [
+  "obs",
+  "edition",
+  "current"
+ ],
+ "rows": [
+  {
+   "obs": "obs-crude-S-meas-hist",
+   "edition": "gbt-17040-2008",
+   "current": "gbt-17040-2019"
+  }
+ ]
+}

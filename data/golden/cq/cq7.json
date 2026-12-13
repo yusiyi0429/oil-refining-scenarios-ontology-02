@@ -1,0 +1,89 @@
+{
+ "id": "cq7",
+ "vars": [
+  "node",
+  "type",
+  "lab",
+  "time"
+ ],
+ "rows": [
+  {
+   "node": "obs-diesel-S-calc-v1",
+   "type": "sosa:Observation"
+  },
+  {
+   "node": "obs-diesel-S-meas",
+   "type": "sosa:Observation",
+   "lab": "lab-A"
+  },
+  {
+   "node": "run-correct-v2",
+   "type": "CalculationRun",
+   "time": "2026-12-02T10:00:00+08:00"
+  },
+  {
+   "node": "run-cut-v1",
+   "type": "CalculationRun",
+   "time": "2026-12-01T09:00:00+08:00"
+  },
+  {
+   "node": "run-cut-v2",
+   "type": "CalculationRun",
+   "time": "2026-12-02T10:05:00+08:00"
+  },
+  {
+   "node": "run-hds-v2",
+   "type": "CalculationRun",
+   "time": "2026-12-02T10:10:00+08:00"
+  },
+  {
+   "node": "comp-crude-v1",
+   "type": "Composition"
+  },
+  {
+   "node": "comp-crude-v2",
+   "type": "Composition"
+  },
+  {
+   "node": "comp-diesel-v2",
+   "type": "Composition"
+  },
+  {
+   "node": "C-01",
+   "type": "CrudeSample",
+   "lab": "lab-A"
+  },
+  {
+   "node": "cutscheme-v1",
+   "type": "CutScheme"
+  },
+  {
+   "node": "gbt-17040-2019",
+   "type": "MethodEdition"
+  },
+  {
+   "node": "hds-46dmdbt",
+   "type": "ReactionRule"
+  },
+  {
+   "node": "hds-bt",
+   "type": "ReactionRule"
+  },
+  {
+   "node": "hds-dbt",
+   "type": "ReactionRule"
+  },
+  {
+   "node": "hds-thiophene",
+   "type": "ReactionRule"
+  },
+  {
+   "node": "crude",
+   "type": "Stream"
+  },
+  {
+   "node": "diesel",
+   "type": "Stream"
+  }
+ ]
+}

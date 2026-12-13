@@ -1,0 +1,27 @@
+{
+ "id": "cq4",
+ "vars": [
+  "calc",
+  "subject",
+  "property",
+  "calc_value",
+  "meas",
+  "meas_value",
+  "deviation",
+  "tolerance",
+  "run"
+ ],
+ "rows": [
+  {
+   "calc": "obs-diesel-S-calc-v1",
+   "subject": "diesel",
+   "property": "sulfur_content",
+   "calc_value": 2.082551204,
+   "meas": "obs-diesel-S-meas",
+   "meas_value": 1.769,
+   "deviation": 0.313551204,
+   "tolerance": 0.05,
+   "run": "run-cut-v1"
+  }
+ ]
+}

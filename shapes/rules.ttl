@@ -1,0 +1,117 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rfd:  <https://example.org/refinery-demo/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# 手写的 R1–R8。gen-shacl 生成的形状（shapes/generated.ttl）管类型、基数、封闭，一起跑。
+# R3、R6 的 sh:select 是占位符 "@@cqN@@"：构建时从 queries/cqN.rq 拼进来，同一段 SPARQL 只写一份。
+
+# SPARQL 约束里用到的前缀要先用 sh:declare 声明
+rfd:prefixes a owl:Ontology ;
+  sh:declare [ sh:prefix "rfd" ; sh:namespace "https://example.org/refinery-demo/"^^xsd:anyURI ] ,
+             [ sh:prefix "sosa" ; sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ] ,
+             [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] .
+
+rfd:R1-UnitMatchesProperty a sh:NodeShape ;
+  rdfs:label "R1 性质和单位对得上" ;
+  sh:targetClass sosa:Observation ;
+  sh:message "性质和单位对不上：硫含量、收率、脱除硫用 unit:PERCENT，沸点用 unit:DEG_C" ;
+  sh:or (
+    [ sh:property [ sh:path sosa:observedProperty ; sh:hasValue rfd:sulfur_content ] ,
+                  [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ]
+    [ sh:property [ sh:path sosa:observedProperty ; sh:hasValue rfd:yield ] ,
+                  [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ]
+    [ sh:property [ sh:path sosa:observedProperty ; sh:hasValue rfd:sulfur_removed ] ,
+                  [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ]
+    [ sh:property [ sh:path sosa:observedProperty ; sh:hasValue rfd:normal_boiling_point ] ,
+                  [ sh:path qudt:unit ; sh:hasValue unit:DEG_C ] ]
+  ) .
+
+rfd:R2-CompositionSum a sh:NodeShape ;
+  rdfs:label "R2 组成的质量分数之和为 1" ;
+  sh:targetClass rfd:Composition ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "质量分数之和为 {?total}，应为 1（容差 1e-6）" ;
+    sh:prefixes rfd:prefixes ;
+    sh:select """
+      SELECT $this ?total WHERE {
+        { SELECT $this (SUM(?w) AS ?total) WHERE {
+            $this rfd:entry ?e . ?e rfd:mass_fraction ?w .
+          } GROUP BY $this }
+        FILTER (ABS(?total - 1.0) > 0.000001)
+      }""" ] .
+
+rfd:R3-UnitMassBalance a sh:NodeShape ;
+  rdfs:label "R3 装置进出质量平衡（相对误差不超过 0.1%）" ;
+  sh:targetClass rfd:ProcessUnit ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "进口 {?in_mass} kg，出口 {?out_mass} kg，相对误差 {?rel_error} 超过 0.1%" ;
+    sh:prefixes rfd:prefixes ;
+    sh:select "@@cq5@@" ] .
+
+rfd:R4-CutsDoNotOverlap a sh:NodeShape ;
+  rdfs:label "R4 同一切割方案里区间不重叠" ;
+  sh:targetClass rfd:CutScheme ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "切割区间 {?a} 与 {?b} 重叠" ;
+    sh:prefixes rfd:prefixes ;
+    sh:select """
+      SELECT $this ?a ?b WHERE {
+        $this rfd:cut ?a , ?b .
+        FILTER (STR(?a) < STR(?b))
+        OPTIONAL { ?a rfd:cut_start ?as }
+        OPTIONAL { ?a rfd:cut_end ?ae }
+        OPTIONAL { ?b rfd:cut_start ?bs }
+        OPTIONAL { ?b rfd:cut_end ?be }
+        FILTER (COALESCE(?as, -1.0e9) < COALESCE(?be, 1.0e9) && COALESCE(?bs, -1.0e9) < COALESCE(?ae, 1.0e9))
+      }""" ] .
+
+rfd:R5-SupersededEdition a sh:NodeShape ;
+  rdfs:label "R5 实测用的方法版本已被代替" ;
+  sh:targetClass sosa:Observation ;
+  sh:severity sh:Warning ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "方法版本 {?edition} 已被 {?newer} 代替" ;
+    sh:prefixes rfd:prefixes ;
+    sh:select """
+      SELECT $this ?edition ?newer WHERE {
+        $this sosa:usedProcedure ?edition .
+        ?newer rfd:supersedes ?edition .
+      }""" ] .
+
+rfd:R6-CalcVsMeasured a sh:NodeShape ;
+  rdfs:label "R6 计算值与实测值偏差超过阈值（只比较当前组成版本算出的值）" ;
+  sh:targetClass sosa:Observation ;
+  sh:severity sh:Warning ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "计算值 {?calc_value} 与实测值 {?meas_value}（{?meas}）偏差 {?deviation}，超过阈值 {?tolerance}" ;
+    sh:prefixes rfd:prefixes ;
+    sh:select "@@cq4@@" ] .
+
+rfd:R7-CalculatedHasRun a sh:NodeShape ;
+  rdfs:label "R7 计算值必须指向一个计算运行" ;
+  sh:targetClass sosa:Observation ;
+  sh:message "计算值没有用 prov:wasInformedBy 指向一个计算运行" ;
+  sh:or (
+    [ sh:property [ sh:path rfd:origin ; sh:in ( "measured" "reference" "estimated" ) ] ]
+    [ sh:property [ sh:path prov:wasInformedBy ; sh:minCount 1 ; sh:class rfd:CalculationRun ] ]
+  ) .
+
+rfd:R8-MeasuredHasEdition a sh:NodeShape ;
+  rdfs:label "R8 实测值必须写方法版本" ;
+  sh:targetClass sosa:Observation ;
+  sh:message "实测值没有用 sosa:usedProcedure 写方法版本" ;
+  sh:or (
+    [ sh:property [ sh:path rfd:origin ; sh:in ( "calculated" "reference" "estimated" ) ] ]
+    [ sh:property [ sh:path sosa:usedProcedure ; sh:minCount 1 ; sh:class rfd:MethodEdition ] ]
+  ) .

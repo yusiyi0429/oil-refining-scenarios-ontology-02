@@ -1,0 +1,606 @@
+{
+ "AFABGHUZZDYHJO-UHFFFAOYSA-N": {
+  "cas": "107-83-5",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 333.362098623
+ },
+ "BGHCVCJVXZWKCC-UHFFFAOYSA-N": {
+  "cas": "629-59-4",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 526.65
+ },
+ "BLRBGKYYWDBAQQ-UHFFFAOYSA-N": {
+  "cas": "1795-17-1",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 604.15
+ },
+ "BPNQMPWZDNUCPT-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "CDKDZKXSXLNROY-UHFFFAOYSA-N": {
+  "cas": "2189-60-8",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 536.15
+ },
+ "CGYPQNMWMIAYLF-UHFFFAOYSA-N": {
+  "cas": "2657-43-4",
+  "method": "JOBACK",
+  "methods": [
+   "JOBACK"
+  ],
+  "tb_k": 845.12
+ },
+ "CJBFZKZYIPBBTO-UHFFFAOYSA-N": {
+  "cas": "1560-96-9",
+  "method": "YAWS",
+  "methods": [
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 521.05
+ },
+ "DEQLTFPCJRGSHW-UHFFFAOYSA-N": {
+  "cas": "1459-09-2",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 658.15
+ },
+ "DIOQZVSQGTUSAI-UHFFFAOYSA-N": {
+  "cas": "124-18-5",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 447.270229382
+ },
+ "FBXWCEKQCVOOLT-UHFFFAOYSA-N": {
+  "cas": "1795-15-9",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 536.15
+ },
+ "FCEHBMOGCRZNNI-UHFFFAOYSA-N": {
+  "cas": "95-15-8",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 494.05
+ },
+ "GGBJHURWWWLEQH-UHFFFAOYSA-N": {
+  "cas": "1678-93-9",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 454.05
+ },
+ "GNIRVHCIRQLMNH-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "GOTHKCARNFTUSW-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "GRHRSOQTWNKWMH-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "GVEDOIATHPCYGS-UHFFFAOYSA-N": {
+  "cas": "612-75-9",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 562.75
+ },
+ "HMSWAIKSFDFLKN-UHFFFAOYSA-N": {
+  "cas": "630-01-3",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 688.15
+ },
+ "HOWGUJZVBDQJKV-UHFFFAOYSA-N": {
+  "cas": "629-97-0",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 641.297770807
+ },
+ "HPPLZROUJULWGU-UHFFFAOYSA-N": {
+  "cas": "2398-68-7",
+  "method": "COMMON_CHEMISTRY",
+  "methods": [
+   "COMMON_CHEMISTRY",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 702.15
+ },
+ "HZHXSQHRMQAQFT-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "HZZUFNXZYKMRBE-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "IJDNQMDRQITEOD-UHFFFAOYSA-N": {
+  "cas": "106-97-8",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 272.659900526
+ },
+ "IYYZUPMFVPLQIF-UHFFFAOYSA-N": {
+  "cas": "132-65-0",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 604.75
+ },
+ "JCCCMAAJYSNBPR-UHFFFAOYSA-N": {
+  "cas": "872-55-9",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 409.15
+ },
+ "JQMPJOXNMWUULP-UHFFFAOYSA-N": {
+  "cas": "1560-82-3",
+  "method": "JOBACK",
+  "methods": [
+   "JOBACK"
+  ],
+  "tb_k": 702.52
+ },
+ "JXTPJDDICSTXJX-UHFFFAOYSA-N": {
+  "cas": "638-68-6",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 724.15
+ },
+ "KLEOOLAJSJPMDB-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "KSHDXWBFMOFZRX-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "KWKXNDCHNDYVRT-UHFFFAOYSA-N": {
+  "cas": "123-01-3",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 602.15
+ },
+ "MKXFZSKPHCNICK-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "MYAQZIAVOLKEGW-UHFFFAOYSA-N": {
+  "cas": "1207-12-1",
+  "method": "COMMON_CHEMISTRY",
+  "methods": [
+   "COMMON_CHEMISTRY",
+   "JOBACK"
+  ],
+  "tb_k": 613.15
+ },
+ "NLAGNNORBYGNAV-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "NRHBFNBZAZZTAU-UHFFFAOYSA-N": {
+  "cas": "6812-38-0",
+  "method": "YAWS",
+  "methods": [
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 652.16
+ },
+ "OCKPCBLVNKHBMX-UHFFFAOYSA-N": {
+  "cas": "104-51-8",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 456.45
+ },
+ "OVGNXMWLOJPCNH-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "PSPNTGGVAYLSJO-UHFFFAOYSA-N": {
+  "cas": "4443-55-4",
+  "method": "YAWS",
+  "methods": [
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 695.15
+ },
+ "QBZYESUVLSUCOS-UHFFFAOYSA-N": {
+  "cas": "60899-39-0",
+  "method": "WEBBOOK",
+  "methods": [
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 667.0
+ },
+ "QLHFNUCYNSURCI-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "QZVHYFUVMQIGGM-UHFFFAOYSA-N": {
+  "cas": "18794-77-9",
+  "method": "JOBACK",
+  "methods": [
+   "JOBACK"
+  ],
+  "tb_k": 499.48
+ },
+ "RJWUMFHQJJBBOD-UHFFFAOYSA-N": {
+  "cas": "1560-89-0",
+  "method": "WEBBOOK",
+  "methods": [
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 584.2
+ },
+ "RWSOTUBLDIXVET-UHFFFAOYSA-N": {
+  "cas": "7783-06-4",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_INORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA"
+  ],
+  "tb_k": 212.854883148
+ },
+ "RZJRJXONCZWCBN-UHFFFAOYSA-N": {
+  "cas": "593-45-3",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 589.15
+ },
+ "SGVYKUFIHHTIFL-UHFFFAOYSA-N": {
+  "cas": "871-83-0",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 440.15
+ },
+ "SYGOGDJHYYKXPD-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "UFHFLCQGNIYNRP-UHFFFAOYSA-N": {
+  "cas": "1333-74-0",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_INORG",
+   "COMMON_CHEMISTRY",
+   "YAWS"
+  ],
+  "tb_k": 20.3689085101
+ },
+ "UFWIBTONFRDIAS-UHFFFAOYSA-N": {
+  "cas": "91-20-3",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 491.15
+ },
+ "UHOVQNZJYSORNB-UHFFFAOYSA-N": {
+  "cas": "71-43-2",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 353.218780053
+ },
+ "UKAMWVYNAVUZEA-UHFFFAOYSA-N": {
+  "cas": "1134-62-9",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 559.15
+ },
+ "UNZUCYBKDGCJOZ-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "VLKZOEOYAKHREP-UHFFFAOYSA-N": {
+  "cas": "110-54-3",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 341.865616634
+ },
+ "WMFMOFURZNHHDD-UHFFFAOYSA-N": {
+  "cas": "61828-09-9",
+  "method": "YAWS",
+  "methods": [
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 731.15
+ },
+ "WSKIDLNEOUCFPT-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "WTZXYUKQGIAHJF-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "XDTMQSROBMDMFD-UHFFFAOYSA-N": {
+  "cas": "110-82-7",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 353.864948368
+ },
+ "XXKJPQUVYBHFBU-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "YNQLUTRBYVCPMQ-UHFFFAOYSA-N": {
+  "cas": "100-41-4",
+  "method": "HEOS",
+  "methods": [
+   "HEOS",
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 409.314225797
+ },
+ "YTPLMLYBLZKORZ-UHFFFAOYSA-N": {
+  "cas": "110-02-1",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 357.25
+ },
+ "ZHZYRSVODKBMNY-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "ZRNSSRODJSSVEJ-UHFFFAOYSA-N": {
+  "cas": null,
+  "method": null,
+  "methods": [],
+  "tb_k": null
+ },
+ "ZUOUZKKEUPVFJK-UHFFFAOYSA-N": {
+  "cas": "92-52-4",
+  "method": "CRC_ORG",
+  "methods": [
+   "CRC_ORG",
+   "COMMON_CHEMISTRY",
+   "WEBBOOK",
+   "YAWS",
+   "WIKIDATA",
+   "JOBACK"
+  ],
+  "tb_k": 528.35
+ },
+ "ZYLUTTJKFBSYOL-UHFFFAOYSA-N": {
+  "cas": "61828-05-5",
+  "method": "YAWS",
+  "methods": [
+   "YAWS",
+   "JOBACK"
+  ],
+  "tb_k": 727.15
+ }
+}

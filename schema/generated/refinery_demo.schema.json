@@ -1,0 +1,1022 @@
+{
+    "$defs": {
+        "Agent": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Agent",
+            "type": "object"
+        },
+        "CalculationRun": {
+            "additionalProperties": false,
+            "description": "\u4e00\u6b21\u8ba1\u7b97\u8fd0\u884c\uff08prov:Activity\uff09",
+            "properties": {
+                "agent": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "code_version": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "generated": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "kind": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RunKindEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "started_at": {
+                    "format": "date-time",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "used": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "CalculationRun",
+            "type": "object"
+        },
+        "Composition": {
+            "additionalProperties": false,
+            "description": "\u67d0\u7269\u6d41\u67d0\u4e00\u7248\u7684\u7ec4\u6210\uff1b\u6309\u7248\u672c\u5b58\uff0c\u4e0d\u8986\u76d6",
+            "properties": {
+                "entry": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "generated_by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_current": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "of_stream": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "was_revision_of": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Composition",
+            "type": "object"
+        },
+        "CompositionEntry": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "mass_fraction": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "species": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "CompositionEntry",
+            "type": "object"
+        },
+        "CrudeSample": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "analyst": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "lab": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "received_on": {
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "CrudeSample",
+            "type": "object"
+        },
+        "Cut": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "cut_end": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "cut_start": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "fraction_type": {
+                    "description": "\u998f\u5206\u7c7b\u578b\uff0cSKOS \u6982\u5ff5 rfd:fraction-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Cut",
+            "type": "object"
+        },
+        "CutScheme": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "cut": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "illustrative": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "CutScheme",
+            "type": "object"
+        },
+        "DataSource": {
+            "additionalProperties": false,
+            "description": "\u67e5\u8868\u6216\u4f30\u7b97\u7269\u6027\u7684\u6570\u636e\u6e90\uff08chemicals \u5e93\u7684\u65b9\u6cd5\u540d\u3001JOBACK\u3001\u7cfb\u5217\u5185\u63d2\u503c\uff09",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "DataSource",
+            "type": "object"
+        },
+        "DefinedMolecule": {
+            "additionalProperties": false,
+            "description": "\u663e\u5f0f\u5206\u5b50",
+            "properties": {
+                "approximate": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "boiling_point": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "carbon_number": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "cas": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "chebi_xref": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "formula": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "inchikey": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "molar_mass": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "representation": {
+                    "description": "\u5206\u5b50\u8868\u793a\u65b9\u6cd5\uff0cSKOS \u6982\u5ff5 rfd:representation-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "series": {
+                    "description": "\u540c\u7cfb\u7269\uff0cSKOS \u6982\u5ff5 rfd:series-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "smiles": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sulfur_mass_fraction": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "DefinedMolecule",
+            "type": "object"
+        },
+        "EditionStatusEnum": {
+            "description": "",
+            "enum": [
+                "current",
+                "superseded",
+                "withdrawn"
+            ],
+            "title": "EditionStatusEnum",
+            "type": "string"
+        },
+        "MethodEdition": {
+            "additionalProperties": false,
+            "description": "\u6d4b\u8bd5\u65b9\u6cd5\u7684\u4e00\u4e2a\u7248\u672c",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/EditionStatusEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "supersedes": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "MethodEdition",
+            "type": "object"
+        },
+        "MolecularLump": {
+            "additionalProperties": false,
+            "description": "\u96c6\u603b\uff1a\u540c\u7cfb\u7269 \u00d7 \u78b3\u6570\u7684\u4e00\u683c\uff1b\u7269\u6027\u53d6\u81ea\u4ee3\u8868\u5206\u5b50\uff0c\u8fd1\u4f3c",
+            "properties": {
+                "approximate": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "boiling_point": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "carbon_number": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "formula": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "molar_mass": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "representation": {
+                    "description": "\u5206\u5b50\u8868\u793a\u65b9\u6cd5\uff0cSKOS \u6982\u5ff5 rfd:representation-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "representative_smiles": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "series": {
+                    "description": "\u540c\u7cfb\u7269\uff0cSKOS \u6982\u5ff5 rfd:series-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sulfur_mass_fraction": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "MolecularLump",
+            "type": "object"
+        },
+        "ObservableProperty": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "comparison_tolerance": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "unit": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "ObservableProperty",
+            "type": "object"
+        },
+        "OriginEnum": {
+            "description": "",
+            "enum": [
+                "measured",
+                "calculated",
+                "reference",
+                "estimated"
+            ],
+            "title": "OriginEnum",
+            "type": "string"
+        },
+        "Procedure": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Procedure",
+            "type": "object"
+        },
+        "ProcessUnit": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "inlet": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "outlet": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "unit_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/UnitTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "ProcessUnit",
+            "type": "object"
+        },
+        "PropertyValue": {
+            "additionalProperties": false,
+            "description": "\u4e00\u4e2a\u6027\u8d28\u503c\uff1a\u5b9e\u6d4b\u3001\u8ba1\u7b97\u3001\u67e5\u8868\u6216\u4f30\u7b97\uff0c\u7528 origin \u533a\u5206",
+            "if": {
+                "properties": {
+                    "origin": {
+                        "const": "measured"
+                    }
+                },
+                "required": [
+                    "origin"
+                ]
+            },
+            "properties": {
+                "date": {
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "lab": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "origin": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/OriginEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "procedure": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "property": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "run": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "subject": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "unit": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "value": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "then": {
+                "properties": {
+                    "procedure": {}
+                },
+                "required": [
+                    "procedure"
+                ]
+            },
+            "title": "PropertyValue",
+            "type": "object"
+        },
+        "ReactionProduct": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "nu": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "species": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "ReactionProduct",
+            "type": "object"
+        },
+        "ReactionRule": {
+            "additionalProperties": false,
+            "description": "\u793a\u610f\u8f6c\u5316\u89c4\u5219\uff08\u76f4\u63a5\u8131\u786b\u8def\u5f84\uff09\uff1b\u8f6c\u5316\u7387\u662f\u5408\u6210\u53c2\u6570",
+            "properties": {
+                "applies_to": {
+                    "description": "\u7cfb\u5217\u6982\u5ff5\uff08rfd:series-<\u4ee3\u7801>\uff09\u6216\u7ec4\u5206",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "conversion": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "h2_nu": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "illustrative": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "product": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "reactant": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "ReactionRule",
+            "type": "object"
+        },
+        "RunKindEnum": {
+            "description": "",
+            "enum": [
+                "cut",
+                "hds",
+                "blend",
+                "correction"
+            ],
+            "title": "RunKindEnum",
+            "type": "string"
+        },
+        "Species": {
+            "additionalProperties": false,
+            "description": "\u7ec4\u5206\u3002\u5206\u5b50\u5f0f\u3001\u6469\u5c14\u8d28\u91cf\u3001\u786b\u8d28\u91cf\u5206\u6570\u7531 RDKit \u4ece SMILES \u7b97\u51fa\uff1b\u6cb8\u70b9\u8d70 PropertyValue\u3002",
+            "properties": {
+                "approximate": {
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "boiling_point": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "carbon_number": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "formula": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "molar_mass": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "representation": {
+                    "description": "\u5206\u5b50\u8868\u793a\u65b9\u6cd5\uff0cSKOS \u6982\u5ff5 rfd:representation-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "series": {
+                    "description": "\u540c\u7cfb\u7269\uff0cSKOS \u6982\u5ff5 rfd:series-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sulfur_mass_fraction": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Species",
+            "type": "object"
+        },
+        "Stream": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "basis_mass_kg": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "fraction_type": {
+                    "description": "\u998f\u5206\u7c7b\u578b\uff0cSKOS \u6982\u5ff5 rfd:fraction-<\u4ee3\u7801>",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "from_sample": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "generated_by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Stream",
+            "type": "object"
+        },
+        "Thing": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Thing",
+            "type": "object"
+        },
+        "UnitTypeEnum": {
+            "description": "",
+            "enum": [
+                "CDU",
+                "HDS"
+            ],
+            "title": "UnitTypeEnum",
+            "type": "string"
+        }
+    },
+    "$id": "https://example.org/refinery-demo",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": true,
+    "metamodel_version": "1.12.0",
+    "title": "refinery_demo",
+    "type": "object",
+    "version": "0.1.0"
+}
+

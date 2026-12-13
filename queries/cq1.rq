@@ -1,0 +1,23 @@
+# CQ1 柴油馏分硫含量是多少？是实测还是计算？计算用了哪版组成、哪版切割方案？
+PREFIX rfd:  <https://example.org/refinery-demo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?obs ?origin ?value ?unit ?procedure ?lab ?run ?composition ?is_current ?cut_scheme
+FROM <https://example.org/refinery-demo/graph/instances>
+WHERE {
+  ?obs sosa:hasFeatureOfInterest rfd:diesel ;
+       sosa:observedProperty rfd:sulfur_content ;
+       rfd:origin ?origin ;
+       sosa:hasSimpleResult ?value ;
+       qudt:unit ?unit .
+  OPTIONAL { ?obs sosa:usedProcedure ?procedure }
+  OPTIONAL { ?obs rfd:lab ?lab }
+  OPTIONAL {
+    ?obs prov:wasInformedBy ?run .
+    ?run prov:used ?composition , ?cut_scheme .
+    ?composition a rfd:Composition ; rfd:is_current ?is_current .
+    ?cut_scheme a rfd:CutScheme .
+  }
+}
+ORDER BY ?origin ?obs

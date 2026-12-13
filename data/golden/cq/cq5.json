@@ -1,0 +1,23 @@
+{
+ "id": "cq5",
+ "vars": [
+  "unit",
+  "in_mass",
+  "out_mass",
+  "rel_error"
+ ],
+ "rows": [
+  {
+   "unit": "cdu",
+   "in_mass": 100.0,
+   "out_mass": 100.0,
+   "rel_error": 0.0
+  },
+  {
+   "unit": "hds",
+   "in_mass": 44.55191918,
+   "out_mass": 44.55191918,
+   "rel_error": 5.162512539e-11
+  }
+ ]
+}

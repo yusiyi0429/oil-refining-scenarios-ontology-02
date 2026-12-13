@@ -1,0 +1,45 @@
+{
+ "id": "cq1",
+ "vars": [
+  "obs",
+  "origin",
+  "value",
+  "unit",
+  "procedure",
+  "lab",
+  "run",
+  "composition",
+  "is_current",
+  "cut_scheme"
+ ],
+ "rows": [
+  {
+   "obs": "obs-diesel-S-calc-v1",
+   "origin": "calculated",
+   "value": 2.082551204,
+   "unit": "unit:PERCENT",
+   "run": "run-cut-v1",
+   "composition": "comp-crude-v1",
+   "is_current": false,
+   "cut_scheme": "cutscheme-v1"
+  },
+  {
+   "obs": "obs-diesel-S-calc-v2",
+   "origin": "calculated",
+   "value": 1.769,
+   "unit": "unit:PERCENT",
+   "run": "run-cut-v2",
+   "composition": "comp-crude-v2",
+   "is_current": true,
+   "cut_scheme": "cutscheme-v1"
+  },
+  {
+   "obs": "obs-diesel-S-meas",
+   "origin": "measured",
+   "value": 1.769,
+   "unit": "unit:PERCENT",
+   "procedure": "gbt-17040-2019",
+   "lab": "lab-A"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "cq3",
+ "vars": [
+  "run",
+  "diesel_sulfur",
+  "treated_sulfur",
+  "species",
+  "removed_share"
+ ],
+ "rows": [
+  {
+   "run": "run-hds-v2",
+   "diesel_sulfur": 1.769,
+   "treated_sulfur": 0.3069524729,
+   "species": "dbt",
+   "removed_share": 20.11904659
+  },
+  {
+   "run": "run-hds-v2",
+   "diesel_sulfur": 1.769,
+   "treated_sulfur": 0.3069524729,
+   "species": "benzothiophene",
+   "removed_share": 17.680538
+  },
+  {
+   "run": "run-hds-v2",
+   "diesel_sulfur": 1.769,
+   "treated_sulfur": 0.3069524729,
+   "species": "lump-BT-C10",
+   "removed_share": 17.17078486
+  },
+  {
+   "run": "run-hds-v2",
+   "diesel_sulfur": 1.769,
+   "treated_sulfur": 0.3069524729,
+   "species": "lump-T-C10",
+   "removed_share": 10.07991351
+  },
+  {
+   "run": "run-hds-v2",
+   "diesel_sulfur": 1.769,
+   "treated_sulfur": 0.3069524729,
+   "species": "dmdbt46",
+   "removed_share": 9.455049232
+  },
+  {
+   "run": "run-hds-v2",
+   "diesel_sulfur": 1.769,
+   "treated_sulfur": 0.3069524729,
+   "species": "lump-T-C14",
+   "removed_share": 8.367459292
+  }
+ ]
+}

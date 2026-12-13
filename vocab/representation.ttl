@@ -1,0 +1,14 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rfd:  <https://example.org/refinery-demo/> .
+
+# 分子表示方法概念方案。demo 实现 explicit 和 MTHS；SOL 只占位，留作向专家请教的问题。
+rfd:representation a skos:ConceptScheme ;
+  skos:prefLabel "分子表示方法"@zh , "molecular representation method"@en .
+
+rfd:representation-explicit a skos:Concept ; skos:inScheme rfd:representation ; skos:notation "explicit" ;
+  skos:prefLabel "显式分子"@zh , "explicit molecule"@en .
+rfd:representation-MTHS a skos:Concept ; skos:inScheme rfd:representation ; skos:notation "MTHS" ;
+  skos:prefLabel "同系物 × 碳数矩阵"@zh , "molecular type and homologous series"@en .
+rfd:representation-SOL a skos:Concept ; skos:inScheme rfd:representation ; skos:notation "SOL" ;
+  skos:prefLabel "结构导向集总"@zh , "structure-oriented lumping"@en ;
+  skos:scopeNote "未实现，占位"@zh .

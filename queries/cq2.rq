@@ -1,0 +1,17 @@
+# CQ2 柴油馏分（当前组成版本）里哪几个组分贡献了大部分硫？累计到 80% 的截断在 Python 里做。
+PREFIX rfd: <https://example.org/refinery-demo/>
+SELECT ?composition ?species ?mass_fraction ?sulfur_mass_fraction ?share
+FROM <https://example.org/refinery-demo/graph/instances>
+WHERE {
+  { SELECT ?composition (SUM(?w0 * ?s0) AS ?total) WHERE {
+      ?composition rfd:of_stream rfd:diesel ; rfd:is_current true ; rfd:entry ?e0 .
+      ?e0 rfd:species ?sp0 ; rfd:mass_fraction ?w0 .
+      ?sp0 rfd:sulfur_mass_fraction ?s0 .
+    } GROUP BY ?composition }
+  ?composition rfd:entry ?e .
+  ?e rfd:species ?species ; rfd:mass_fraction ?mass_fraction .
+  ?species rfd:sulfur_mass_fraction ?sulfur_mass_fraction .
+  FILTER (?sulfur_mass_fraction > 0)
+  BIND (?mass_fraction * ?sulfur_mass_fraction / ?total AS ?share)
+}
+ORDER BY DESC(?share) ?species

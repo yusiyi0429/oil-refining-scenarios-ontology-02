@@ -1,0 +1,17 @@
+# CQ5 哪个装置的物料不平衡？列出每个装置的进出质量和相对误差（100 kg 原油基准）。
+# R3 用同一段查询体：#@shape 行只在 SHACL 形状里生效（相对误差超过 0.1% 才报）。
+#@this ?unit
+PREFIX rfd: <https://example.org/refinery-demo/>
+SELECT ?unit ?in_mass ?out_mass ?rel_error
+FROM <https://example.org/refinery-demo/graph/instances>
+WHERE {
+  { SELECT ?unit (SUM(?mi) AS ?in_mass) WHERE {
+      ?unit rfd:inlet ?si . ?si rfd:basis_mass_kg ?mi .
+    } GROUP BY ?unit }
+  { SELECT ?unit (SUM(?mo) AS ?out_mass) WHERE {
+      ?unit rfd:outlet ?so . ?so rfd:basis_mass_kg ?mo .
+    } GROUP BY ?unit }
+  BIND (ABS(?in_mass - ?out_mass) / ?in_mass AS ?rel_error)
+  #@shape FILTER (?rel_error > 0.001)
+}
+ORDER BY ?unit

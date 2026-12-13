@@ -1,0 +1,11 @@
+# CQ6 哪些实测值用了已被代替的方法版本？现行的是哪一版（沿代替链走到头）？
+PREFIX rfd:  <https://example.org/refinery-demo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+SELECT ?obs ?edition ?current
+FROM <https://example.org/refinery-demo/graph/instances>
+WHERE {
+  ?obs sosa:usedProcedure ?edition .
+  ?current rfd:supersedes+ ?edition .
+  FILTER NOT EXISTS { ?newer rfd:supersedes ?current }
+}
+ORDER BY ?obs

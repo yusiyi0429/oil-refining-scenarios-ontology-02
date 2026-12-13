@@ -1,0 +1,16 @@
+# CQ7 精制柴油的计算硫含量（当前版本）能追到哪些运行、组成和规则版本、实测值、方法版本和样品？
+# 属性路径只给节点；要画链时再查这些节点之间的边（scenario.json 的 lineage）。
+PREFIX rfd:  <https://example.org/refinery-demo/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+SELECT DISTINCT ?node ?type ?lab ?time
+FROM <https://example.org/refinery-demo/graph/instances>
+WHERE {
+  rfd:obs-treated_diesel-S-calc-v2
+    (prov:wasInformedBy|prov:used|prov:wasGeneratedBy|sosa:usedProcedure|rfd:of_stream|rfd:from_sample)+ ?node .
+  ?node a ?type .
+  FILTER (?type != prov:Activity)
+  OPTIONAL { ?node rfd:lab ?lab }
+  OPTIONAL { ?node prov:startedAtTime ?time }
+}
+ORDER BY ?type ?node

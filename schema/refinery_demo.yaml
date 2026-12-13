@@ -1,0 +1,281 @@
+id: https://example.org/refinery-demo
+name: refinery_demo
+title: 炼油场景本体 demo（分子层面 · 工艺流程 · 出处）
+description: >-
+  合成原油从分子组成到常压切割、示意加氢脱硫的小流程。槽名与 docs/contract.md 的 JSON 字段同名，
+  slot_uri 给出 RDF 谓词。所有实例数据都是合成的。
+version: 0.1.0
+license: CC-BY-4.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rfd: https://example.org/refinery-demo/
+  prov: http://www.w3.org/ns/prov#
+  sosa: http://www.w3.org/ns/sosa/
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+  skos: http://www.w3.org/2004/02/skos/core#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+default_prefix: rfd
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Thing:
+    abstract: true
+    slots: [id, label]
+
+  # ---- 组分与分子表示 ----
+  Species:
+    is_a: Thing
+    abstract: true
+    description: 组分。分子式、摩尔质量、硫质量分数由 RDKit 从 SMILES 算出；沸点走 PropertyValue。
+    slots: [formula, molar_mass, sulfur_mass_fraction, series, carbon_number, approximate, representation, boiling_point]
+  DefinedMolecule:
+    is_a: Species
+    description: 显式分子
+    slots: [smiles, inchikey, cas, chebi_xref]
+  MolecularLump:
+    is_a: Species
+    description: 集总：同系物 × 碳数的一格；物性取自代表分子，近似
+    slots: [representative_smiles]
+
+  # ---- 样品、物流与组成 ----
+  CrudeSample:
+    is_a: Thing
+    slots: [received_on, lab, analyst]
+  Stream:
+    is_a: Thing
+    slots: [fraction_type, basis_mass_kg, from_sample, generated_by]
+  Composition:
+    is_a: Thing
+    description: 某物流某一版的组成；按版本存，不覆盖
+    slots: [of_stream, version, is_current, was_revision_of, generated_by, entry]
+  CompositionEntry:
+    is_a: Thing
+    slots: [species, mass_fraction]
+
+  # ---- 性质与测量 ----
+  ObservableProperty:
+    is_a: Thing
+    class_uri: sosa:ObservableProperty
+    slots: [unit, comparison_tolerance]
+  PropertyValue:
+    is_a: Thing
+    class_uri: sosa:Observation
+    description: 一个性质值：实测、计算、查表或估算，用 origin 区分
+    slots: [subject, property, value, unit, origin, procedure, run, lab, date]
+    rules:
+      - preconditions:
+          slot_conditions:
+            origin: {equals_string: measured}
+        postconditions:
+          slot_conditions:
+            procedure: {required: true}
+  Procedure:
+    is_a: Thing
+    abstract: true
+  MethodEdition:
+    is_a: Procedure
+    description: 测试方法的一个版本
+    slots: [status, supersedes, source]
+  DataSource:
+    is_a: Procedure
+    description: 查表或估算物性的数据源（chemicals 库的方法名、JOBACK、系列内插值）
+
+  # ---- 工艺 ----
+  ProcessUnit:
+    is_a: Thing
+    slots: [unit_type, inlet, outlet]
+  CutScheme:
+    is_a: Thing
+    slots: [version, illustrative, cut]
+  Cut:
+    is_a: Thing
+    slots: [fraction_type, cut_start, cut_end]
+  ReactionRule:
+    is_a: Thing
+    description: 示意转化规则（直接脱硫路径）；转化率是合成参数
+    slots: [version, applies_to, reactant, product, h2_nu, conversion, illustrative]
+  ReactionProduct:
+    is_a: Thing
+    slots: [species, nu]
+
+  # ---- 出处 ----
+  Agent:
+    is_a: Thing
+    class_uri: prov:SoftwareAgent
+  CalculationRun:
+    is_a: Thing
+    description: 一次计算运行（prov:Activity）
+    slots: [kind, used, generated, started_at, agent, code_version]
+
+slots:
+  id:
+    identifier: true
+    range: uriorcurie
+  label:
+    slot_uri: rdfs:label
+  formula: {}
+  molar_mass:
+    range: double
+    unit: {ucum_code: g/mol}
+  sulfur_mass_fraction:
+    range: double
+    minimum_value: 0
+    maximum_value: 1
+  smiles: {}
+  representative_smiles: {}
+  inchikey: {}
+  cas: {}
+  chebi_xref:
+    range: uriorcurie
+  series:
+    range: uriorcurie
+    description: 同系物，SKOS 概念 rfd:series-<代码>
+  carbon_number:
+    range: integer
+  representation:
+    range: uriorcurie
+    description: 分子表示方法，SKOS 概念 rfd:representation-<代码>
+  approximate:
+    range: boolean
+  boiling_point:
+    range: PropertyValue
+  received_on:
+    range: date
+  lab: {}
+  analyst: {}
+  fraction_type:
+    range: uriorcurie
+    description: 馏分类型，SKOS 概念 rfd:fraction-<代码>
+  basis_mass_kg:
+    range: double
+  from_sample:
+    range: CrudeSample
+  generated_by:
+    slot_uri: prov:wasGeneratedBy
+    range: CalculationRun
+  of_stream:
+    range: Stream
+  version:
+    range: integer
+  is_current:
+    range: boolean
+  was_revision_of:
+    slot_uri: prov:wasRevisionOf
+    range: Composition
+  entry:
+    range: CompositionEntry
+    multivalued: true
+    inlined: false
+  species:
+    range: Species
+  mass_fraction:
+    range: double
+    minimum_value: 0
+    maximum_value: 1
+  subject:
+    slot_uri: sosa:hasFeatureOfInterest
+    range: Thing
+  property:
+    slot_uri: sosa:observedProperty
+    range: ObservableProperty
+  value:
+    slot_uri: sosa:hasSimpleResult
+    range: double
+  unit:
+    slot_uri: qudt:unit
+    range: uriorcurie
+  origin:
+    range: OriginEnum
+  procedure:
+    slot_uri: sosa:usedProcedure
+    range: Procedure
+  run:
+    slot_uri: prov:wasInformedBy
+    range: CalculationRun
+  date:
+    range: date
+  comparison_tolerance:
+    range: double
+  status:
+    range: EditionStatusEnum
+  supersedes:
+    range: MethodEdition
+  source: {}
+  unit_type:
+    range: UnitTypeEnum
+  inlet:
+    range: Stream
+    multivalued: true
+  outlet:
+    range: Stream
+    multivalued: true
+  illustrative:
+    range: boolean
+  cut:
+    range: Cut
+    multivalued: true
+    inlined: false
+  cut_start:
+    range: double
+  cut_end:
+    range: double
+  applies_to:
+    range: uriorcurie
+    description: 系列概念（rfd:series-<代码>）或组分
+  reactant:
+    range: Species
+  product:
+    range: ReactionProduct
+    multivalued: true
+    inlined: false
+  h2_nu:
+    range: integer
+  nu:
+    range: integer
+  conversion:
+    range: double
+    minimum_value: 0
+    maximum_value: 1
+  kind:
+    range: RunKindEnum
+  used:
+    slot_uri: prov:used
+    range: Thing
+    multivalued: true
+  generated:
+    slot_uri: prov:generated
+    range: Thing
+    multivalued: true
+  started_at:
+    slot_uri: prov:startedAtTime
+    range: datetime
+  agent:
+    slot_uri: prov:wasAssociatedWith
+    range: Agent
+  code_version: {}
+
+enums:
+  OriginEnum:
+    permissible_values:
+      measured: {}
+      calculated: {}
+      reference: {}
+      estimated: {}
+  EditionStatusEnum:
+    permissible_values:
+      current: {}
+      superseded: {}
+      withdrawn: {}
+  UnitTypeEnum:
+    permissible_values:
+      CDU: {}
+      HDS: {}
+  RunKindEnum:
+    permissible_values:
+      cut: {}
+      hds: {}
+      blend: {}
+      correction: {}

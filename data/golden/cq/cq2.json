@@ -1,0 +1,54 @@
+{
+ "id": "cq2",
+ "vars": [
+  "composition",
+  "species",
+  "mass_fraction",
+  "sulfur_mass_fraction",
+  "share"
+ ],
+ "rows": [
+  {
+   "composition": "comp-diesel-v2",
+   "species": "dbt",
+   "mass_fraction": 0.02406002695,
+   "sulfur_mass_fraction": 0.1740284268,
+   "share": 0.2366946658
+  },
+  {
+   "composition": "comp-diesel-v2",
+   "species": "dmdbt46",
+   "mass_fraction": 0.02460965645,
+   "sulfur_mass_fraction": 0.151033596,
+   "share": 0.2101122052
+  },
+  {
+   "composition": "comp-diesel-v2",
+   "species": "benzothiophene",
+   "mass_fraction": 0.01377855253,
+   "sulfur_mass_fraction": 0.2389439878,
+   "share": 0.1861109263
+  },
+  {
+   "composition": "comp-diesel-v2",
+   "species": "lump-BT-C10",
+   "mass_fraction": 0.01617854587,
+   "sulfur_mass_fraction": 0.1976309189,
+   "share": 0.1807451038
+  },
+  {
+   "composition": "comp-diesel-v2",
+   "species": "lump-T-C10",
+   "mass_fraction": 0.009453402084,
+   "sulfur_mass_fraction": 0.190529099,
+   "share": 0.1018173081
+  },
+  {
+   "composition": "comp-diesel-v2",
+   "species": "lump-T-C14",
+   "mass_fraction": 0.01046347464,
+   "sulfur_mass_fraction": 0.1428927914,
+   "share": 0.08451979077
+  }
+ ]
+}
