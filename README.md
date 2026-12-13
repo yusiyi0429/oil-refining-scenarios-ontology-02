@@ -45,7 +45,7 @@ make impact   # 改了 schema、配置或代码后：重跑整条链，和 data/
 ## 已知缺口
 
 - 方法版本字典（`config/method_editions.yaml`）的 13 条都在一手来源核对过：国标查全国标准信息公共服务平台，ASTM 查 store.astm.org，2026-12-14。每条的 `source` 写了核对的页面和看到的状态、日期、代替关系。和设计方案的出入有两处：ASTM D2892-24 已是 Historical，现行为 D2892-25；GB/T 17280-1998 被 2009 版全部代替，状态从“废止”改成“被代替”。方案说要复用的“LinkML 练习里核过的 7 条记录”不在本机，没法逐条对照；GB/T 6536、ASTM D86、GB/T 17040、ASTM D4294 四个系列是重新核对后补的，各收现行版和它直接代替的那一版，不保证和练习里的 7 条相同。GB/T 17280-2009 修改采用 ASTM D2892:2005；2017 版的平台页面没写采标情况，所以字典里不记 GB/T 和 ASTM 之间的采用关系。
-- `mappings/refinery-demo.sssom.tsv` 的 8 行映射里 7 行在原始文件里核对过 IRI 和标签（EMMO 1.0.1、CHAMEO 1.0.1、OntoCAPE 2.0 官方发布包、ChEBI），核对位置记在每行的 comment 里。物流 → OntoCAPE MaterialStream 没有核验通过：官方 OWL 只引用这个类，没有声明它，所以仍是 `TODO-verify:` 占位。OntoCAPE 的 IRI 照抄官方文件的 `file:/C:/OntoCAPE/` 基 IRI。
+- `mappings/refinery-demo.sssom.tsv` 的 8 行映射里 7 行在原始文件里核对过 IRI 和标签（EMMO 1.0.1、CHAMEO 1.0.1、OntoCAPE 2.0 官方发布包、ChEBI），核对位置记在每行的 comment 里。物流 → OntoCAPE MaterialStream 没有核验通过：官方发布包只引用这个类，连它所在的 behavior.owl 也不声明它；包里声明的只有按相态或装置限定的子类（LiquidMaterialStream、MixedMaterialStream 等），比物流窄；EMMO 1.0.1 和 CHAMEO 1.0.1 里也没有物流类。所以仍是 `TODO-verify:` 占位，复查的文件和行号写在那一行的 comment 里。OntoCAPE 的 IRI 照抄官方文件的 `file:/C:/OntoCAPE/` 基 IRI。
 - JOBACK 估算值有几格明显偏高（如 `lump-A2-C26` 572 °C）。这些格都标了“估算”，而且都在 350 °C 以上，只影响常压渣油内部，不影响切割结果。
 - `gen-owl` 用 `--no-use-native-uris`，让 OWL 里的类 IRI 和数据、SHACL 一致（`sosa:Observation`、`sosa:ObservableProperty`、`prov:SoftwareAgent`）。代价是生成的 OWL 会对这几个外部类写 `rdfs:subClassOf rfd:Thing`，只在本 demo 的图里成立。校验时这份 OWL 作为 `ont_graph` 混进数据图，`sh:class` 才认得子类。
 - 命名空间写在 `config/crude_C01.yaml`、`schema/refinery_demo.yaml` 的 `rfd` 前缀、`queries/*.rq`、`shapes/rules.ttl` 和 `vocab/*.ttl` 里；`tests/test_repo.py` 检查它们一致。换命名空间要一起改。
