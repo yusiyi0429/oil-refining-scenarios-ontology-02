@@ -207,7 +207,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   margin: 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--y-surface-200); box-shadow: inset 3px 0 0 var(--c-violation); font-size: var(--t-sm);
 }
 .canvas { position: relative; flex: 1; min-width: 0; min-height: 0; }
-/* zoom sits in the corner both layouts leave empty: under the crude (wide), left of the treated diesel (tall) */
+/* zoom sits in the corner both layouts leave empty: under the crude (wide), left of the blended diesel (tall) */
 .zoom {
   position: absolute; left: 12px; bottom: 12px; z-index: 5; display: grid; gap: 2px; padding: 2px;
   border: 1px solid var(--y-line); border-radius: var(--r-sm); background: var(--y-surface-100);
@@ -401,10 +401,10 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   transition: border-color var(--m-out) var(--ease), box-shadow var(--m-in) var(--ease);
 }
 .rf-stream {
-  display: grid; align-content: center; gap: 2px; width: 176px; height: 88px; padding: 0 14px; border: 1px solid var(--y-line);
+  display: grid; align-content: center; gap: 2px; height: 88px; padding: 0 14px; border: 1px solid var(--y-line);
   background: var(--y-surface-100); font-size: var(--t-sm); line-height: 18px; text-align: left;
 }
-.rf-stream.tall { width: 116px; height: 76px; padding: 0 8px; font-size: var(--t-sm); line-height: 17px; }
+.rf-stream.tall { height: 76px; padding: 0 8px; font-size: var(--t-sm); line-height: 17px; }
 .rf-stream:hover, .rf-unit:hover { border-color: var(--y-muted); transition-duration: var(--m-in); }
 .rf-stream[aria-pressed="true"], .rf-unit[aria-pressed="true"] { border-color: var(--y-ink); box-shadow: inset 0 0 0 1px var(--y-ink); }
 .rf-stream .name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 600 var(--t-lg)/24px var(--font-text); }

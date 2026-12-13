@@ -1,7 +1,7 @@
 // Workspace state: the selection every panel shows, the composition version they are computed from,
 // and how any id (a canvas node, an issue's focus, a query result, a provenance node) maps to a place.
 import { createContext, useContext, type Dispatch } from 'react';
-import type { Query, Validation } from './contract';
+import type { CalculationRun, ProcessUnit, Query, Validation } from './contract';
 import {
   currentComposition,
   deviations,
@@ -55,7 +55,10 @@ interface Place {
   species?: string;
 }
 
-function unitOfType(ix: Index, type: 'CDU' | 'HDS'): Target | undefined {
+/** the unit a run of each kind belongs to; the correction belongs to none and lands on the composition it made */
+const RUN_UNIT: Partial<Record<CalculationRun['kind'], ProcessUnit['unit_type']>> = { cut: 'CDU', hds: 'HDS', blend: 'BLENDER' };
+
+function unitOfType(ix: Index, type: ProcessUnit['unit_type']): Target | undefined {
   const u = ix.scenario.units.find((x) => x.unit_type === type);
   return u ? { kind: 'unit', id: u.id } : undefined;
 }
@@ -92,7 +95,8 @@ export function placeOf(ix: Index, rawId: string, open: Target = { kind: 'none' 
     case 'run': {
       const version = runVersion(e.run);
       const at = version === undefined ? {} : { version };
-      const unit = e.run.kind === 'cut' ? unitOfType(ix, 'CDU') : e.run.kind === 'hds' ? unitOfType(ix, 'HDS') : undefined;
+      const type = RUN_UNIT[e.run.kind];
+      const unit = type ? unitOfType(ix, type) : undefined;
       if (unit) return { target: unit, trace: e.run.id, ...at };
       const made = e.run.generated.map((g) => ix.compositions.get(g)).find((c) => c !== undefined);
       return made ? { target: { kind: 'stream', id: made.stream }, trace: made.id, ...at } : undefined;

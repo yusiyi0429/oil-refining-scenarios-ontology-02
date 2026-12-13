@@ -1,5 +1,5 @@
-import type { Cut, ProcessUnit } from '../contract';
-import { cutRange, fmt, labelOf } from '../data';
+import type { Composition, Cut, ProcessUnit } from '../contract';
+import { cutRange, fmt, labelOf, sulfurOf } from '../data';
 import { useApp } from '../state';
 import { IssueCallouts } from './IssueCallouts';
 
@@ -51,6 +51,9 @@ export function UnitPanel({ unit }: { unit: ProcessUnit }) {
     .filter((v) => v.property === 'sulfur_removed' && v.origin === 'calculated' && v.run === runId)
     .sort((a, b) => b.value - a.value);
   const top = Math.max(...removed.map((v) => v.value), 1e-12);
+  // a blend: the compositions it mixed, then the one it made; sulfur adds by mass, so the product's sits between
+  const comps = (ids: string[]) => ids.map((id) => ix.compositions.get(id)).filter((c): c is Composition => c !== undefined);
+  const blended = run?.kind === 'blend' ? [...comps(run.used), ...comps(run.generated)] : [];
   const related = [unit.id, ...schemes.map((s) => s.id), ...rules.map((r) => r.id)];
 
   return (
@@ -126,6 +129,22 @@ export function UnitPanel({ unit }: { unit: ProcessUnit }) {
                   {labelOf(ix, r.reactant)} + {r.h2_nu} H₂ → {r.products.map((p) => `${p.nu === 1 ? '' : `${p.nu} `}${labelOf(ix, p.species)}`).join(' + ')}
                 </span>
                 <span className="num">{Math.round(r.conversion * 100)}%</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {blended.length > 0 ? (
+        <section className="prop">
+          <header>
+            <h3>硫</h3>
+            <span className="muted">按质量加和</span>
+          </header>
+          <ul className="rows static">
+            {blended.map((c) => (
+              <li key={c.id}>
+                <span>{labelOf(ix, c.stream)}</span>
+                <span className="num">{fmt(sulfurOf(ix, c))}&nbsp;wt%</span>
               </li>
             ))}
           </ul>

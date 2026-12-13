@@ -410,6 +410,7 @@ const PRESETS: { label: string; find: (ix: Index) => PropertyValue | undefined }
   { label: '柴油硫 · 计算', find: (ix) => sulfur(ix, 'diesel')?.calculated?.value },
   { label: '柴油硫 · 实测', find: (ix) => sulfur(ix, 'diesel')?.measured?.value },
   { label: '精制柴油硫', find: (ix) => sulfur(ix, 'treated_diesel')?.calculated?.value },
+  { label: '调和柴油硫', find: (ix) => sulfur(ix, 'blended_diesel')?.calculated?.value },
   { label: '旧方法记录', find: (ix) => [...ix.values.values()].find((v) => v.origin === 'measured' && editionOf(ix, v)?.status === 'superseded') },
 ];
 

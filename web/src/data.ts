@@ -206,16 +206,21 @@ export function currentComposition(ix: Index, stream: string): Composition | und
   return list.find((c) => c.is_current) ?? list.at(-1);
 }
 
+/** A composition's total sulfur in wt%: species mass fractions times their sulfur mass fractions. */
+export function sulfurOf(ix: Index, c: Composition): number {
+  return 100 * c.entries.reduce((a, e) => a + e.mass_fraction * (ix.species.get(e.species)?.sulfur_mass_fraction ?? 0), 0);
+}
+
 /** The composition a run read as input (the version a calculated value was computed from). */
 export function usedComposition(ix: Index, runId: string | undefined): Composition | undefined {
   if (runId === undefined) return undefined;
   return ix.runs.get(runId)?.used.map((id) => ix.compositions.get(id)).find((c) => c !== undefined);
 }
 
-/** A calculated value is current when the composition version its run read is current; without a run, nothing says it is not. */
+/** A calculated value is current when no composition its run read is an old version (as R6 reads it); without a run, nothing says it is not. */
 export function isCurrentValue(ix: Index, v: PropertyValue): boolean {
-  if (v.origin !== 'calculated') return true;
-  return usedComposition(ix, v.run)?.is_current ?? true;
+  if (v.origin !== 'calculated' || v.run === undefined) return true;
+  return (ix.runs.get(v.run)?.used ?? []).every((id) => ix.compositions.get(id)?.is_current ?? true);
 }
 
 export function valuesOf(ix: Index, subject: string, property: PropertyKind): PropertyValue[] {
@@ -394,8 +399,8 @@ export const PROPERTY_LABEL: Record<PropertyKind, string> = {
   sulfur_removed: '加氢脱除硫',
 };
 
-export const RUN_LABEL: Record<CalculationRun['kind'], string> = { cut: '切割计算', hds: '加氢计算', blend: '调合计算', correction: '组成校正' };
-export const UNIT_LABEL: Record<ProcessUnit['unit_type'], string> = { CDU: '常压蒸馏', HDS: '加氢脱硫' };
+export const RUN_LABEL: Record<CalculationRun['kind'], string> = { cut: '切割计算', hds: '加氢计算', blend: '调和计算', correction: '组成校正' };
+export const UNIT_LABEL: Record<ProcessUnit['unit_type'], string> = { CDU: '常压蒸馏', HDS: '加氢脱硫', BLENDER: '调和' };
 export const UNIT_SYMBOL: Record<PropertyValue['unit'], string> = { PERCENT: 'wt%', DEG_C: '°C' };
 export const EDITION_STATUS: Record<MethodEdition['status'], string> = { current: '现行', superseded: '已被代替', withdrawn: '已废止' };
 

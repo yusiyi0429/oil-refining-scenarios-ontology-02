@@ -5,10 +5,10 @@
 export const ORIGINS = ['measured', 'calculated', 'reference', 'estimated'] as const;
 export const PROPERTY_KINDS = ['sulfur_content', 'yield', 'normal_boiling_point', 'sulfur_removed'] as const;
 export const UNITS = ['PERCENT', 'DEG_C'] as const;
-export const FRACTION_TYPES = ['crude', 'naphtha', 'diesel', 'atm_residue', 'treated_diesel', 'hydrogen', 'h2s'] as const;
+export const FRACTION_TYPES = ['crude', 'naphtha', 'diesel', 'atm_residue', 'treated_diesel', 'hydrogen', 'h2s', 'blendstock', 'blended_diesel'] as const;
 export const SPECIES_KINDS = ['molecule', 'lump'] as const;
 export const RUN_KINDS = ['cut', 'hds', 'blend', 'correction'] as const;
-export const UNIT_TYPES = ['CDU', 'HDS'] as const;
+export const UNIT_TYPES = ['CDU', 'HDS', 'BLENDER'] as const;
 export const EDITION_STATUSES = ['current', 'superseded', 'withdrawn'] as const;
 export const LINEAGE_PREDICATES = [
   'wasInformedBy',

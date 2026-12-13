@@ -9,7 +9,7 @@ import {
   type ReactFlowInstance,
 } from '@xyflow/react';
 import '@xyflow/react/dist/base.css';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FractionType, ProcessUnit, Stream, UnitType } from '../contract';
 import { compare, cutOf, cutRange, fmt, formatValue, headlineValue, UNIT_LABEL } from '../data';
 import { worst, type Issue } from '../issues';
@@ -24,48 +24,75 @@ const SHOWN = ['sulfur_content', 'yield'] as const;
 interface Box {
   x: number;
   y: number;
+  /** a stream wider than its orientation's default */
+  w?: number;
 }
-// hand-placed: the CDU is a column with a side draw per cut, diesel feeds the HDS, hydrogen joins it from below,
-// H2S leaves it upwards. Wide fits a 1440 screen's top band at 1:1, so node text never drops under 12px there.
+// hand-placed: the CDU is a column with a side draw per cut; diesel runs through the HDS and the blender, each fed
+// from the side (hydrogen from below, the blendstock from above). Wide fits a 1440 screen's top band at 1:1, so node
+// text never drops under 12px there: only the cuts are wide enough for their cut range, and the blended diesel
+// leaves the blender downwards. Tall runs the main line straight down with the side streams beside their units.
 const LAYOUT: Record<Orient, { stream: Record<FractionType, Box>; unit: Record<UnitType, Box> }> = {
   wide: {
     stream: {
       crude: { x: 0, y: 150 },
-      naphtha: { x: 336, y: 0 },
-      diesel: { x: 336, y: 150 },
-      atm_residue: { x: 336, y: 300 },
-      hydrogen: { x: 528, y: 300 },
-      treated_diesel: { x: 720, y: 150 },
-      h2s: { x: 720, y: 0 },
+      naphtha: { x: 296, y: 0, w: 176 },
+      diesel: { x: 296, y: 150, w: 176 },
+      atm_residue: { x: 296, y: 300, w: 176 },
+      h2s: { x: 488, y: 0 },
+      hydrogen: { x: 488, y: 300 },
+      treated_diesel: { x: 636, y: 150 },
+      blendstock: { x: 784, y: 0 },
+      blended_diesel: { x: 784, y: 300 },
     },
-    unit: { CDU: { x: 212, y: 0 }, HDS: { x: 572, y: 120 } },
+    unit: { CDU: { x: 172, y: 0 }, HDS: { x: 512, y: 120 }, BLENDER: { x: 808, y: 120 } },
   },
   tall: {
     stream: {
-      crude: { x: 126, y: 0 },
-      naphtha: { x: 0, y: 184 },
-      diesel: { x: 126, y: 184 },
-      atm_residue: { x: 252, y: 184 },
-      hydrogen: { x: 268, y: 286 },
-      treated_diesel: { x: 60, y: 388 },
-      h2s: { x: 192, y: 388 },
+      crude: { x: 138, y: 0 },
+      naphtha: { x: 12, y: 184 },
+      diesel: { x: 138, y: 184 },
+      atm_residue: { x: 264, y: 184 },
+      h2s: { x: 0, y: 278 },
+      hydrogen: { x: 276, y: 278 },
+      treated_diesel: { x: 138, y: 364 },
+      blendstock: { x: 276, y: 450 },
+      blended_diesel: { x: 138, y: 536 },
     },
-    unit: { CDU: { x: 0, y: 104 }, HDS: { x: 126, y: 304 } },
+    unit: { CDU: { x: 12, y: 104 }, HDS: { x: 138, y: 296 }, BLENDER: { x: 138, y: 468 } },
   },
 };
-// node boxes in flow units; streams are fixed-size so a side draw meets its stream dead centre
-const STREAM: Record<Orient, { w: number; h: number }> = { wide: { w: 176, h: 88 }, tall: { w: 116, h: 76 } };
+// node boxes in flow units; a stream is as tall as its row, so a side draw meets it dead centre
+const STREAM: Record<Orient, { w: number; h: number }> = { wide: { w: 136, h: 88 }, tall: { w: 116, h: 76 } };
 const UNIT: Record<Orient, Record<UnitType, { w: number; h: number }>> = {
-  wide: { CDU: { w: 88, h: 388 }, HDS: { w: 88, h: 148 } },
-  tall: { CDU: { w: 368, h: 40 }, HDS: { w: 116, h: 40 } },
+  wide: { CDU: { w: 88, h: 388 }, HDS: { w: 88, h: 148 }, BLENDER: { w: 88, h: 148 } },
+  tall: { CDU: { w: 368, h: 40 }, HDS: { w: 116, h: 40 }, BLENDER: { w: 116, h: 40 } },
 };
 const IN: Record<Orient, Position> = { wide: Position.Left, tall: Position.Top };
 const OUT: Record<Orient, Position> = { wide: Position.Right, tall: Position.Bottom };
-// hydrogen enters the HDS from below (wide) or from the right (tall)
-const SIDE_IN: Record<Orient, Position> = { wide: Position.Bottom, tall: Position.Right };
-const SIDE_OUT: Record<Orient, Position> = { wide: Position.Top, tall: Position.Left };
+/** the side of its unit a stream meets when that is not the unit's main inlet or outlet side */
+const ATTACH: Record<Orient, Partial<Record<FractionType, Position>>> = {
+  wide: { hydrogen: Position.Bottom, h2s: Position.Top, blendstock: Position.Top, blended_diesel: Position.Bottom },
+  tall: { hydrogen: Position.Right, h2s: Position.Left, blendstock: Position.Right },
+};
+const SIDES = [Position.Top, Position.Right, Position.Bottom, Position.Left] as const;
+const FACING: Record<Position, Position> = {
+  [Position.Top]: Position.Bottom,
+  [Position.Bottom]: Position.Top,
+  [Position.Left]: Position.Right,
+  [Position.Right]: Position.Left,
+};
 
-type StreamNode = Node<{ stream: Stream; orient: Orient }, 'stream'>;
+/** a target and a source handle on every side; the edges pick theirs by side */
+function SideHandles() {
+  return SIDES.map((side) => (
+    <Fragment key={side}>
+      <Handle type="target" position={side} id={`in-${side}`} />
+      <Handle type="source" position={side} id={`out-${side}`} />
+    </Fragment>
+  ));
+}
+
+type StreamNode = Node<{ stream: Stream; orient: Orient; width: number }, 'stream'>;
 /** an outlet handle placed level with its stream, so the edge runs straight (the CDU's side draws) */
 interface Port {
   stream: string;
@@ -89,7 +116,7 @@ function IssueDot({ issues }: { issues: Issue[] | undefined }) {
 
 function StreamBox({ data }: NodeProps<StreamNode>) {
   const { ix, state, dispatch, issues } = useApp();
-  const { stream, orient } = data;
+  const { stream, orient, width } = data;
   const v = headlineValue(ix, stream.id);
   const over = SHOWN.some((p) => compare(ix, stream.id, p)?.calculated?.over);
   // the cut range needs the wide box; tall boxes keep name, sulfur and mass
@@ -97,12 +124,11 @@ function StreamBox({ data }: NodeProps<StreamNode>) {
   const on = state.target.kind === 'stream' && state.target.id === stream.id;
   return (
     <>
-      <Handle type="target" position={IN[orient]} id="in" />
-      <Handle type="source" position={OUT[orient]} id="out" />
-      <Handle type="source" position={SIDE_OUT[orient]} id="side" />
+      <SideHandles />
       <button
         type="button"
         className={`rf-stream ${orient}${over ? ' over' : ''}`}
+        style={{ width }}
         aria-pressed={on}
         onClick={() => dispatch({ type: 'open', id: stream.id })}
       >
@@ -135,9 +161,7 @@ function UnitBox({ data }: NodeProps<UnitNode>) {
   const on = state.target.kind === 'unit' && state.target.id === unit.id;
   return (
     <>
-      <Handle type="target" position={IN[orient]} id="in" />
-      <Handle type="target" position={SIDE_IN[orient]} id="side" />
-      <Handle type="source" position={OUT[orient]} id="out" />
+      <SideHandles />
       {ports.map((p) => (
         <Handle key={p.stream} type="source" position={OUT[orient]} id={`out-${p.stream}`} style={orient === 'tall' ? { left: p.offset } : { top: p.offset }} />
       ))}
@@ -158,8 +182,19 @@ function UnitBox({ data }: NodeProps<UnitNode>) {
 
 const nodeTypes = { stream: StreamBox, unit: UnitBox };
 const FIT = { padding: { x: '2%', y: '6%' }, maxZoom: 1.25 } as const;
-// extent of each layout in flow units, node boxes included
-const SPAN: Record<Orient, { w: number; h: number }> = { wide: { w: 896, h: 388 }, tall: { w: 384, h: 464 } };
+
+const streamWidth = (orient: Orient, f: FractionType) => LAYOUT[orient].stream[f].w ?? STREAM[orient].w;
+
+/** extent of a layout in flow units, node boxes included */
+function spanOf(orient: Orient): { w: number; h: number } {
+  const at = LAYOUT[orient];
+  const boxes = [
+    ...Object.entries(at.stream).map(([f, b]) => ({ ...b, w: streamWidth(orient, f as FractionType), h: STREAM[orient].h })),
+    ...Object.entries(at.unit).map(([u, b]) => ({ ...b, ...UNIT[orient][u as UnitType] })),
+  ];
+  return { w: Math.max(...boxes.map((b) => b.x + b.w)), h: Math.max(...boxes.map((b) => b.y + b.h)) };
+}
+const SPAN: Record<Orient, { w: number; h: number }> = { wide: spanOf('wide'), tall: spanOf('tall') };
 
 function portsOf(unit: ProcessUnit, fraction: Map<string, FractionType>, orient: Orient): Port[] {
   const at = LAYOUT[orient];
@@ -167,8 +202,8 @@ function portsOf(unit: ProcessUnit, fraction: Map<string, FractionType>, orient:
   const origin = at.unit[unit.unit_type];
   return unit.outlets.flatMap((s) => {
     const f = fraction.get(s);
-    if (!f) return [];
-    const offset = orient === 'tall' ? at.stream[f].x + STREAM.tall.w / 2 - origin.x : at.stream[f].y + STREAM.wide.h / 2 - origin.y;
+    if (!f || ATTACH[orient][f]) return [];
+    const offset = orient === 'tall' ? at.stream[f].x + streamWidth(orient, f) / 2 - origin.x : at.stream[f].y + STREAM.wide.h / 2 - origin.y;
     return offset > 0 && offset < (orient === 'tall' ? box.w : box.h) ? [{ stream: s, offset }] : [];
   });
 }
@@ -191,17 +226,29 @@ function buildGraph(units: ProcessUnit[], streams: Stream[], orient: Orient): { 
       data: { unit, orient, ports: ports.get(unit.id) ?? [] },
       ariaLabel: UNIT_LABEL[unit.unit_type],
     })),
-    ...streams.map((stream): StreamNode => ({ id: stream.id, type: 'stream', position: at.stream[stream.fraction_type], data: { stream, orient }, ariaLabel: stream.label })),
+    ...streams.map((stream): StreamNode => ({
+      id: stream.id,
+      type: 'stream',
+      position: at.stream[stream.fraction_type],
+      data: { stream, orient, width: streamWidth(orient, stream.fraction_type) },
+      ariaLabel: stream.label,
+    })),
   ];
   const marker = { type: MarkerType.ArrowClosed, width: 14, height: 14 };
+  // the unit's side each stream meets; the stream's handle faces it
+  const sideOf = (s: string, main: Position) => {
+    const f = fraction.get(s);
+    return (f && ATTACH[orient][f]) ?? main;
+  };
   const edges: Edge[] = units.flatMap((unit) => [
     ...unit.inlets.map((s): Edge => {
-      const side = fraction.get(s) === 'hydrogen';
-      return { id: `${s}>${unit.id}`, source: s, target: unit.id, sourceHandle: side ? 'side' : 'out', targetHandle: side ? 'side' : 'in', type: 'smoothstep', markerEnd: marker };
+      const side = sideOf(s, IN[orient]);
+      return { id: `${s}>${unit.id}`, source: s, target: unit.id, sourceHandle: `out-${FACING[side]}`, targetHandle: `in-${side}`, type: 'smoothstep', markerEnd: marker };
     }),
     ...unit.outlets.map((s): Edge => {
+      const side = sideOf(s, OUT[orient]);
       const port = ports.get(unit.id)?.some((p) => p.stream === s);
-      return { id: `${unit.id}>${s}`, source: unit.id, target: s, sourceHandle: port ? `out-${s}` : 'out', targetHandle: 'in', type: 'smoothstep', markerEnd: marker };
+      return { id: `${unit.id}>${s}`, source: unit.id, target: s, sourceHandle: port ? `out-${s}` : `out-${side}`, targetHandle: `in-${FACING[side]}`, type: 'smoothstep', markerEnd: marker };
     }),
   ]);
   return { nodes, edges };
