@@ -207,6 +207,12 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   margin: 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--y-surface-200); box-shadow: inset 3px 0 0 var(--c-violation); font-size: var(--t-sm);
 }
 .canvas { position: relative; flex: 1; min-width: 0; min-height: 0; }
+/* zoom sits in the corner both layouts leave empty: under the crude (wide), left of the treated diesel (tall) */
+.zoom {
+  position: absolute; left: 12px; bottom: 12px; z-index: 5; display: grid; gap: 2px; padding: 2px;
+  border: 1px solid var(--y-line); border-radius: var(--r-sm); background: var(--y-surface-100);
+}
+.zoom .icon-btn:disabled { opacity: .4; }
 .legend { display: grid; gap: 8px; margin: 0; }
 .legend > div { display: flex; align-items: center; gap: 12px; }
 .legend dt { width: 16px; display: grid; place-items: center; }
@@ -369,11 +375,11 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   display: grid; align-content: center; gap: 2px; width: 176px; height: 88px; padding: 0 14px; border: 1px solid var(--y-line);
   background: var(--y-surface-100); font-size: var(--t-sm); line-height: 18px; text-align: left;
 }
-.rf-stream.tall { width: 116px; height: 76px; padding: 0 10px; font-size: var(--t-xs); line-height: 16px; }
+.rf-stream.tall { width: 116px; height: 76px; padding: 0 8px; font-size: var(--t-sm); line-height: 17px; }
 .rf-stream:hover, .rf-unit:hover { border-color: var(--y-muted); transition-duration: var(--m-in); }
 .rf-stream[aria-pressed="true"], .rf-unit[aria-pressed="true"] { border-color: var(--y-ink); box-shadow: inset 0 0 0 1px var(--y-ink); }
 .rf-stream .name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 600 var(--t-lg)/24px var(--font-text); }
-.rf-stream.tall .name { font-size: var(--t-md); line-height: 20px; }
+.rf-stream.tall .name { font-size: 15px; line-height: 20px; }
 .rf-stream .name .marks { display: inline-flex; align-items: center; gap: 6px; }
 .rf-stream .node-issue { position: static; }
 .rf-stream.over:not([aria-pressed="true"]) { border-color: var(--c-warning); }
@@ -391,9 +397,9 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 }
 .rf-unit.tall { flex-direction: row; gap: 8px; }
 .rf-unit .type { font: 600 var(--t-lg)/1 var(--font-mono); }
-.rf-unit.tall .type { font-size: var(--t-md); }
+.rf-unit.tall .type { font-size: 15px; }
 .rf-unit .name { color: var(--y-muted); font-size: var(--t-sm); }
-.rf-unit.tall .name { font-size: var(--t-xs); }
+.rf-unit.tall .name { font-size: var(--t-sm); }
 .rf-unit .node-issue { position: absolute; top: 10px; right: 10px; }
 .rf-unit.tall .node-issue { position: static; }
 .node-issue { position: absolute; top: 8px; right: 8px; }
@@ -484,7 +490,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   :is(.history, .rows, .molecules, .bars, .qlist) button { min-height: 44px; }
   .link, .id-link { position: relative; }
   .link::after, .id-link::after { content: ""; position: absolute; inset: -12px -4px; }
-  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 600px auto auto auto; grid-template-areas: "flow" "insp" "comp" "prov"; }
+  .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: 640px auto auto auto; grid-template-areas: "flow" "insp" "comp" "prov"; }
   .query-page { grid-template-columns: minmax(0, 1fr); }
   .qlist { border-right: 0; border-bottom: 1px solid var(--y-line); }
   .qlist ol { grid-auto-flow: column; grid-auto-columns: minmax(208px, 72%); overflow-x: auto; scroll-snap-type: x mandatory; }

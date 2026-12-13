@@ -9,7 +9,7 @@ import {
   type ReactFlowInstance,
 } from '@xyflow/react';
 import '@xyflow/react/dist/base.css';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FractionType, ProcessUnit, Stream, UnitType } from '../contract';
 import { compare, cutOf, cutRange, fmt, formatValue, headlineValue, UNIT_LABEL } from '../data';
 import { worst, type Issue } from '../issues';
@@ -207,17 +207,50 @@ function buildGraph(units: ProcessUnit[], streams: Stream[], orient: Orient): { 
   return { nodes, edges };
 }
 
+const ZOOM_PATH = {
+  in: 'M8 3.5v9M3.5 8h9',
+  out: 'M3.5 8h9',
+  fit: 'M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10',
+} as const;
+
+/** Zoom in, zoom out, fit. Panning turns on once the view leaves the fit, so the page still scrolls over a fitted canvas. */
+function ZoomControls({ flow, onZoom, onFit }: { flow: ReactFlowInstance<FlowNode> | null; onZoom: () => void; onFit: () => void }) {
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150;
+  const buttons: [keyof typeof ZOOM_PATH, string, () => void][] = [
+    ['in', '放大', () => void flow?.zoomIn({ duration }).then(onZoom)],
+    ['out', '缩小', () => void flow?.zoomOut({ duration }).then(onZoom)],
+    ['fit', '适配', onFit],
+  ];
+  return (
+    <div className="zoom" role="group" aria-label="缩放">
+      {buttons.map(([k, label, act]) => (
+        <button key={k} type="button" className="icon-btn" aria-label={label} title={label} disabled={!flow} onClick={act}>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d={ZOOM_PATH[k]} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function FlowCanvas() {
   const { ix, state } = useApp();
   const box = useRef<HTMLDivElement>(null);
   const [orient, setOrient] = useState<Orient>('wide');
   const [flow, setFlow] = useState<ReactFlowInstance<FlowNode> | null>(null);
+  // the user zoomed away from the fit: drag pans until the next fit
+  const [zoomed, setZoomed] = useState(false);
   const graph = useMemo(() => buildGraph(ix.scenario.units, ix.scenario.streams, orient), [ix, orient]);
   const focus = state.target.kind === 'none' ? undefined : state.target.id;
   const edges = useMemo(
     () => graph.edges.map((e) => (e.source === focus || e.target === focus ? { ...e, className: 'on' } : e)),
     [graph.edges, focus],
   );
+  const fit = useCallback(() => {
+    setZoomed(false);
+    void flow?.fitView(FIT);
+  }, [flow]);
 
   useEffect(() => {
     const el = box.current;
@@ -225,17 +258,17 @@ export function FlowCanvas() {
     const ro = new ResizeObserver(([entry]) => {
       const { width, height } = entry?.contentRect ?? { width: 0, height: 0 };
       if (width > 0 && height > 0) setOrient(orientFor(width, height));
-      void flow?.fitView(FIT);
+      fit();
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [flow]);
-  useEffect(() => {
-    void flow?.fitView(FIT);
-  }, [flow, graph]);
+  }, [fit]);
+  // the layout only moves when the orientation does; a version switch keeps the user's zoom
+  useEffect(fit, [fit, orient]);
 
   return (
     <div className={`canvas ${orient}`} ref={box}>
+      <ZoomControls flow={flow} onZoom={() => setZoomed(true)} onFit={fit} />
       <ReactFlow<FlowNode>
         nodes={graph.nodes}
         edges={edges}
@@ -248,7 +281,7 @@ export function FlowCanvas() {
         nodesFocusable={false}
         edgesFocusable={false}
         elementsSelectable={false}
-        panOnDrag={false}
+        panOnDrag={zoomed}
         zoomOnScroll={false}
         zoomOnPinch={false}
         zoomOnDoubleClick={false}
