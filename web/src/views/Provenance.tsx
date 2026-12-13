@@ -1,5 +1,5 @@
 import cytoscape from 'cytoscape';
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { FractionType, LineageEdge, Origin, PropertyValue } from '../contract';
 import {
   clip,
@@ -30,37 +30,37 @@ const PREDICATE_LABEL: Record<string, string> = {
   from_sample: '来自样品',
 };
 
-/** Two-line node label; activities (PROV runs) are drawn square, entities rounded. */
-function describe(ix: Index, id: string): { label: string; activity: boolean; origin?: Origin } {
+/**
+ * A node's label as lines of phrases (one line's phrases share a row of text where they fit);
+ * activities (PROV runs) are drawn square, entities rounded.
+ */
+function describe(ix: Index, id: string): { lines: string[][]; activity: boolean; origin?: Origin } {
   const e = ix.entities.get(id);
   switch (e?.kind) {
     case 'value': {
       const v = e.value;
-      const label = packLines([labelOf(ix, v.subject), PROPERTY_LABEL[v.property], ORIGIN_LABEL[v.origin], formatValue(v)], textWidth(true));
-      return { label, activity: false, origin: v.origin };
+      return { lines: [[labelOf(ix, v.subject), PROPERTY_LABEL[v.property], ORIGIN_LABEL[v.origin], formatValue(v)]], activity: false, origin: v.origin };
     }
     case 'run':
-      return { label: `${labelOf(ix, id)}\n${e.run.started_at.slice(5, 16).replace('T', ' ')}`, activity: true };
+      return { lines: [[labelOf(ix, id)], [e.run.started_at.slice(5, 16).replace('T', ' ')]], activity: true };
     case 'composition': {
-      // a long stream name keeps "组成 vN" whole on the next line
       const c = e.composition;
-      const name = packLines([labelOf(ix, c.stream), `组成 v${c.version}`], textWidth(false));
-      return { label: `${name}${c.is_current ? '\n当前' : ''}`, activity: false };
+      return { lines: [[labelOf(ix, c.stream), `组成 v${c.version}`], ...(c.is_current ? [['当前']] : [])], activity: false };
     }
     case 'stream':
-      return { label: `${e.stream.label}\n物流`, activity: false };
+      return { lines: [[e.stream.label], ['物流']], activity: false };
     case 'edition':
-      return { label: `${labelOf(ix, id)}\n${EDITION_STATUS[e.edition.status]}`, activity: false };
+      return { lines: [[labelOf(ix, id)], [EDITION_STATUS[e.edition.status]]], activity: false };
     case 'sample':
-      return { label: `${labelOf(ix, id)}\n${e.sample.lab}`, activity: false };
+      return { lines: [[labelOf(ix, id)], [e.sample.lab]], activity: false };
     case 'source':
-      return { label: `${labelOf(ix, id)}\n数据源`, activity: false };
+      return { lines: [[labelOf(ix, id)], ['数据源']], activity: false };
     case 'rule':
-      return { label: `${shortName(labelOf(ix, e.rule.reactant))} 加氢\n转化 ${Math.round(e.rule.conversion * 100)}%`, activity: false };
+      return { lines: [[shortName(labelOf(ix, e.rule.reactant)), '加氢'], [`转化 ${Math.round(e.rule.conversion * 100)}%`]], activity: false };
     case undefined:
-      return { label: id, activity: false };
+      return { lines: [[id]], activity: false };
     default:
-      return { label: labelOf(ix, id), activity: false };
+      return { lines: [[labelOf(ix, id)]], activity: false };
   }
 }
 
@@ -68,82 +68,113 @@ const NODE_W = 132;
 const GAP_X = 12;
 const ROW_H = 84;
 const FONT = 13.5;
-/** the graph never zooms its labels below this; a chain too wide for the panel scrolls sideways instead */
+const LINE_H = Math.round(FONT * 1.35);
+/** the graph never zooms its labels below this: a chain too wide for the panel takes more rows instead */
 const MIN_LABEL_PX = 12;
 
 /** Text width inside a node; an origin marker takes the left edge. */
 const textWidth = (marked: boolean) => NODE_W - 16 - (marked ? 14 : 0);
 
-/**
- * Cytoscape wraps a label only at whitespace or a zero-width space, so a long Chinese name would run
- * past its node: let it break after any CJK character, and keep Latin and number runs whole.
- */
-const breakable = (label: string) => label.replace(/([\u2e80-\u9fff\uff00-\uffef])(?=[^\n])/g, '$1\u200b');
+/** Nodes a row holds in a panel `width` px wide with labels at MIN_LABEL_PX or larger; at least one. */
+const perRow = (width: number) => Math.max(1, Math.floor(((width - 32) * FONT) / MIN_LABEL_PX / (NODE_W + GAP_X)));
 
-/** Rendered width of one line of label text, estimated: CJK at full width, the rest at 0.6 em. */
-const textPx = (line: string) => [...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e80 ? FONT : FONT * 0.6), 0);
+type Px = (line: string) => number;
+
+/** A line's width as cytoscape measures it before it wraps: a 2D canvas in the label font, rounded up. */
+function measurer(family: string): Px {
+  const c2d = document.createElement('canvas').getContext('2d');
+  if (c2d) c2d.font = `normal normal ${FONT}px ${family}`;
+  return (line) => (c2d ? Math.ceil(c2d.measureText(line).width) : [...line].length * FONT);
+}
 
 /**
- * Lines of whole phrases, as many to a line as fit. Cytoscape wraps at any space, the no-break kind
- * included, and inside CJK runs, so left to itself it parts a number from its unit or strands one character.
+ * Where a phrase too long for a line may break: after a CJK character (closing punctuation stays with
+ * it) or at a space. A Latin or number run, a number with its unit and a name's parts never part.
  */
-function packLines(phrases: string[], room: number): string {
+const SEGMENT = / ?[^ \u3400-\u9fff]*[\u3400-\u9fff][）」』】》，。、；：！？]*| ?[^ \u3400-\u9fff]+/gu;
+
+/** A phrase as lines that fit `room`; the last line never holds a single character. */
+function breakPhrase(phrase: string, room: number, px: Px): string[] {
+  const lines: string[][] = [];
+  for (const part of phrase.match(SEGMENT) ?? [phrase]) {
+    const line = lines.at(-1);
+    if (line && px(line.join('') + part) <= room) line.push(part);
+    else lines.push([part]);
+  }
+  const [prev, last] = [lines.at(-2), lines.at(-1)];
+  if (prev && last && prev.length > 1 && [...last.join('').trim()].length === 1) last.unshift(prev.pop() ?? '');
+  return lines.map((l) => l.join('').trim());
+}
+
+/**
+ * Lines of whole phrases, as many to a line as fit, measured the way cytoscape measures them, so every
+ * line fits and cytoscape never wraps one itself: it breaks at any space, the no-break kind included,
+ * which would part a number from its unit.
+ */
+function packLines(phrases: string[], room: number, px: Px): string[] {
   const lines: string[] = [];
   for (const p of phrases) {
     const last = lines.at(-1);
-    if (last !== undefined && textPx(`${last} ${p}`) <= room) lines[lines.length - 1] = `${last} ${p}`;
-    else lines.push(p);
+    if (last !== undefined && px(`${last} ${p}`) <= room) lines[lines.length - 1] = `${last} ${p}`;
+    else lines.push(...breakPhrase(p, room, px));
   }
-  return lines.join('\n');
-}
-
-/** Node height for a label: each line is one row of text, and a line too wide for the node wraps. */
-function nodeHeight(label: string, marked: boolean): number {
-  const room = textWidth(marked);
-  const lines = label.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(textPx(line) / room)), 0);
-  return 14 + lines * Math.round(FONT * 1.35);
+  return lines;
 }
 
 /**
- * Layered layout: a node's row is its BFS depth below the root; within a row, nodes sit at the mean
- * position of their neighbours in the rows above and below (a few sweeps), which untangles most crossings.
+ * Layered layout. A node's row is its BFS depth below the root, unless that row already holds `cap`
+ * nodes: then it waits for the next row with room, and the nodes it reached follow below it. The nodes
+ * that waited longest go first; among them a leaf gives way, since moving it pulls nothing along.
+ * Within a row, nodes sit at the mean position of their neighbours above and below (a few sweeps),
+ * which untangles most crossings.
  */
-function layered(nodes: string[], edges: LineageEdge[], root: string): { position: Map<string, { x: number; y: number }>; depth: Map<string, number>; rows: number; breadth: number } {
+function layered(edges: LineageEdge[], root: string, cap: number): { position: Map<string, { x: number; y: number }>; row: Map<string, number>; rows: number; breadth: number } {
   const depth = new Map([[root, 0]]);
-  const rows: string[][] = [[root]];
-  for (let i = 0; i < rows.length; i++) {
-    for (const id of rows[i] ?? []) {
-      for (const e of edges) {
-        if (e.from !== id || depth.has(e.to)) continue;
-        depth.set(e.to, i + 1);
-        (rows[i + 1] ??= []).push(e.to);
-      }
+  /** the node each one was reached from */
+  const via = new Map<string, string>();
+  const order = [root];
+  for (let i = 0; i < order.length; i++) {
+    const id = order[i] ?? root;
+    for (const e of edges) {
+      if (e.from !== id || depth.has(e.to)) continue;
+      depth.set(e.to, (depth.get(id) ?? 0) + 1);
+      via.set(e.to, id);
+      order.push(e.to);
     }
   }
-  for (const id of nodes) if (!depth.has(id)) (rows[rows.length] ??= []).push(id);
+  const leaf = (id: string) => !edges.some((e) => e.from === id);
+  const row = new Map<string, number>();
+  const rows: string[][] = [];
+  for (let waiting = order; waiting.length > 0; waiting = waiting.filter((id) => !row.has(id))) {
+    const r = rows.length;
+    const ready = waiting.filter((id) => (depth.get(id) ?? 0) <= r && (!via.has(id) || row.has(via.get(id) ?? '')));
+    const placed = ready.sort((a, b) => (depth.get(a) ?? 0) - (depth.get(b) ?? 0) || Number(leaf(a)) - Number(leaf(b))).slice(0, cap);
+    rows.push(placed);
+    for (const id of placed) row.set(id, r);
+  }
   const at = (id: string) => {
-    const row = rows[depth.get(id) ?? 0] ?? [];
-    return row.indexOf(id) - (row.length - 1) / 2;
+    const list = rows[row.get(id) ?? 0] ?? [];
+    return list.indexOf(id) - (list.length - 1) / 2;
   };
   const neighbours = (id: string, step: 1 | -1) =>
     edges.flatMap((e) => {
       const other = e.from === id ? e.to : e.to === id ? e.from : undefined;
-      return other !== undefined && depth.get(other) === (depth.get(id) ?? 0) + step ? [at(other)] : [];
+      return other !== undefined && Math.sign((row.get(other) ?? 0) - (row.get(id) ?? 0)) === step ? [at(other)] : [];
     });
-  const sweep = (row: string[], step: 1 | -1) => {
-    const key = new Map(row.map((id) => {
+  const sweep = (list: string[], step: 1 | -1) => {
+    const key = new Map(list.map((id) => {
       const xs = neighbours(id, step);
       return [id, xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : at(id)] as const;
     }));
-    row.sort((a, b) => (key.get(a) ?? 0) - (key.get(b) ?? 0));
+    list.sort((a, b) => (key.get(a) ?? 0) - (key.get(b) ?? 0));
   };
   for (let pass = 0; pass < 4; pass++) {
     for (let i = 1; i < rows.length; i++) sweep(rows[i] ?? [], -1);
     for (let i = rows.length - 2; i >= 0; i--) sweep(rows[i] ?? [], 1);
   }
   const position = new Map<string, { x: number; y: number }>();
-  rows.forEach((row, i) => row.forEach((id) => position.set(id, { x: at(id) * (NODE_W + GAP_X), y: i * ROW_H })));
-  return { position, depth, rows: rows.length, breadth: Math.max(...rows.map((r) => r.length)) };
+  rows.forEach((list, i) => list.forEach((id) => position.set(id, { x: at(id) * (NODE_W + GAP_X), y: i * ROW_H })));
+  return { position, row, rows: rows.length, breadth: Math.max(...rows.map((r) => r.length)) };
 }
 
 /** Rows spread sideways into the room the panel has (up to 1.8×), then the whole chain is fitted, never above 1:1. */
@@ -227,10 +258,22 @@ function styleFor(theme: Theme): cytoscape.StylesheetJson {
 function Graph({ root, picked, onPick }: { root: string; picked: string | undefined; onPick: (id: string) => void }) {
   const { ix } = useApp();
   const theme = useTheme();
+  const scroll = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const cy = useRef<cytoscape.Core | null>(null);
+  // the panel's width sets how many nodes a row takes
+  const [room, setRoom] = useState(0);
+  useLayoutEffect(() => {
+    const el = scroll.current;
+    if (!el) return;
+    setRoom(el.clientWidth);
+    const ro = new ResizeObserver(() => setRoom(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const cap = perRow(room);
   const chain = useMemo(() => lineageFrom(ix, root), [ix, root]);
-  const layout = useMemo(() => layered(chain.nodes, chain.edges, root), [chain, root]);
+  const layout = useMemo(() => layered(chain.edges, root, cap), [chain, root, cap]);
   const placed = useRef(layout);
   placed.current = layout;
   const pick = useRef(onPick);
@@ -271,16 +314,19 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
     if (!core) return;
     core.style(styleFor(theme));
     core.elements().remove();
+    const px = measurer(theme.text);
     core.add([
       ...chain.nodes.map((id) => {
         const d = describe(ix, id);
+        const width = textWidth(d.origin !== undefined);
+        const lines = d.lines.flatMap((phrases) => packLines(phrases, width, px));
         return {
           group: 'nodes' as const,
           data: {
             id,
-            label: breakable(d.label),
-            h: nodeHeight(d.label, d.origin !== undefined),
-            tw: `${textWidth(d.origin !== undefined)}px`,
+            label: lines.join('\n'),
+            h: 14 + lines.length * LINE_H,
+            tw: `${width}px`,
             ...(d.origin ? { marker: markerUri(d.origin, theme.ink) } : {}),
           },
           classes: [d.activity ? 'activity' : '', id === root ? 'root' : ''].filter(Boolean).join(' '),
@@ -289,7 +335,7 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
       ...chain.edges.map((e, i) => ({
         group: 'edges' as const,
         data: { id: `e${i}`, source: e.from, target: e.to, label: PREDICATE_LABEL[e.predicate] ?? e.predicate },
-        classes: (layout.depth.get(e.to) ?? 0) <= (layout.depth.get(e.from) ?? 0) ? 'back' : '',
+        classes: (layout.row.get(e.to) ?? 0) <= (layout.row.get(e.from) ?? 0) ? 'back' : '',
       })),
     ]);
     arrange(core, layout);
@@ -303,7 +349,7 @@ function Graph({ root, picked, onPick }: { root: string; picked: string | undefi
   }, [picked, root, chain, theme]);
 
   return (
-    <div className="prov-scroll">
+    <div className="prov-scroll" ref={scroll}>
       <div
         className="prov-graph"
         ref={box}
