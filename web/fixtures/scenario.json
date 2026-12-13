@@ -2,7 +2,7 @@
  "meta": {
   "synthetic": true,
   "seed": 20261213,
-  "code_version": "d0d66d7",
+  "code_version": "86ca261",
   "generated_at": "2026-12-02T12:00:00+08:00",
   "namespace": "https://example.org/refinery-demo/",
   "disclaimers": [
@@ -3466,7 +3466,7 @@
    ],
    "started_at": "2026-12-02T10:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "d0d66d7"
+   "code_version": "86ca261"
   },
   {
    "id": "run-cut-v1",
@@ -3488,7 +3488,7 @@
    ],
    "started_at": "2026-12-01T09:00:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "d0d66d7"
+   "code_version": "86ca261"
   },
   {
    "id": "run-cut-v2",
@@ -3510,7 +3510,7 @@
    ],
    "started_at": "2026-12-02T10:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "d0d66d7"
+   "code_version": "86ca261"
   },
   {
    "id": "run-hds-v1",
@@ -3537,7 +3537,7 @@
    ],
    "started_at": "2026-12-01T09:05:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "d0d66d7"
+   "code_version": "86ca261"
   },
   {
    "id": "run-hds-v2",
@@ -3564,7 +3564,7 @@
    ],
    "started_at": "2026-12-02T10:10:00+08:00",
    "agent": "refinery-demo-pipeline",
-   "code_version": "d0d66d7"
+   "code_version": "86ca261"
   }
  ],
  "units": [
