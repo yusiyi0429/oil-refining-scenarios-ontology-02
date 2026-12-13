@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { labelOf } from '../data';
+import { keepUnits, labelOf } from '../data';
 import type { Cell, QueryResult, RdfStore } from '../rdf';
 import { placeOf, useApp } from '../state';
 
@@ -134,7 +134,7 @@ export function QueryPage() {
             <li key={q.id}>
               <button type="button" aria-current={q.id === active} onClick={() => setActive(q.id)}>
                 <span className="t">{q.title}</span>
-                <span className="q">{q.question}</span>
+                <span className="q">{keepUnits(q.question)}</span>
               </button>
             </li>
           ))}

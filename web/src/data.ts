@@ -304,6 +304,9 @@ export function cutOf(ix: Index, stream: Stream): Cut | undefined {
     .find((c) => c.fraction_type === stream.fraction_type);
 }
 
+/** Prose from the data ("100 kg 原油基准") with each number held to its unit. */
+export const keepUnits = (text: string): string => text.replace(/(\d) (kg|wt%|°C|g\/mol)/g, '$1\u00a0$2');
+
 /** "180–350 °C", "< 180 °C", "≥ 350 °C"; the number and its unit never part */
 export function cutRange(c: Cut): string {
   if (c.cut_start === null) return `< ${c.cut_end}\u00a0°C`;
