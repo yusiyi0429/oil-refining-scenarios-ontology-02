@@ -12,7 +12,6 @@ import {
   signed,
   titleOf,
   UNIT_SYMBOL,
-  usedComposition,
   type Comparison,
   type Index,
   type Reading,
@@ -37,8 +36,9 @@ function sourceOf(ix: Index, v: PropertyValue): ReactNode[] {
       ];
     }
     case 'calculated': {
-      const comp = usedComposition(ix, v.run);
-      return [v.run !== undefined ? labelOf(ix, v.run) : missing('运行'), comp ? labelOf(ix, comp.id) : null];
+      // every composition the run read: one for a cut or the HDS, both inlets for a blend
+      const read = (v.run === undefined ? [] : (ix.runs.get(v.run)?.used ?? [])).filter((id) => ix.compositions.has(id));
+      return [v.run !== undefined ? labelOf(ix, v.run) : missing('运行'), ...read.map((id) => labelOf(ix, id))];
     }
     default:
       return [v.procedure !== undefined ? labelOf(ix, v.procedure) : missing('数据源')];

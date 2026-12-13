@@ -41,8 +41,12 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
     }
     case 'run':
       return { label: `${labelOf(ix, id)}\n${e.run.started_at.slice(5, 16).replace('T', ' ')}`, activity: true };
-    case 'composition':
-      return { label: `${labelOf(ix, id)}${e.composition.is_current ? '\n当前' : ''}`, activity: false };
+    case 'composition': {
+      // a long stream name keeps "组成 vN" whole on the next line
+      const c = e.composition;
+      const name = packLines([labelOf(ix, c.stream), `组成 v${c.version}`], textWidth(false));
+      return { label: `${name}${c.is_current ? '\n当前' : ''}`, activity: false };
+    }
     case 'stream':
       return { label: `${e.stream.label}\n物流`, activity: false };
     case 'edition':
