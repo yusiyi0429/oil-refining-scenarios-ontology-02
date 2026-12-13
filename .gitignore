@@ -5,3 +5,8 @@ __pycache__/
 node_modules/
 web/dist/
 .DS_Store
+web/public/data/
+# 生成物，含 code_version，由 make data / validate / query 现生成
+data/good/
+data/bad/
+data/out/
