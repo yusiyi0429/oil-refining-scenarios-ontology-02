@@ -21,7 +21,8 @@ function Check({ rule }: { rule: ValidationRule }) {
     <span className="check" title={more > 0 ? names.join(' · ') : undefined}>
       {parts.map((p, i) => (
         <Fragment key={p}>
-          {i > 0 ? ' · ' : null}
+          {/* a wrapped line ends on the separator, never starts with it */}
+          {i > 0 ? '\u00a0· ' : null}
           <span className="token">{p}</span>
         </Fragment>
       ))}

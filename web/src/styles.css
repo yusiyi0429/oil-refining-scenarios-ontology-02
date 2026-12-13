@@ -527,7 +527,7 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
   .matrix tbody th { position: sticky; left: 0; z-index: 1; background: var(--y-surface-100); }
   .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--y-surface-100); }
   .matrix .rule-title { display: none; }
-  .matrix .check { max-width: 8.5em; padding-left: 0; }
+  .matrix .check { max-width: 9.5em; padding-left: 0; }
   .issue-list li { grid-template-columns: minmax(0, 1fr); }
   .issue-list li .btn { justify-self: start; }
 }
