@@ -1,10 +1,11 @@
 import cytoscape from 'cytoscape';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import type { LineageEdge, Origin } from '../contract';
+import type { FractionType, LineageEdge, Origin, PropertyValue } from '../contract';
 import {
   clip,
   compare,
   EDITION_STATUS,
+  editionOf,
   fmt,
   formatValue,
   labelOf,
@@ -35,10 +36,8 @@ function describe(ix: Index, id: string): { label: string; activity: boolean; or
   switch (e?.kind) {
     case 'value': {
       const v = e.value;
-      // cytoscape wraps at any space, the no-break kind included: a value that cannot share a line gets its own
-      const reading = `${ORIGIN_LABEL[v.origin]} ${formatValue(v)}`;
-      const second = textPx(reading) <= textWidth(true) ? reading : `${ORIGIN_LABEL[v.origin]}\n${formatValue(v)}`;
-      return { label: `${labelOf(ix, v.subject)} ${PROPERTY_LABEL[v.property]}\n${second}`, activity: false, origin: v.origin };
+      const label = packLines([labelOf(ix, v.subject), PROPERTY_LABEL[v.property], ORIGIN_LABEL[v.origin], formatValue(v)], textWidth(true));
+      return { label, activity: false, origin: v.origin };
     }
     case 'run':
       return { label: `${labelOf(ix, id)}\n${e.run.started_at.slice(5, 16).replace('T', ' ')}`, activity: true };
@@ -79,6 +78,20 @@ const breakable = (label: string) => label.replace(/([\u2e80-\u9fff\uff00-\uffef
 
 /** Rendered width of one line of label text, estimated: CJK at full width, the rest at 0.6 em. */
 const textPx = (line: string) => [...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e80 ? FONT : FONT * 0.6), 0);
+
+/**
+ * Lines of whole phrases, as many to a line as fit. Cytoscape wraps at any space, the no-break kind
+ * included, and inside CJK runs, so left to itself it parts a number from its unit or strands one character.
+ */
+function packLines(phrases: string[], room: number): string {
+  const lines: string[] = [];
+  for (const p of phrases) {
+    const last = lines.at(-1);
+    if (last !== undefined && textPx(`${last} ${p}`) <= room) lines[lines.length - 1] = `${last} ${p}`;
+    else lines.push(p);
+  }
+  return lines.join('\n');
+}
 
 /** Node height for a label: each line is one row of text, and a line too wide for the node wraps. */
 function nodeHeight(label: string, marked: boolean): number {
@@ -389,6 +402,39 @@ function startsFor(ix: Index, target: Target): string[] {
   return [...values, ...[...(ix.compositionsByStream.get(target.id) ?? [])].reverse().map((c) => c.id)];
 }
 
+/**
+ * The chains people ask about first, found in the data rather than by id: a preset whose value the
+ * dataset lacks is left out. The calculation follows the version in view.
+ */
+const PRESETS: { label: string; find: (ix: Index) => PropertyValue | undefined }[] = [
+  { label: '柴油硫 · 计算', find: (ix) => sulfur(ix, 'diesel')?.calculated?.value },
+  { label: '柴油硫 · 实测', find: (ix) => sulfur(ix, 'diesel')?.measured?.value },
+  { label: '精制柴油硫', find: (ix) => sulfur(ix, 'treated_diesel')?.calculated?.value },
+  { label: '旧方法记录', find: (ix) => [...ix.values.values()].find((v) => v.origin === 'measured' && editionOf(ix, v)?.status === 'superseded') },
+];
+
+function sulfur(ix: Index, type: FractionType) {
+  const stream = ix.scenario.streams.find((s) => s.fraction_type === type);
+  return stream ? compare(ix, stream.id, 'sulfur_content') : undefined;
+}
+
+function Presets({ root }: { root: string }) {
+  const { ix, dispatch } = useApp();
+  const found = PRESETS.flatMap((p) => {
+    const v = p.find(ix);
+    return v ? [{ label: p.label, id: v.id }] : [];
+  });
+  return (
+    <div className="seg streams presets" role="group" aria-label="常用链路">
+      {found.map((p) => (
+        <button key={p.label} type="button" aria-pressed={p.id === root} onClick={() => dispatch({ type: 'trace', id: p.id })}>
+          {p.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function ProvenancePanel() {
   const { ix, state, dispatch } = useApp();
   const options = useMemo(() => {
@@ -425,6 +471,7 @@ export function ProvenancePanel() {
       </header>
       {root ? (
         <div className="panel-body">
+          <Presets root={root} />
           <Graph root={root} picked={state.traceNode} onPick={(id) => dispatch({ type: 'pick', id })} />
           <NodeFacts id={state.traceNode ?? root} />
         </div>
