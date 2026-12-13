@@ -396,8 +396,9 @@ button.tag:hover { border-color: var(--y-muted); color: var(--y-ink); transition
 .react-flow__edge.on .react-flow__edge-path { stroke: var(--y-ink); stroke-width: 2; }
 .react-flow__arrowhead polyline { stroke: var(--y-muted) !important; fill: var(--y-muted) !important; }
 .react-flow__node { cursor: default; }
+/* the flow turns pointer events off on nodes nothing can select or drag; the node buttons take their clicks themselves */
 .rf-stream, .rf-unit {
-  color: var(--y-ink); font-family: var(--font-text); border-radius: var(--r-md);
+  pointer-events: auto; color: var(--y-ink); font-family: var(--font-text); border-radius: var(--r-md);
   transition: border-color var(--m-out) var(--ease), box-shadow var(--m-in) var(--ease);
 }
 .rf-stream {
