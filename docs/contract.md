@@ -7,18 +7,18 @@
 - `rfd: https://example.org/refinery-demo/`（之后换成自己的域名。命名空间写在 `config/crude_C01.yaml` 的 `namespace`、`schema/refinery_demo.yaml` 的 `rfd` 前缀、`queries/*.rq`、`shapes/rules.ttl`、`vocab/*.ttl` 里，要一起改；`tests/test_repo.py` 检查它们一致）
 - 实例 IRI = `rfd:` + 本文里的 `id`，例如 `rfd:diesel`、`rfd:comp-diesel-v1`、`rfd:run-cut-v1`。
 - 前端和 JSON 里一律用短 id（不带前缀），前端需要 IRI 时自己拼。
-- id 规则：组成 `comp-<stream>-v<n>`；运行 `run-cut-v<n>`、`run-hds-v<n>`、`run-correct-v2`；计算值 `obs-<stream>-<S|yield>-calc-v<n>`；实测值 `obs-<stream>-<S|yield>-meas`（历史记录 `obs-crude-S-meas-hist`）；沸点 `obs-<species>-tb`；CQ3 的脱除硫 `obs-<species>-Sremoved-v<n>`；样品 `C-01`。
+- id 规则：组成 `comp-<stream>-v<n>`；运行 `run-cut-v<n>`、`run-hds-v<n>`、`run-blend-v<n>`、`run-correct-v2`；计算值 `obs-<stream>-<S|yield>-calc-v<n>`；实测值 `obs-<stream>-<S|yield>-meas`（历史记录 `obs-crude-S-meas-hist`）；沸点 `obs-<species>-tb`；CQ3 的脱除硫 `obs-<species>-Sremoved-v<n>`；样品 `C-01`。
 
 ## 2. 核心对象（Python 里的类型，也是 JSON 里的形状）
 
 | 对象 | 字段 | 说明 |
 | --- | --- | --- |
 | Species | `id`, `kind` (`molecule`/`lump`), `label`, `formula`, `molar_mass` (g/mol), `sulfur_mass_fraction` (0–1), `smiles`, `inchikey`?, `cas`?, `series`?, `carbon_number`?, `representative_smiles`?, `approximate` (bool), `boiling_point` → PropertyValue id | molecule 是显式分子；lump 是 series × carbon_number 一格，物性取自代表分子，`approximate=true`，`smiles` 等于 `representative_smiles`。含硫显式分子也带 series / carbon_number（噻吩 T@4、苯并噻吩 BT@8、DBT DBT@12、4,6-DMDBT DBT@14）。加氢产物的系列是 `T_HDS`/`BT_HDS`/`DBT_HDS` |
-| Stream | `id`, `label`, `fraction_type` (`crude`/`naphtha`/`diesel`/`atm_residue`/`treated_diesel`/`hydrogen`/`h2s`), `basis_mass_kg`, `generated_by` → run id?, `from_sample`?（只有原油） | 基准：100 kg 原油。质量和 generated_by 取当前组成版本那次运行 |
-| Composition | `id`, `stream`, `version` (int), `is_current`, `basis_mass_kg`, `was_revision_of`?, `generated_by`?, `entries: [{species, mass_fraction}]` | 按版本存，不覆盖。`basis_mass_kg` 是这一版物流的质量（100 kg 原油基准）；当前版本的值等于 Stream 的 `basis_mass_kg`，旧版本的物流质量只在这里 |
+| Stream | `id`, `label`, `fraction_type` (`crude`/`naphtha`/`diesel`/`atm_residue`/`treated_diesel`/`hydrogen`/`h2s`/`blendstock`/`blended_diesel`), `basis_mass_kg`, `generated_by` → run id?, `from_sample`?（只有原油） | 基准：每加工 100 kg 原油。质量和 generated_by 取当前组成版本那次运行。氢气和低硫调和组分不来自原油，是在这 100 kg 之外另加的质量（见 §2.1）；调和组分没有 generated_by，也没有 from_sample |
+| Composition | `id`, `stream`, `version` (int), `is_current`, `basis_mass_kg`, `was_revision_of`?, `generated_by`?, `entries: [{species, mass_fraction}]` | 按版本存，不覆盖。`basis_mass_kg` 是这一版物流的质量（100 kg 原油基准）；当前版本的值等于 Stream 的 `basis_mass_kg`，旧版本的物流质量只在这里。`comp-blendstock-v1` 是调和组分唯一的组成，取自配置，没有 `generated_by`，在每个版本里都是当前组成 |
 | PropertyValue | `id`, `subject` (stream 或 species id), `property` (`sulfur_content`/`yield`/`normal_boiling_point`/`sulfur_removed`), `value`, `unit` (`PERCENT`/`DEG_C`), `origin` (`measured`/`calculated`/`reference`/`estimated`), `procedure`?, `run`?, `lab`?, `date`? | measured → `procedure` 必填（方法版本 id）；calculated → `run` 必填；reference/estimated → `procedure` 记数据源 id，必须等于某个 `data_sources[].id`（如 `chemicals-CRC_INORG_ORG`、`JOBACK`、`series_interpolation`、`hds_feed_carryover`；RDF 里是 `rfd:<id>`，所以 id 只用 IRI 安全的字符，不含冒号）。`sulfur_removed`：subject 是组分，值是该组分加氢脱掉的硫占进料总硫的百分比，`run` 指向那次加氢（CQ3） |
-| CalculationRun | `id`, `kind` (`cut`/`hds`/`blend`/`correction`), `used: [id]`, `generated: [id]`, `started_at` (ISO，取自配置，保证可复现), `agent`, `code_version` | prov:Activity。`correction`：`run-correct-v2` 用原油组成 v1、切割方案、柴油硫实测值和 v1 计算值，生成原油组成 v2。blend 未实现 |
-| ProcessUnit | `id` (`cdu`/`hds`), `unit_type` (`CDU`/`HDS`), `inlets: [stream id]`, `outlets: [stream id]` | |
+| CalculationRun | `id`, `kind` (`cut`/`hds`/`blend`/`correction`), `used: [id]`, `generated: [id]`, `started_at` (ISO，取自配置，保证可复现), `agent`, `code_version` | prov:Activity。`correction`：`run-correct-v2` 用原油组成 v1、切割方案、柴油硫实测值和 v1 计算值，生成原油组成 v2。`blend`：`run-blend-v<n>` 的 `used` 依次是 `comp-treated_diesel-v<n>`、`comp-blendstock-v1`，第一个组成的版本就是这次运行的版本；生成 `comp-blended_diesel-v<n>` 和 `obs-blended_diesel-S-calc-v<n>`（见 §2.1） |
+| ProcessUnit | `id` (`cdu`/`hds`/`blender`), `unit_type` (`CDU`/`HDS`/`BLENDER`), `inlets: [stream id]`, `outlets: [stream id]` | `blender`：进 `treated_diesel`、`blendstock`，出 `blended_diesel` |
 | CutScheme | `id`, `version`, `illustrative: true`, `cuts: [{fraction_type, cut_start, cut_end}]`（°C，左闭右开，首段 start 和末段 end 可为 null） | |
 | ReactionRule | `id`, `version`, `applies_to` (species id 或 series), `reactant` (species id), `products: [{species, nu}]`, `h2_nu`, `conversion`, `illustrative: true` | 反应式 = reactant + h2_nu H2 → products。组分 id 优先于系列；集总格套所属系列的规则，产物是同碳数的“脱硫产物”集总 |
 | MethodEdition | `id`, `label`, `status` (`current`/`superseded`/`withdrawn`), `supersedes`?, `source` | 例：`gbt-17040-2019` supersedes `gbt-17040-2008` |
@@ -27,6 +27,17 @@
 | DataSource | `id`, `label` | 查表或估算沸点的数据源 |
 
 可选字段（带 ? 的）没有值时**不出现**，不写 null；只有 `cut_start` / `cut_end` 在开放端显式写 null。
+
+### 2.1 调和（run-blend）
+
+方案原文：两股柴油按质量混合，硫按质量线性加和，S = Σ m_j·S_j / Σ m_j，不需要调和指数。这里的取法：
+
+- **两股进料**：HDS 出来的精制柴油，加一股外购的低硫柴油调和组分（`blendstock`，合成）。调和组分的组成写在 `config/crude_C01.yaml` 的 `blendstock.composition`，只用组分库里已有、沸点落在柴油段（180–350 °C）的组分：正构、异构烷烃，环烷，单环、双环芳烃的 C14 / C18 集总，加 0.0002 的 4,6-DMDBT（深度脱硫后剩下的难脱硫分子），硫约 0.003 wt%。质量分数在配置里写死，之和为 1，读配置时校验。
+- **质量和基准**：调和组分按每加工 100 kg 原油配入 20 kg（`blendstock.basis_mass_kg`）。它不属于那 100 kg 原油，也不随组成版本变；精制柴油的质量随版本变，所以调和柴油 v1 是 64.23 kg、v2 是 63.86 kg。
+- **算法**：产物组成是两股进料按质量合并（每个组分的质量 = 各进料里它的质量之和，再归一化）；硫含量由产物组成算出，和上面的公式在 1e-12 的相对误差内一致（`tests/test_scenario.py` 断言）。只算硫，不算收率：调和柴油里有 20 kg 不来自原油，“对原油的收率”在这里不是一个有意义的数。
+- **调和组分没有性质值**：它的硫由组成决定，前端从组成算总硫（和分子组成面板同一个算法）；不造一个不知由谁算出的“计算值”。出处链走到调和组分这股物流就结束（没有样品，也没有生成它的运行）；调和柴油的硫沿精制柴油那一支一直走回样品 C-01。
+- **不设产品规格**：方案没有给柴油的硫限值，这里不加。
+- **物料平衡**：BLENDER 进 = 精制柴油 + 调和组分，出 = 调和柴油；R3 和 CQ5 照常覆盖这个装置。
 
 ## 3. RDF 映射（instances 图）
 
@@ -54,4 +65,4 @@
 
 - 好数据：Violation 为 0；Warning 恰好等于基线 `{R5 @ 那条 GB/T 17040-2008 的历史硫含量记录}`。
 - 每份坏数据：结果减去好数据基线后，只剩它对应的那一条规则（焦点节点也只多出那一处）。
-- R6 只比较“由当前组成版本算出”的计算值（v1 的历史偏差已被 v2 校正，不再报警）；CQ4 用同一段查询体、不加当前版本过滤，列出包括已校正在内的全部偏差。两者的 SPARQL 只在 `queries/` 写一份，构建时拼进 shapes。
+- R6 只比较“由当前组成版本算出”的计算值，即运行用到的组成没有一个是旧版本（v1 的历史偏差已被 v2 校正，不再报警；调和运行同时用到随版本变的精制柴油组成和不变的调和组分组成，所以按“没有旧版本”判，而不是“有一个当前版本”）；CQ4 用同一段查询体、不加当前版本过滤，列出包括已校正在内的全部偏差。两者的 SPARQL 只在 `queries/` 写一份，构建时拼进 shapes。

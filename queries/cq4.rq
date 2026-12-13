@@ -1,5 +1,5 @@
 # CQ4 哪些馏分的计算值和实测值偏差超过阈值？（含已被组成 v2 校正的历史偏差）
-# R6 用同一段查询体：#@this 指定焦点变量，#@shape 行只在 SHACL 形状里生效（只比较当前组成版本算出的值）。
+# R6 用同一段查询体：#@this 指定焦点变量，#@shape 行只在 SHACL 形状里生效（只比较当前组成版本算出的值：运行读的组成没有一个是旧版本）。
 #@this ?calc
 PREFIX rfd:  <https://example.org/refinery-demo/>
 PREFIX sosa: <http://www.w3.org/ns/sosa/>
@@ -12,7 +12,7 @@ WHERE {
         sosa:observedProperty ?property ;
         sosa:hasSimpleResult ?calc_value ;
         prov:wasInformedBy ?run .
-  #@shape ?run prov:used ?composition . ?composition rfd:is_current true .
+  #@shape FILTER NOT EXISTS { ?run prov:used ?read . ?read rfd:is_current false }
   ?meas rfd:origin "measured" ;
         sosa:hasFeatureOfInterest ?subject ;
         sosa:observedProperty ?property ;

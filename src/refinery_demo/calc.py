@@ -1,7 +1,8 @@
 """Process calculations. Each is a pure function: inputs -> (new objects, CalculationRun).
 
-No kinetics and no rigorous separation: the cut is ideal (whole species by normal boiling point) and
-HDS applies an illustrative conversion per rule. Masses are kg on a 100 kg crude basis.
+No kinetics and no rigorous separation: the cut is ideal (whole species by normal boiling point),
+HDS applies an illustrative conversion per rule and the blend mixes by mass. Masses are kg on a
+100 kg crude basis.
 """
 
 from __future__ import annotations
@@ -139,6 +140,26 @@ def sulfur_removed(feed: Composition, product: Composition, species: Mapping[str
                       origin="calculated", run=run_id)
         for sid in sorted(before)
     ]
+
+
+def blend(inlets: Sequence[Composition], species: Mapping[str, Species],
+          ctx: RunContext) -> tuple[list[object], CalculationRun]:
+    """Mix by mass: each species' mass in the product is its mass summed over the inlets.
+
+    Sulfur mass adds too, so the product's sulfur is S = sum(m_j * S_j) / sum(m_j) without a blending index.
+    The first inlet is the one whose version the run follows (contract §2).
+    """
+    run_id = f"run-blend-v{ctx.version}"
+    masses: dict[str, float] = {}
+    for comp in inlets:
+        for e in comp.entries:
+            masses[e.species] = masses.get(e.species, 0.0) + e.mass_fraction * comp.basis_mass_kg
+    product = make_composition("blended_diesel", masses, ctx, run_id)
+    objects: list[object] = [
+        product,
+        _calc("blended_diesel", "sulfur_content", "S", sulfur_wt_pct(product.fractions(), species), run_id, ctx),
+    ]
+    return objects, _run(run_id, "blend", [c.id for c in inlets], objects, ctx)
 
 
 def correct(crude: Composition, scheme: CutScheme, species: Mapping[str, Species], tb: Mapping[str, float],

@@ -21,8 +21,10 @@ def test_cut_yields_sum_to_100(scenario):
 def test_units_balance_in_every_version(scenario, version):
     m = {c.stream: c.basis_mass_kg for c in scenario.compositions.values() if c.version == version}
     m["crude"] = scenario.compositions[f"comp-crude-v{version}"].basis_mass_kg
+    m["blendstock"] = scenario.compositions["comp-blendstock-v1"].basis_mass_kg  # one version, outside the crude
     assert m["naphtha"] + m["diesel"] + m["atm_residue"] == pytest.approx(m["crude"], rel=1e-12)
     assert m["treated_diesel"] + m["h2s"] == pytest.approx(m["diesel"] + m["hydrogen"], rel=1e-12)
+    assert m["blended_diesel"] == pytest.approx(m["treated_diesel"] + m["blendstock"], rel=1e-12)
 
 
 def test_streams_carry_current_state(scenario):
@@ -31,7 +33,43 @@ def test_streams_carry_current_state(scenario):
         outs = sum(scenario.streams[s].basis_mass_kg for s in u.outlets)
         assert outs == pytest.approx(ins, rel=1e-12), u.id
     for s in scenario.streams.values():
-        assert scenario.current_composition(s.id).version == 2 or s.id == "crude"
+        # the bought-in blendstock has one composition; everything made from the crude is at v2
+        assert scenario.current_composition(s.id).version == (1 if s.id == "blendstock" else 2), s.id
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_blend_mixes_by_mass_and_sulfur_adds(scenario, version):
+    """The plan's formula: S = sum(m_j * S_j) / sum(m_j), with S_j read off each inlet's composition."""
+    sf = {k: v.sulfur_mass_fraction for k, v in scenario.species.items()}
+    run = scenario.runs[f"run-blend-v{version}"]
+    inlets = [scenario.compositions[c] for c in run.used]
+    assert [c.stream for c in inlets] == ["treated_diesel", "blendstock"]
+    product = scenario.compositions[f"comp-blended_diesel-v{version}"]
+    for sid, w in product.fractions().items():
+        fed = sum(c.fractions().get(sid, 0.0) * c.basis_mass_kg for c in inlets)
+        assert w * product.basis_mass_kg == pytest.approx(fed, rel=1e-12), sid
+
+    def sulfur(c):
+        return 100.0 * sum(e.mass_fraction * sf[e.species] for e in c.entries)
+
+    expected = sum(c.basis_mass_kg * sulfur(c) for c in inlets) / sum(c.basis_mass_kg for c in inlets)
+    blended = scenario.properties[f"obs-blended_diesel-S-calc-v{version}"]
+    assert blended.run == run.id and blended.value == pytest.approx(expected, rel=1e-12)
+    treated = scenario.properties[f"obs-treated_diesel-S-calc-v{version}"].value
+    assert sulfur(inlets[0]) == pytest.approx(treated, rel=1e-12)
+    assert sulfur(inlets[1]) < blended.value < treated
+
+
+def test_blendstock_is_low_sulfur_diesel_from_the_library(scenario, cfg):
+    """Every blendstock species boils in the diesel cut; its sulfur is a small fraction of the treated diesel's."""
+    (cut,) = [c for c in cfg.cut_scheme.cuts if c.fraction_type == "diesel"]
+    comp = scenario.compositions["comp-blendstock-v1"]
+    assert comp.generated_by is None and comp.basis_mass_kg == cfg.blendstock.basis_mass_kg
+    for e in comp.entries:
+        tb = scenario.properties[scenario.species[e.species].boiling_point].value
+        assert cut.cut_start <= tb < cut.cut_end, e.species
+    sulfur = {e.species: e.mass_fraction for e in comp.entries if scenario.species[e.species].sulfur_mass_fraction > 0}
+    assert 0 < sum(sulfur.values()) < 0.01
 
 
 def test_correction_closes_the_diesel_sulfur_gap(scenario, cfg):

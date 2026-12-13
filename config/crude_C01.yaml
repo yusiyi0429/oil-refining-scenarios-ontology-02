@@ -1,4 +1,4 @@
-# 合成原油 C-01 的全部合成参数。不代表任何真实原油；切割点、转化率、阈值都是示意值。
+# 合成原油 C-01 和外购调和组分的全部合成参数。不代表任何真实原油或油品；切割点、转化率、配入量、阈值都是示意值。
 # 改这里的任何数字都会改变 data/ 下的输出，跑 `make impact` 看影响。
 
 namespace: https://example.org/refinery-demo/
@@ -54,6 +54,23 @@ reaction_rules:
   - {id: hds-46dmdbt, version: 1, applies_to: dmdbt46, reactant: dmdbt46, h2_nu: 2,
      products: [dmbp33, hydrogen-sulfide], conversion: 0.45}
 
+# 外购低硫柴油调和组分（合成，不代表任何真实油品）。它不来自原油 C-01：在 100 kg 原油基准之外另加，
+# basis_mass_kg 是每加工 100 kg 原油配入的质量。组成只用组分库里沸点落在柴油段（180–350 °C）的组分，
+# 质量分数之和为 1；含硫只剩少量难脱硫的 4,6-DMDBT。和精制柴油按质量混合成调和柴油（run-blend）。
+blendstock:
+  basis_mass_kg: 20.0
+  composition:
+    lump-P-C14: 0.20
+    lump-P-C18: 0.16
+    lump-I-C14: 0.16
+    lump-I-C18: 0.12
+    lump-N-C14: 0.12
+    lump-N-C18: 0.10
+    lump-A1-C14: 0.06
+    lump-A1-C18: 0.04
+    lump-A2-C14: 0.0398
+    dmdbt46: 0.0002
+
 # R6：计算值与实测值的偏差阈值，挂在性质上（rfd:comparison_tolerance），单位同性质。
 # 真实场景应换成方法标准给的再现性。
 properties:
@@ -75,6 +92,8 @@ measurements:
 runs:
   run-cut-v1: "2026-12-01T09:00:00+08:00"
   run-hds-v1: "2026-12-01T09:05:00+08:00"
+  run-blend-v1: "2026-12-01T09:10:00+08:00"
   run-correct-v2: "2026-12-02T10:00:00+08:00"
   run-cut-v2: "2026-12-02T10:05:00+08:00"
   run-hds-v2: "2026-12-02T10:10:00+08:00"
+  run-blend-v2: "2026-12-02T10:15:00+08:00"

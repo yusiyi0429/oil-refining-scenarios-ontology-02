@@ -19,3 +19,7 @@ rfd:fraction-hydrogen a skos:Concept ; skos:inScheme rfd:fraction ; skos:notatio
   skos:prefLabel "氢气"@zh , "hydrogen"@en .
 rfd:fraction-h2s a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "h2s" ;
   skos:prefLabel "硫化氢"@zh , "hydrogen sulfide"@en .
+rfd:fraction-blendstock a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "blendstock" ;
+  skos:prefLabel "低硫调和组分"@zh , "low-sulfur diesel blendstock"@en .
+rfd:fraction-blended_diesel a skos:Concept ; skos:inScheme rfd:fraction ; skos:notation "blended_diesel" ;
+  skos:prefLabel "调和柴油"@zh , "blended diesel"@en .

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from .model import Cut, CutScheme, MethodEdition, ObservableProperty, Product, ReactionRule
+from .model import Cut, CutScheme, Entry, MethodEdition, ObservableProperty, Product, ReactionRule
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,6 +27,13 @@ class MeasurementPlan:
 
 
 @dataclass(frozen=True)
+class Blendstock:
+    """The bought-in low-sulfur diesel blendstock: kg per 100 kg crude processed, outside the crude basis."""
+    basis_mass_kg: float
+    entries: tuple[Entry, ...]  # sorted by species id; mass fractions sum to 1
+
+
+@dataclass(frozen=True)
 class Config:
     namespace: str
     seed: int
@@ -40,6 +47,7 @@ class Config:
     target_total_sulfur_wt_pct: float
     cut_scheme: CutScheme
     reaction_rules: tuple[ReactionRule, ...]
+    blendstock: Blendstock
     properties: tuple[ObservableProperty, ...]
     measurements: MeasurementPlan
     run_started_at: dict[str, str]
@@ -81,6 +89,7 @@ def load_config(path: Path = ROOT / "config" / "crude_C01.yaml",
             )
             for r in raw["reaction_rules"]
         ),
+        blendstock=_blendstock(raw["blendstock"]),
         properties=tuple(
             ObservableProperty(id=k, label=v["label"], unit=v["unit"],
                                comparison_tolerance=_opt_float(v.get("comparison_tolerance")))
@@ -102,6 +111,14 @@ def load_config(path: Path = ROOT / "config" / "crude_C01.yaml",
             for e in eds
         ),
     )
+
+
+def _blendstock(raw: dict) -> Blendstock:
+    fractions = {str(k): float(v) for k, v in raw["composition"].items()}
+    if any(w <= 0 for w in fractions.values()) or abs(sum(fractions.values()) - 1.0) > 1e-9:
+        raise ValueError(f"blendstock mass fractions must be positive and sum to 1, got {sum(fractions.values())}")
+    return Blendstock(basis_mass_kg=float(raw["basis_mass_kg"]),
+                      entries=tuple(Entry(s, w) for s, w in sorted(fractions.items())))
 
 
 def _opt_float(v: object) -> float | None:

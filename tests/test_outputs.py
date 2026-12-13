@@ -5,13 +5,14 @@ from pathlib import Path
 
 import jsonschema
 import pytest
+from pyoxigraph import NamedNode, RdfFormat, Store
 
 from refinery_demo.cli import (GOLDEN, dataset_diffs, dataset_texts, query_trig, queries_json, same,
                                validate_texts, validation_json)
-from refinery_demo.config import load_config
+from refinery_demo.config import ROOT, load_config
 from refinery_demo.export import mappings_json, scenario_json
 from refinery_demo.pipeline import build_scenario
-from refinery_demo.rdf import all_graphs, to_trig
+from refinery_demo.rdf import all_graphs, instance_triples, iri, to_trig, to_turtle
 from refinery_demo.validate import RULES, acceptance, rule_checks, shapes_turtle, validate_turtle
 
 SCHEMA = json.loads((Path(__file__).parent / "contract.schema.json").read_text(encoding="utf-8"))
@@ -55,6 +56,29 @@ def test_queries_match_golden(trig, scenario, cq):
 def test_validation_matches_golden(validation, diffs):
     golden = json.loads((GOLDEN / "validation.json").read_text(encoding="utf-8"))
     assert same(validation_json(validation, diffs), golden)
+
+
+def test_r3_covers_the_blender(scenario):
+    """Drop the blendstock inlet and R3 reports the blender: its balance counts the mass from outside the crude."""
+    ns = scenario.meta.namespace
+    inlet = (NamedNode(ns + "blender"), iri("rfd:inlet"), NamedNode(ns + "blendstock"))
+    good = instance_triples(scenario)
+    assert inlet in good
+    results = validate_turtle(to_turtle([t for t in good if t != inlet]), shapes_turtle(), ns)
+    assert {(r.rule, r.focus) for r in results if r.rule == "R3"} == {("R3", "blender")}
+
+
+def test_cq7_path_reaches_the_sample_from_the_blended_diesel(trig, scenario):
+    """CQ7's property path, started at the blended diesel's current sulfur, walks back to sample C-01."""
+    text = (ROOT / "queries" / "cq7.rq").read_text(encoding="utf-8")
+    start = "rfd:obs-treated_diesel-S-calc-v2"
+    assert start in text
+    store = Store()
+    store.load(trig, format=RdfFormat.TRIG)
+    rows = store.query(text.replace(start, "rfd:obs-blended_diesel-S-calc-v2"))
+    nodes = {sol["node"].value.removeprefix(scenario.meta.namespace) for sol in rows}  # type: ignore[union-attr]
+    assert {"run-blend-v2", "comp-treated_diesel-v2", "comp-blendstock-v1", "run-hds-v2", "comp-crude-v1",
+            "C-01"} <= nodes
 
 
 def test_rule_checks_read_the_shapes():
@@ -115,11 +139,15 @@ def test_scenario_references_resolve(scenario):
 
 
 def test_export_carries_each_versions_stream_masses(scenario):
-    """The web shows any composition version; that version's stream masses must balance and the current ones match the streams."""
+    """The web shows any composition version; that version's stream masses must balance and the current ones match the streams.
+
+    A stream with no composition of that version (the bought-in blendstock) keeps its own mass, as the web reads it.
+    """
     data = scenario_json(scenario)
     streams = {s["id"]: s for s in data["streams"]}
     for version in {c["version"] for c in data["compositions"]}:
-        mass = {c["stream"]: c["basis_mass_kg"] for c in data["compositions"] if c["version"] == version}
+        mass = {s: v["basis_mass_kg"] for s, v in streams.items()}
+        mass |= {c["stream"]: c["basis_mass_kg"] for c in data["compositions"] if c["version"] == version}
         for u in data["units"]:
             ins, outs = sum(mass[s] for s in u["inlets"]), sum(mass[s] for s in u["outlets"])
             assert outs == pytest.approx(ins, rel=1e-9), (version, u["id"])

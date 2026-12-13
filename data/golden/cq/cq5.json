@@ -8,6 +8,12 @@
  ],
  "rows": [
   {
+   "unit": "blender",
+   "in_mass": 63.85954616,
+   "out_mass": 63.85954616,
+   "rel_error": 0.0
+  },
+  {
    "unit": "cdu",
    "in_mass": 100.0,
    "out_mass": 100.0,
