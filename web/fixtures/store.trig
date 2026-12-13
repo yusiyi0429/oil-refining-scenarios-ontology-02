@@ -4868,7 +4868,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 , rfd:obs-diesel-S-calc-v1 , rfd:obs-diesel-S-meas ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "7267b0d" ;
+      rfd:code_version "287145b" ;
       rfd:kind "correction" .
 
   rfd:run-cut-v1
@@ -4877,7 +4877,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:00:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v1 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "7267b0d" ;
+      rfd:code_version "287145b" ;
       rfd:kind "cut" .
 
   rfd:run-cut-v2
@@ -4886,7 +4886,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-crude-v2 , rfd:cutscheme-v1 ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "7267b0d" ;
+      rfd:code_version "287145b" ;
       rfd:kind "cut" .
 
   rfd:run-hds-v1
@@ -4895,7 +4895,7 @@ WHERE {
       prov:startedAtTime "2026-12-01T09:05:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v1 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "7267b0d" ;
+      rfd:code_version "287145b" ;
       rfd:kind "hds" .
 
   rfd:run-hds-v2
@@ -4904,7 +4904,7 @@ WHERE {
       prov:startedAtTime "2026-12-02T10:10:00+08:00"^^xsd:dateTime ;
       prov:used rfd:comp-diesel-v2 , rfd:hds-46dmdbt , rfd:hds-bt , rfd:hds-dbt , rfd:hds-thiophene ;
       prov:wasAssociatedWith rfd:refinery-demo-pipeline ;
-      rfd:code_version "7267b0d" ;
+      rfd:code_version "287145b" ;
       rfd:kind "hds" .
 
   rfd:series_interpolation
@@ -4962,7 +4962,7 @@ WHERE {
       dct:issued "2026-12-02"^^xsd:date ;
       dct:license <https://creativecommons.org/licenses/by/4.0/> ;
       dct:title "合成原油 C-01 炼油场景 demo 数据（合成数据）"@zh ;
-      rfd:code_version "7267b0d" ;
+      rfd:code_version "287145b" ;
       rfd:seed 20261213 ;
       rfd:synthetic true .
 

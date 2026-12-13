@@ -57,7 +57,11 @@
      "focus": "obs-crude-S-meas-hist",
      "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [],
+    "added": []
+   }
   },
   {
    "id": "bad-R1",
@@ -75,7 +79,23 @@
      "focus": "obs-crude-S-meas-hist",
      "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "obs-diesel-S-meas",
+      "qudt:unit",
+      "unit:PERCENT"
+     ]
+    ],
+    "added": [
+     [
+      "obs-diesel-S-meas",
+      "qudt:unit",
+      "unit:DEG_C"
+     ]
+    ]
+   }
   },
   {
    "id": "bad-R2",
@@ -93,7 +113,32 @@
      "focus": "obs-crude-S-meas-hist",
      "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [],
+    "added": [
+     [
+      "comp-diesel-v2",
+      "rfd:entry",
+      "comp-diesel-v2-ebad"
+     ],
+     [
+      "comp-diesel-v2-ebad",
+      "rdf:type",
+      "CompositionEntry"
+     ],
+     [
+      "comp-diesel-v2-ebad",
+      "rfd:mass_fraction",
+      0.03
+     ],
+     [
+      "comp-diesel-v2-ebad",
+      "rfd:species",
+      "lump-P-C30"
+     ]
+    ]
+   }
   },
   {
    "id": "bad-R3",
@@ -111,7 +156,17 @@
      "focus": "obs-crude-S-meas-hist",
      "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "hds",
+      "rfd:outlet",
+      "h2s"
+     ]
+    ],
+    "added": []
+   }
   },
   {
    "id": "bad-R4",
@@ -129,7 +184,23 @@
      "focus": "obs-crude-S-meas-hist",
      "message": "方法版本 gbt-17040-2008 已被 gbt-17040-2019 代替"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "cutscheme-v1-diesel",
+      "rfd:cut_start",
+      180.0
+     ]
+    ],
+    "added": [
+     [
+      "cutscheme-v1-diesel",
+      "rfd:cut_start",
+      170.0
+     ]
+    ]
+   }
   },
   {
    "id": "bad-R5",
@@ -147,7 +218,23 @@
      "focus": "obs-naphtha-yield-meas",
      "message": "方法版本 gbt-17280-2009 已被 gbt-17280-2017 代替"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "obs-naphtha-yield-meas",
+      "sosa:usedProcedure",
+      "gbt-17280-2017"
+     ]
+    ],
+    "added": [
+     [
+      "obs-naphtha-yield-meas",
+      "sosa:usedProcedure",
+      "gbt-17280-2009"
+     ]
+    ]
+   }
   },
   {
    "id": "bad-R6",
@@ -165,7 +252,23 @@
      "focus": "obs-diesel-S-calc-v2",
      "message": "计算值 1.769 与实测值 1.919（obs-diesel-S-meas）偏差 0.15，超过阈值 0.05"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "obs-diesel-S-meas",
+      "sosa:hasSimpleResult",
+      1.769
+     ]
+    ],
+    "added": [
+     [
+      "obs-diesel-S-meas",
+      "sosa:hasSimpleResult",
+      1.919
+     ]
+    ]
+   }
   },
   {
    "id": "bad-R7",
@@ -183,7 +286,17 @@
      "focus": "obs-treated_diesel-S-calc-v2",
      "message": "计算值没有用 prov:wasInformedBy 指向一个计算运行"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "obs-treated_diesel-S-calc-v2",
+      "prov:wasInformedBy",
+      "run-hds-v2"
+     ]
+    ],
+    "added": []
+   }
   },
   {
    "id": "bad-R8",
@@ -201,7 +314,17 @@
      "focus": "obs-diesel-yield-meas",
      "message": "实测值没有用 sosa:usedProcedure 写方法版本"
     }
-   ]
+   ],
+   "diff": {
+    "removed": [
+     [
+      "obs-diesel-yield-meas",
+      "sosa:usedProcedure",
+      "gbt-17280-2017"
+     ]
+    ],
+    "added": []
+   }
   }
  ],
  "matrix": {
